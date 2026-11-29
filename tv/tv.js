@@ -3,7 +3,10 @@
    WLAN schwankt, auch nicht beim Neustart der Schleife. OK oder Klick schaltet auf Vollbild. Hinweise erscheinen
    nur kurz und verschwinden von selbst. Hängt das Bild, stößt die Seite es in Stufen wieder an, ohne den
    Vollbildmodus zu verlassen. Neue Videofassungen aus karten.json werden im Hintergrund geladen und am
-   Schleifenanfang übernommen.
+   Schleifenanfang übernommen. Klappt das Laden in den Speicher nicht (schwaches WLAN), versucht die Seite es alle
+   5 Minuten erneut, statt dauerhaft aus dem Netz zu spielen.
+   Zur Fehlersuche am Fernseher: Adresse mit ?info öffnen (Kasten oben links: Quelle, verlorene Bilder, Eingriffe
+   des Wächters, Browser); ?netz spielt ohne Speicher direkt aus dem Netz (zum Vergleich).
    Bewusst ES5: ältere Fernseher-Browser kennen keine neueren Sprachmittel. */
 (function () {
   "use strict";
@@ -18,6 +21,11 @@
 
   var hinweis = document.getElementById("hinweis");
   var name = video.getAttribute("data-karte");
+  var suche = window.location.search || "";
+  var mitInfo = /[?&]info\b/.test(suche);
+  var nurNetz = /[?&]netz\b/.test(suche);
+  var zahl = { laden: 0, ladeFehler: 0, schleifen: 0, stufe1: 0, stufe2: 0, stufe3: 0 };
+  var startZeit = new Date().getTime();
   var wurzel = document.documentElement;
   var URLS = window.URL || window.webkitURL;
   var vollbildAn = wurzel.requestFullscreen || wurzel.webkitRequestFullscreen ||
@@ -135,8 +143,10 @@
     function melde(ergebnis) {
       if (gemeldet) return;
       gemeldet = true;
+      if (!ergebnis) zahl.ladeFehler += 1;
       fertig(ergebnis);
     }
+    zahl.laden += 1;
     try {
       anfrage.open("GET", adresse, true);
       anfrage.responseType = "blob";
@@ -167,6 +177,7 @@
   }
   video.addEventListener("timeupdate", function () {
     var t = video.currentTime;
+    if (t + 0.5 < vorige) zahl.schleifen += 1;
     if (wartend && t + 0.5 < vorige) {
       var neu = wartend;
       wartend = "";
@@ -176,6 +187,11 @@
   });
 
   function holen(adresse) {
+    if (nurNetz) {                        // Vergleichsmodus: direkt aus dem Netz, nichts in den Speicher
+      quelle = adresse;
+      if (aktuelleQuelle() !== adresse) uebernehmen(adresse);
+      return;
+    }
     ziel = adresse;
     // Dauert das Laden länger, schon einmal aus dem Netz zeigen; die Speicherfassung folgt am Schleifenanfang
     var notUhr = setTimeout(function () {
@@ -241,9 +257,9 @@
       setzeQuelle(neu);
       return;
     }
-    if (steht >= 6 && stufe === 0) { stufe = 1; anstossen(); }
-    else if (steht >= 14 && stufe === 1) { stufe = 2; setzeQuelle(aktuelleQuelle()); }
-    else if (steht >= 40 && stufe === 2) { stufe = 3; holen(quelle); }
+    if (steht >= 6 && stufe === 0) { stufe = 1; zahl.stufe1 += 1; anstossen(); }
+    else if (steht >= 14 && stufe === 1) { stufe = 2; zahl.stufe2 += 1; setzeQuelle(aktuelleQuelle()); }
+    else if (steht >= 40 && stufe === 2) { stufe = 3; zahl.stufe3 += 1; holen(quelle); }
     else if (steht >= 120 && stufe === 3) { location.reload(); }
   }, 2000);
 
@@ -252,6 +268,48 @@
     var jetzt = aktuelleQuelle();
     if (jetzt && !wartend) wartend = jetzt;
   }, 6 * 60 * 60 * 1000);
+
+  // ---------- Läuft das Video aus dem Netz (Laden in den Speicher fehlgeschlagen), alle 5 Minuten neu versuchen ----------
+  setInterval(function () {
+    var jetzt = aktuelleQuelle();
+    if (nurNetz || ziel || wartend || !quelle || !jetzt || jetzt.indexOf("blob:") === 0) return;   // lädt schon / wartet auf den Schleifenanfang
+    holen(quelle);
+  }, 5 * 60 * 1000);
+
+  // ---------- Infokasten zur Fehlersuche (nur mit ?info in der Adresse) ----------
+  if (mitInfo) {
+    var kasten = document.createElement("div");
+    kasten.setAttribute("style", "position:fixed;top:12px;left:12px;z-index:9;max-width:70%;padding:12px 16px;" +
+      "border-radius:10px;background:rgba(0,0,0,0.78);color:#fff;font:600 18px/1.4 monospace;white-space:pre-wrap;" +
+      "pointer-events:none");
+    document.body.appendChild(kasten);
+    var zweistellig = function (n) { return (n < 10 ? "0" : "") + n; };
+    setInterval(function () {
+      var jetzt = aktuelleQuelle();
+      var art = !jetzt ? "keine" : (jetzt.indexOf("blob:") === 0 ? "Speicher" : "Netz");
+      var gezeigt = -1, verloren = -1;
+      try {
+        if (video.getVideoPlaybackQuality) {
+          var q = video.getVideoPlaybackQuality();
+          gezeigt = q.totalVideoFrames; verloren = q.droppedVideoFrames;
+        } else if (typeof video.webkitDecodedFrameCount === "number") {
+          gezeigt = video.webkitDecodedFrameCount; verloren = video.webkitDroppedFrameCount;
+        }
+      } catch (e) { /* nicht verfügbar */ }
+      var sek = Math.floor((new Date().getTime() - startZeit) / 1000);
+      var dauer = video.duration && isFinite(video.duration) ? video.duration.toFixed(1) : "?";
+      kasten.textContent =
+        "Quelle: " + art + (nurNetz ? " (?netz)" : "") + " · Ladeversuche " + zahl.laden + ", Fehler " + zahl.ladeFehler + "\n" +
+        "Video: " + video.videoWidth + "×" + video.videoHeight + " · " + video.currentTime.toFixed(1) + " / " + dauer +
+        " s · bereit " + video.readyState + (video.paused ? " · PAUSE" : "") + "\n" +
+        "Bilder: " + (gezeigt < 0 ? "?" : gezeigt) + " · verloren " + (verloren < 0 ? "?" : verloren +
+        (gezeigt > 0 ? " (" + (100 * verloren / gezeigt).toFixed(1) + " %)" : "")) + "\n" +
+        "Schleifen " + zahl.schleifen + " · Wächter 6 s: " + zahl.stufe1 + ", 14 s: " + zahl.stufe2 + ", 40 s: " + zahl.stufe3 + "\n" +
+        "Fenster: " + window.innerWidth + "×" + window.innerHeight + " @" + (window.devicePixelRatio || 1) +
+        " · läuft seit " + Math.floor(sek / 3600) + ":" + zweistellig(Math.floor(sek / 60) % 60) + ":" + zweistellig(sek % 60) + "\n" +
+        navigator.userAgent;
+    }, 1000);
+  }
 
   // ---------- Bildschirm wach halten (Screen Wake Lock, wo vorhanden) ----------
   var sperre = null;
