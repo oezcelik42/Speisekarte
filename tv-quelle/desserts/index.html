@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Türkische Desserts · Bildschirmkarte (Quelle)</title>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+
+:root {
+  --gold: #D9B46A; --gold-hell: #F1D99C;
+  --creme: #F7EFDF; --creme-2: rgba(247, 239, 223, 0.86); --creme-3: rgba(247, 239, 223, 0.66);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1a13; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: radial-gradient(ellipse 70% 85% at 30% 40%, #1d3a2d 0%, #142c21 42%, #0d1f17 75%, #081510 100%); }
+.muster { position: absolute; inset: 0; opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9b46a' stroke-width='1.5'%3E%3Cpath d='M60 18 L72 48 L102 60 L72 72 L60 102 L48 72 L18 60 L48 48 Z'/%3E%3Cpath d='M30 30 L90 30 L90 90 L30 90 Z' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='120' cy='0' r='5'/%3E%3Ccircle cx='0' cy='120' r='5'/%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse 55% 70% at 22% 62%, #000 0%, rgba(0,0,0,0.55) 45%, transparent 85%);
+  mask-image: radial-gradient(ellipse 55% 70% at 22% 62%, #000 0%, rgba(0,0,0,0.55) 45%, transparent 85%); }
+.vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 85% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.42) 100%); }
+#licht { position: absolute; left: -200px; top: -150px; width: 1300px; height: 1100px; pointer-events: none;
+  background: radial-gradient(ellipse 50% 46% at 50% 50%, rgba(255, 214, 150, 0.12) 0%, rgba(240, 168, 90, 0.05) 45%, transparent 75%); }
+canvas.fx { position: absolute; left: 0; top: 0; pointer-events: none; }
+#fx-staub { z-index: 2; }
+#fx-dampf { z-index: 30; }
+
+/* Kopf */
+.logo { position: absolute; z-index: 5; left: 64px; top: 20px; width: 136px; }
+h1 { position: absolute; z-index: 5; left: 0; right: 0; top: 14px; text-align: center; color: var(--creme);
+  font: 900 84px/1.05 'Fraunces', serif; letter-spacing: -0.005em; font-variation-settings: 'opsz' 144;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.45); }
+.orn { position: absolute; z-index: 5; left: 0; right: 0; top: 120px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.orn i { width: 168px; height: 2px; background: linear-gradient(90deg, rgba(217, 180, 106, 0.2), var(--gold) 30%); }
+.orn i:last-child { transform: scaleX(-1); }
+.orn b { width: 14px; height: 14px; border: 2px solid var(--gold); transform: rotate(45deg); }
+.allergene { position: absolute; z-index: 5; right: 70px; top: 41px; text-align: right; }
+.allergene .t { font: 600 15px/1 'Montserrat', sans-serif; letter-spacing: 0.24em; color: var(--gold); }
+.allergene .l { margin-top: 13px; font: 400 25px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.allergene .l b { font: 700 21px/1 'Montserrat', sans-serif; color: var(--gold); margin-right: 7px; }
+.allergene .l .p { display: inline-block; width: 4px; height: 4px; margin: 0 12px 4px; border-radius: 50%; background: var(--gold); opacity: 0.8; }
+
+/* Allgemein */
+.bild { position: absolute; z-index: 10; height: auto; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.55)); }
+.kopfzeile { position: absolute; z-index: 12; }
+.kopfzeile h2 { font: 900 66px/1 'Fraunces', serif; letter-spacing: -0.01em; color: var(--creme); font-variation-settings: 'opsz' 96;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); white-space: nowrap; }
+sup { font: 600 22px/1 'Montserrat', sans-serif; letter-spacing: 0.04em; color: var(--gold); vertical-align: top; margin-left: 14px; position: relative; top: 6px; }
+.kopfzeile.gross h2 { font-size: 74px; letter-spacing: 0.015em; }
+.kopfzeile.gross sup { top: 15px; }
+.kopfzeile.gross .beschr { margin-top: 11px; }
+.kopfzeile .beschr { margin-top: 14px; font: italic 400 28px/1.3 'Fraunces', serif; color: var(--creme-2); }
+.kopfzeile .strich { margin-top: 20px; height: 2px; background: var(--gold); opacity: 0.85; }
+.kopfzeile .preis { margin-top: 20px; font: 800 61px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.01em; white-space: nowrap; }
+/* Hervorhebung wie bisher: die Fläche hellt auf, die Überschrift wird gold, das Bild wächst ein wenig */
+.feld { position: absolute; z-index: 8; border-radius: 16px; background: rgba(247, 239, 223, 0.065); border: 1px solid rgba(241, 217, 156, 0.10);
+  box-shadow: 0 0 40px rgba(217, 180, 106, 0.06); opacity: 0; }
+
+/* Baklava */
+.bk-zeile { position: absolute; z-index: 12; left: 1321px; width: 539px; }
+.bk-zeile .n { font: 700 41.5px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.bk-zeile .u { margin-top: 11px; font: italic 400 26px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.bk-zeile .pr { position: absolute; right: 0; top: 14px; font: 800 42.3px/1 'Montserrat', sans-serif; color: var(--creme); letter-spacing: -0.01em; white-space: nowrap; }
+.trenner { position: absolute; z-index: 12; left: 1321px; width: 539px; height: 0; border-top: 2px solid rgba(217, 180, 106, 0.32); }
+.trenner.fein { border-top: 2px dotted rgba(217, 180, 106, 0.5); }
+
+/* Extra Eis */
+.extra { position: absolute; z-index: 12; left: 44px; top: 935px; width: 1832px; height: 95px; border-radius: 14px;
+  border: 2px solid rgba(217, 180, 106, 0.6); background: rgba(8, 20, 14, 0.25); }
+.extra .tag { position: absolute; left: 28px; top: -14px; padding: 6px 12px 5px; border-radius: 6px; background: var(--gold);
+  font: 800 15px/1 'Montserrat', sans-serif; letter-spacing: 0.2em; color: #16261C; }
+.extra svg { position: absolute; left: 41px; top: 22px; width: 44px; height: 50px; color: var(--gold); }
+.extra h3 { position: absolute; left: 118px; top: 25px; font: 900 42px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.extra .beschr { position: absolute; left: 354px; top: 35px; font: italic 400 29px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.extra .pr { position: absolute; right: 32px; top: 23px; font: 800 48px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.01em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="licht"></div>
+  <div class="muster"></div>
+  <canvas class="fx" id="fx-staub" width="1920" height="1080"></canvas>
+
+  <!-- Kopf -->
+  <img class="logo" src="../../assets/brand/logo-gold.webp" alt="">
+  <h1>Türkische Desserts</h1>
+  <div class="orn"><i></i><b id="raute"></b><i></i></div>
+  <div class="allergene"><div class="t">ALLERGENE</div>
+    <div class="l"><b>A</b>Gluten<span class="p"></span><b>G</b>Milch<span class="p"></span><b>H</b>Nüsse</div></div>
+
+  <!-- Katmer (Foto vom 01.12.2026) -->
+  <div class="feld" id="f-katmer" style="left:36px; top:168px; width:904px; height:342px"></div>
+  <img class="bild" id="b-katmer" src="../../assets/img/katmer-foto.webp" style="left:50px; top:190px; width:482px"
+       data-dampf="0.46,0.3,0.55" data-funkel="0.37,0.24" alt="">
+  <div class="kopfzeile gross" id="k-katmer" style="left:566px; top:209px">
+    <h2>Katmer<sup>A, G, H</sup></h2>
+    <p class="beschr">hauchdünner Teig mit<br>warmer Pistazienfüllung</p>
+    <div class="strich" style="width:120px"></div>
+    <p class="preis">9,00 €</p>
+  </div>
+
+  <!-- Künefe (Foto vom 01.12.2026) -->
+  <div class="feld" id="f-kuenefe" style="left:36px; top:536px; width:904px; height:344px"></div>
+  <div class="kopfzeile gross" id="k-kuenefe" style="left:66px; top:583px">
+    <h2>Künefe<sup>A, G, H</sup></h2>
+    <p class="beschr">Engelshaar-Teig mit<br>warmem Käse</p>
+    <div class="strich" style="width:202px"></div>
+    <p class="preis">8,00 €</p>
+  </div>
+  <img class="bild" id="b-kuenefe" src="../../assets/img/kuenefe-foto.webp" style="left:424px; top:562px; width:506px"
+       data-dampf="0.42,0.3,0.6" data-funkel="0.36,0.2" alt="">
+
+  <!-- Baklava -->
+  <div class="feld" id="f-baklava" style="left:976px; top:254px; width:900px; height:646px"></div>
+  <div class="kopfzeile" id="k-baklava" style="left:992px; top:166px"><h2 style="font-size:63px; letter-spacing:0.025em">Baklava<sup>A, G, H</sup></h2></div>
+  <img class="bild bk" src="../../assets/img/baklava-pistazie.webp" style="left:997px; top:326px; width:296px" alt="">
+  <img class="bild bk" src="../../assets/img/baklava-walnuss.webp" style="left:1005px; top:572px; width:280px" alt="">
+  <img class="bild bk" src="../../assets/img/havuc.webp" style="left:1005px; top:742px; width:280px" alt="">
+  <div class="bk-zeile" style="top:297px"><p class="n">Pistazien-Baklava</p><p class="u">3 Stück</p><span class="pr">6,00 €</span></div>
+  <div class="trenner fein" style="top:412px"></div>
+  <div class="bk-zeile" style="top:447px"><p class="n">Pistazienrolle</p><p class="u">3 Stück</p><span class="pr">6,50 €</span></div>
+  <div class="trenner" style="top:562px"></div>
+  <div class="bk-zeile" style="top:607px"><p class="n">Walnuss-Baklava</p><p class="u">3 Stück</p><span class="pr">5,50 €</span></div>
+  <div class="trenner" style="top:732px"></div>
+  <div class="bk-zeile" style="top:777px"><p class="n">Havuç Dilimi</p><p class="u">1 Stück · Pistazien-Dreieck</p><span class="pr">7,00 €</span></div>
+
+  <!-- Extra Eis -->
+  <div class="extra">
+    <span class="tag">AUF WUNSCH</span>
+    <svg viewBox="-2 -2 44 50" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M6.5 22 A15 15 0 1 1 33 22"/><path d="M12.5 12.5 A8 8 0 0 1 21 6.8"/><path d="M0 22 H38.5 L32.25 43.5 H7.25 Z"/><path d="M1.5 26.5 H37"/>
+    </svg>
+    <h3>Extra Eis<sup>G</sup></h3>
+    <p class="beschr">eine Kugel Maraş-Eis zu jedem Dessert</p>
+    <span class="pr">+ 2,00 €</span>
+  </div>
+
+  <canvas class="fx" id="fx-dampf" width="1920" height="1080"></canvas>
+  <div class="vignette"></div>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const DAUER = 10, FPS = 30, W = 1920, H = 1080, TAU = Math.PI * 2;
+  window.DAUER = DAUER;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  gsap.config({ force3D: false });
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut', lazy: false } });
+
+  // Bilder schweben ruhig (je eine ganze Zahl von Perioden in 10 s); das Wachsen beim Hervorheben läuft über scale
+  [['#b-katmer', 6], ['#b-kuenefe', 6]].forEach(([sel, hub]) => {
+    tl.fromTo(sel, { y: 0 }, { keyframes: [{ y: -hub, duration: 2.5 }, { y: 0, duration: 2.5 }, { y: hub * 0.6, duration: 2.5 }, { y: 0, duration: 2.5 }], ease: 'sine.inOut' }, 0);
+  });
+  $$('.bk').forEach((el, i) => {
+    tl.fromTo(el, { y: 0 }, { keyframes: [{ y: 4, duration: 2.5 }, { y: 0, duration: 2.5 }, { y: -4, duration: 2.5 }, { y: 0, duration: 2.5 }], ease: 'sine.inOut' }, 0);
+  });
+
+  // Hervorhebung wandert wie bisher: Katmer · Künefe · Baklava (je 3⅓ s). Jede ist vor dem Ende ihres
+  // Abschnitts wieder aus, am Schleifenende ist nichts hervorgehoben.
+  const funkel = { katmer: 0, kuenefe: 0 };
+  const ABSCHNITT = DAUER / 3;
+  const BEREICHE = [
+    { feld: '#f-katmer', kopf: '#k-katmer h2', bilder: ['#b-katmer'], f: 'katmer' },
+    { feld: '#f-kuenefe', kopf: '#k-kuenefe h2', bilder: ['#b-kuenefe'], f: 'kuenefe' },
+    { feld: '#f-baklava', kopf: '#k-baklava h2', bilder: ['.bk'] },
+  ];
+  BEREICHE.forEach((b, i) => {
+    const s = i * ABSCHNITT;
+    tl.to(b.feld, { opacity: 1, duration: 0.45, ease: 'power2.out' }, s + 0.1);
+    tl.to(b.feld, { opacity: 0, duration: 0.45, ease: 'power2.in' }, s + 2.75);
+    tl.to(b.kopf, { color: '#F1D99C', duration: 0.45 }, s + 0.1);
+    tl.to(b.kopf, { color: '#F7EFDF', duration: 0.45 }, s + 2.75);
+    b.bilder.forEach((sel) => {
+      tl.to(sel, { scale: 1.04, duration: 0.6, ease: 'power2.out', transformOrigin: '50% 60%' }, s + 0.1);
+      tl.to(sel, { scale: 1, duration: 0.5, ease: 'power2.inOut' }, s + 2.7);
+    });
+    if (b.f) {   // Funkeln auf dem Maraş-Eis, zweimal
+      tl.fromTo(funkel, { [b.f]: 0 }, { [b.f]: 1, duration: 0.35, ease: 'power2.out' }, s + 0.55);
+      tl.to(funkel, { [b.f]: 0, duration: 0.45, ease: 'power2.in' }, s + 0.9);
+      tl.to(funkel, { [b.f]: 0.8, duration: 0.3, ease: 'power2.out' }, s + 1.75);
+      tl.to(funkel, { [b.f]: 0, duration: 0.45, ease: 'power2.in' }, s + 2.05);
+    }
+  });
+  // Raute im Ornament dreht sich langsam (90° pro Schleife: sieht am Ende genauso aus wie am Anfang)
+  tl.fromTo('#raute', { rotation: 45 }, { rotation: 135, duration: DAUER, ease: 'none' }, 0);
+  // Licht wandert sanft hin und zurück
+  tl.fromTo('#licht', { x: 0, y: 0 }, { keyframes: [{ x: 220, y: 40, duration: 5 }, { x: 0, y: 0, duration: 5 }], ease: 'sine.inOut' }, 0);
+  tl.set({}, {}, DAUER);
+
+  // ---------------------------------------------------------------- Staub, Dampf, Funkeln
+  const staub = $('#fx-staub').getContext('2d'), dampf = $('#fx-dampf').getContext('2d');
+  function sprite(r, stops) {
+    const c = document.createElement('canvas'); c.width = c.height = r * 2; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, f]) => gr.addColorStop(o, f));
+    g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
+  }
+  const S_STAUB = sprite(16, [[0, 'rgba(255,236,200,0.9)'], [0.35, 'rgba(255,220,160,0.35)'], [1, 'rgba(255,220,160,0)']]);
+  const S_DAMPF = sprite(64, [[0, 'rgba(255,255,255,0.55)'], [0.5, 'rgba(255,255,255,0.18)'], [1, 'rgba(255,255,255,0)']]);
+  const S_GLUT = sprite(40, [[0, 'rgba(255,255,255,0.95)'], [0.25, 'rgba(255,240,210,0.45)'], [1, 'rgba(255,230,190,0)']]);
+  const STAUB = Array.from({ length: 46 }, (_, i) => ({ x0: rnd(i, 1) * W, y0: rnd(i, 2) * H, k: 1 + Math.floor(rnd(i, 3) * 2), a: 20 + rnd(i, 4) * 50,
+    m: 1 + Math.floor(rnd(i, 5) * 2), ph: rnd(i, 6) * TAU, r: 2 + rnd(i, 7) * 4, al: 0.15 + rnd(i, 8) * 0.35 }));
+  const QUELLEN = $$('[data-dampf]').map((el, k) => { const [fx, fy, fb] = el.dataset.dampf.split(',').map(Number); return { el, fx, fy, fb, k }; });
+  const FUNKEL = { katmer: $('#b-katmer'), kuenefe: $('#b-kuenefe') };
+  const DT = 1 / 15, LEBEN = 3.0, ANZ = Math.round(DAUER / DT);
+  function box(el) {
+    const r = el.getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
+    return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+  }
+  function stern(ctx, x, y, r, a, dreh) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(dreh); ctx.globalAlpha = a;
+    ctx.drawImage(S_GLUT, -r * 1.3, -r * 1.3, r * 2.6, r * 2.6);
+    ctx.fillStyle = 'rgba(255, 250, 238, 0.95)';
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const w = k * Math.PI / 4, rr = k % 2 === 0 ? r : r * 0.16;
+      ctx.lineTo(Math.cos(w) * rr, Math.sin(w) * rr);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function zeichne(t) {
+    staub.clearRect(0, 0, W, H);
+    staub.globalCompositeOperation = 'lighter';
+    for (const p of STAUB) {
+      const y = ((p.y0 - (H + 40) * p.k * t / DAUER) % (H + 40) + (H + 40)) % (H + 40) - 20;
+      const x = p.x0 + p.a * Math.sin(TAU * p.m * t / DAUER + p.ph);
+      staub.globalAlpha = p.al * (0.6 + 0.4 * Math.sin(TAU * 2 * t / DAUER + p.ph));
+      staub.drawImage(S_STAUB, x - p.r * 2, y - p.r * 2, p.r * 4, p.r * 4);
+    }
+    staub.globalCompositeOperation = 'source-over'; staub.globalAlpha = 1;
+    dampf.clearRect(0, 0, W, H);
+    dampf.globalCompositeOperation = 'screen';
+    for (const q of QUELLEN) {
+      const b = box(q.el), ex = b.x + b.w * q.fx, ey = b.y + b.h * q.fy, breite = b.w * q.fb, sk = Math.min(1.2, breite / 220);
+      const j1 = Math.floor(t / DT), j0 = Math.floor((t - LEBEN * 1.4) / DT);
+      for (let j = j0; j <= j1; j++) {
+        const id = ((j % ANZ) + ANZ) % ANZ + q.k * 10000;
+        const L = LEBEN * (0.75 + rnd(id, 1) * 0.6), age = t - j * DT;
+        if (age < 0 || age > L) continue;
+        const u = age / L, schliere = id % 3 === 0;
+        const x = ex + (rnd(id, 2) - 0.5) * breite * 0.6 * (1 - 0.35 * u) + Math.sin(age * (0.9 + rnd(id, 3) * 0.8) + rnd(id, 4) * TAU) * (8 + 26 * u) * sk;
+        const y = ey - age * (46 + rnd(id, 6) * 36) * (0.5 + 0.5 * sk);
+        const r = (schliere ? 6 + rnd(id, 7) * 7 : 11 + rnd(id, 7) * 14) * (0.5 + u * 1.8) * sk;
+        const ein = Math.min(1, u / 0.15), aus = u < 0.4 ? 1 : 1 - (u - 0.4) / 0.6;
+        const a = ein * ein * (3 - 2 * ein) * aus * aus * (schliere ? 0.2 + rnd(id, 8) * 0.12 : 0.13 + rnd(id, 8) * 0.1);
+        if (a < 0.003) continue;
+        dampf.globalAlpha = a;
+        dampf.save(); dampf.translate(x, y); dampf.rotate((rnd(id, 9) - 0.5) * 0.6);
+        const streck = schliere ? 4 : 1.7;
+        dampf.drawImage(S_DAMPF, -r, -r * streck, r * 2, r * 2 * streck);
+        dampf.restore();
+      }
+    }
+    dampf.globalAlpha = 1; dampf.globalCompositeOperation = 'source-over';
+    for (const [name, el] of Object.entries(FUNKEL)) {
+      const a = funkel[name];
+      if (a < 0.01) continue;
+      const b = box(el), [fx, fy] = el.dataset.funkel.split(',').map(Number);
+      stern(dampf, b.x + b.w * fx, b.y + b.h * fy, 15 + 9 * a, a, 0.5 * t);
+    }
+    dampf.globalAlpha = 1;
+  }
+
+  window.renderAt = (t) => { t = ((t % DAUER) + DAUER) % DAUER; tl.seek(t, false); zeichne(t); };
+  window.bereit = document.fonts.ready.then(() => Promise.all($$('img').map((im) => im.decode().catch(() => {})))).then(() => { window.renderAt(0); return true; });
+  if (!/[?&]render=1/.test(location.search)) {
+    const start = performance.now();
+    const lauf = () => { window.renderAt((performance.now() - start) / 1000); requestAnimationFrame(lauf); };
+    window.bereit.then(() => requestAnimationFrame(lauf));
+  }
+})();
+</script>
+</body>
+</html>

@@ -44,8 +44,8 @@ und spielt die Karte in Dauerschleife ab. OK auf der Fernbedienung schaltet auf 
   neue Videofassungen. In den Seiten steht die Videoadresse deshalb in `data-src`, nicht in `src`.
   Scheitert das Laden in den Speicher (schwaches WLAN beim Start), spielt die Seite aus dem Netz und versucht es alle
   5 Minuten erneut; vorher blieb sie dann dauerhaft beim Netz und hing bei schwachem Empfang.
-- `tv-quelle/` – Vorlagen der Bildschirmkarten (bisher: Türkische Spezialitäten mit Linsensuppe) samt Render- und
-  Kodierskript, siehe `tv-quelle/LIESMICH.md`.
+- `tv-quelle/` – Vorlagen der Bildschirmkarten (Türkische Spezialitäten mit Linsensuppe, Türkische Desserts mit den
+  neuen Künefe- und Katmer-Fotos) samt Render- und Kodierskript, siehe `tv-quelle/LIESMICH.md`.
 - Fehlersuche am Fernseher: die Seite mit `?info` öffnen, z. B. `tv/desserts-spezial/?info`. Oben links steht dann,
   ob das Video aus dem Speicher oder dem Netz läuft, wie viele Bilder der Fernseher verliert, wie oft der Wächter
   eingreifen musste, die Fenstergröße und der Browser. `?netz` spielt zum Vergleich ohne Speicher direkt aus dem Netz.
