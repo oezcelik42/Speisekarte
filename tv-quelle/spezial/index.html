@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Türkische Spezialitäten · Bildschirmkarte (Quelle)</title>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+
+:root {
+  --gold: #D9B46A; --gold-hell: #F1D99C;
+  --creme: #F7EFDF; --creme-2: rgba(247, 239, 223, 0.86); --creme-3: rgba(247, 239, 223, 0.66);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1a13; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  background: radial-gradient(ellipse 70% 85% at 30% 40%, #1d3a2d 0%, #142c21 42%, #0d1f17 75%, #081510 100%); }
+.muster { position: absolute; inset: 0; opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9b46a' stroke-width='1.5'%3E%3Cpath d='M60 18 L72 48 L102 60 L72 72 L60 102 L48 72 L18 60 L48 48 Z'/%3E%3Cpath d='M30 30 L90 30 L90 90 L30 90 Z' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='120' cy='0' r='5'/%3E%3Ccircle cx='0' cy='120' r='5'/%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 82% 62%, #000 0%, rgba(0,0,0,0.55) 45%, transparent 85%);
+  mask-image: radial-gradient(ellipse 60% 75% at 82% 62%, #000 0%, rgba(0,0,0,0.55) 45%, transparent 85%); }
+.vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 85% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.42) 100%); }
+#licht { position: absolute; left: -200px; top: -150px; width: 1300px; height: 1100px; pointer-events: none;
+  background: radial-gradient(ellipse 50% 46% at 50% 50%, rgba(255, 214, 150, 0.12) 0%, rgba(240, 168, 90, 0.05) 45%, transparent 75%); }
+canvas.fx { position: absolute; left: 0; top: 0; pointer-events: none; }
+#fx-staub { z-index: 2; }
+#fx-dampf { z-index: 30; }
+
+/* Kopf */
+.logo { position: absolute; z-index: 5; left: 64px; top: 20px; width: 136px; }
+h1 { position: absolute; z-index: 5; left: 0; right: 0; top: 14px; text-align: center; color: var(--creme);
+  font: 900 82px/1.05 'Fraunces', serif; letter-spacing: -0.02em; font-variation-settings: 'opsz' 144;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.45); }
+.orn { position: absolute; z-index: 5; left: 0; right: 0; top: 118px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.orn i { width: 150px; height: 2px; background: linear-gradient(90deg, rgba(217, 180, 106, 0), var(--gold)); }
+.orn i:last-child { transform: scaleX(-1); }
+.orn b { width: 10px; height: 10px; border: 2px solid var(--gold); transform: rotate(45deg); }
+.allergene { position: absolute; z-index: 5; right: 70px; top: 38px; text-align: right; }
+.allergene .t { font: 600 15px/1 'Montserrat', sans-serif; letter-spacing: 0.24em; color: var(--gold); }
+.allergene .l { margin-top: 12px; font: 400 23px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.allergene .l b { font: 700 18px/1 'Montserrat', sans-serif; color: var(--gold); margin-right: 7px; }
+.allergene .l .p { display: inline-block; width: 4px; height: 4px; margin: 0 12px 4px; border-radius: 50%; background: var(--gold); opacity: 0.8; }
+
+/* Allgemein */
+.bild { position: absolute; z-index: 10; height: auto; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.55)); will-change: transform; }
+.kopfzeile { position: absolute; z-index: 12; }
+.kopfzeile h2 { font: 900 62px/1 'Fraunces', serif; letter-spacing: -0.01em; color: var(--creme); font-variation-settings: 'opsz' 96;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); white-space: nowrap; }
+sup { font: 600 18px/1 'Montserrat', sans-serif; letter-spacing: 0.04em; color: var(--gold); vertical-align: top; margin-left: 10px; position: relative; top: 6px; }
+.kopfzeile .beschr { margin-top: 12px; font: italic 400 26px/1.32 'Fraunces', serif; color: var(--creme-2); }
+.kopfzeile .strich { margin-top: 18px; width: 200px; height: 2px; background: var(--gold); opacity: 0.85; }
+.feld { position: absolute; z-index: 8; border-radius: 16px; background: rgba(247, 239, 223, 0.045); border: 1px solid rgba(217, 180, 106, 0.0); }
+.feld .glanz { position: absolute; inset: -1px; border-radius: 16px; border: 2px solid rgba(241, 217, 156, 0.75); box-shadow: 0 0 32px rgba(217, 180, 106, 0.18), inset 0 0 40px rgba(217, 180, 106, 0.08);
+  background: rgba(247, 239, 223, 0.05); opacity: 0; }
+.zeile { position: absolute; z-index: 12; display: flex; align-items: baseline; gap: 18px; }
+.zeile .n { font: 600 35px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.zeile .punkte { flex: 1; height: 0; border-bottom: 2px dotted rgba(217, 180, 106, 0.55); transform: translateY(-8px); }
+.zeile .pr { font: 800 35px/1 'Montserrat', sans-serif; color: var(--creme); white-space: nowrap; letter-spacing: -0.01em; }
+
+/* Menü-Kasten */
+.menue { position: absolute; z-index: 12; border-radius: 14px; border: 2px solid rgba(217, 180, 106, 0.6); background: rgba(8, 20, 14, 0.25); }
+.menue .tag { position: absolute; left: 28px; top: -14px; padding: 6px 12px 5px; border-radius: 6px; background: var(--gold);
+  font: 800 14px/1 'Montserrat', sans-serif; letter-spacing: 0.14em; color: #16261C; }
+.menue h3 { position: absolute; left: 30px; top: 24px; font: 900 38px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.menue .beschr { position: absolute; left: 30px; top: 74px; font: italic 400 22px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.menue .pr { position: absolute; right: 30px; top: 28px; font: 800 44px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.01em; }
+
+/* Linsensuppe */
+.suppe { position: absolute; z-index: 9; border-radius: 16px; overflow: visible;
+  background: linear-gradient(100deg, rgba(240, 168, 90, 0.16) 0%, rgba(217, 180, 106, 0.07) 45%, rgba(247, 239, 223, 0.04) 100%);
+  border: 2px solid rgba(240, 168, 90, 0.5); box-shadow: 0 0 36px rgba(240, 168, 90, 0.12); }
+.neu { position: absolute; z-index: 14; padding: 7px 15px 6px; border-radius: 999px; background: linear-gradient(180deg, #F6B86C, #E08E44);
+  color: #2B1608; font: 800 16px/1 'Montserrat', sans-serif; letter-spacing: 0.2em; box-shadow: 0 6px 16px rgba(224, 142, 68, 0.35); }
+.suppe-text { position: absolute; z-index: 12; }
+.suppe-text h3 { font: 900 46px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.suppe-text .beschr { margin-top: 12px; font: italic 400 25px/1.25 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.suppe-text .brot { margin-top: 14px; font: italic 400 24px/1 'Fraunces', serif; color: var(--creme-3); white-space: nowrap; }
+.suppe-text .brot b { font: 800 25px/1 'Montserrat', sans-serif; font-style: normal; color: var(--creme); margin-left: 6px; }
+.suppe-pr { position: absolute; z-index: 12; font: 800 52px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.015em;
+  text-shadow: 0 0 26px rgba(240, 168, 90, 0.28); }
+
+/* Sandwiches */
+.spalte { position: absolute; z-index: 12; font: 600 15px/1 'Montserrat', sans-serif; letter-spacing: 0.2em; color: var(--gold); text-align: center; width: 160px; }
+.sw-zeile { position: absolute; z-index: 12; left: 1220px; width: 640px; height: 60px; }
+.sw-zeile .n { position: absolute; left: 0; top: 10px; font: 800 40px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.sw-zeile .pr { position: absolute; top: 12px; font: 800 40px/1 'Montserrat', sans-serif; color: var(--creme); text-align: right; width: 180px; letter-spacing: -0.01em; }
+.trenner { position: absolute; z-index: 12; left: 1218px; width: 642px; height: 1px; background: rgba(217, 180, 106, 0.28); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="licht"></div>
+  <div class="muster"></div>
+  <canvas class="fx" id="fx-staub" width="1920" height="1080"></canvas>
+
+  <!-- Kopf -->
+  <img class="logo" src="../../assets/brand/logo-gold.webp" alt="">
+  <h1>Türkische Spezialitäten</h1>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="allergene"><div class="t">ALLERGENE</div>
+    <div class="l"><b>A</b>Gluten<span class="p"></span><b>C</b>Ei<span class="p"></span><b>G</b>Milch</div></div>
+
+  <!-- Gözleme -->
+  <img class="bild" id="b-goezleme" src="../../assets/img/goezleme.webp" style="left:34px; top:146px; width:500px" data-dampf="0.5,0.32,0.5" alt="">
+  <div class="kopfzeile" id="k-goezleme" style="left:566px; top:206px">
+    <h2>Gözleme<sup>A, G</sup></h2>
+    <p class="beschr">türkisches Fladenbrot,<br>gefüllt</p>
+    <div class="strich"></div>
+  </div>
+  <div class="feld" id="f-goezleme" style="left:40px; top:452px; width:900px; height:240px"><div class="glanz"></div></div>
+  <div class="zeile" style="left:66px; top:470px; width:850px"><span class="n">Spinat &amp; Weißkäse</span><span class="punkte"></span><span class="pr">6,00 €</span></div>
+  <div class="zeile" style="left:66px; top:526px; width:850px"><span class="n">Weißkäse</span><span class="punkte"></span><span class="pr">6,00 €</span></div>
+  <div class="zeile" style="left:66px; top:582px; width:850px"><span class="n">Kartoffel</span><span class="punkte"></span><span class="pr">6,00 €</span></div>
+  <div class="zeile" style="left:66px; top:638px; width:850px"><span class="n">Hackfleisch</span><span class="punkte"></span><span class="pr">6,50 €</span></div>
+  <div class="menue" id="m-teller" style="left:44px; top:722px; width:896px; height:112px">
+    <span class="tag">MENÜ</span>
+    <h3>Gözleme-Teller<sup>A, G</sup></h3>
+    <p class="beschr">mit Oliven, Tomaten, Käse, Gurken und Tee</p>
+    <span class="pr">10,90 €</span>
+  </div>
+
+  <!-- Linsensuppe (neu) -->
+  <div class="suppe" id="f-suppe" style="left:44px; top:866px; width:896px; height:186px"><div class="glanz" style="position:absolute; inset:-2px; border-radius:16px; border:2px solid rgba(255, 200, 130, 0.9); box-shadow:0 0 40px rgba(240, 168, 90, 0.3); opacity:0"></div></div>
+  <span class="neu" id="neu" style="left:70px; top:852px">NEU</span>
+  <img class="bild" id="b-suppe" src="../../assets/img/suppe.webp" style="left:52px; top:878px; width:290px; z-index:11" data-dampf="0.33,0.24,0.36" alt="">
+  <div class="suppe-text" style="left:374px; top:898px">
+    <h3>Linsensuppe</h3>
+    <p class="beschr">Mercimek Çorbası · mit Zitrone</p>
+    <p class="brot">Frisches Brot dazu<b>+ 1,50 €</b></p>
+  </div>
+  <span class="suppe-pr" id="pr-suppe" style="right:1010px; top:904px">6,90 €</span>
+
+  <!-- Börek -->
+  <img class="bild" id="b-boerek" src="../../assets/img/boerek.webp" style="left:990px; top:196px; width:340px" data-dampf="0.42,0.2,0.5" alt="">
+  <div class="kopfzeile" id="k-boerek" style="left:1373px; top:168px">
+    <h2 style="font-size:60px">Börek<sup>A, C, G</sup></h2>
+    <p class="beschr">aus hauchdünnem Yufka-Teig</p>
+  </div>
+  <div class="feld" id="f-boerek" style="left:1355px; top:304px; width:525px; height:134px"><div class="glanz"></div></div>
+  <div class="zeile" style="left:1373px; top:322px; width:485px"><span class="n">1 Stück</span><span class="punkte"></span><span class="pr">3,90 €</span></div>
+  <div class="zeile" style="left:1373px; top:384px; width:485px"><span class="n">Börek-Teller</span><span class="punkte"></span><span class="pr">7,90 €</span></div>
+
+  <!-- Sandwiches -->
+  <div class="kopfzeile" id="k-sandwiches" style="left:990px; top:478px"><h2>Sandwiches</h2></div>
+  <span class="spalte" style="left:1595px; top:533px">EINZELN</span>
+  <span class="spalte" style="left:1772px; top:533px">IM MENÜ</span>
+  <div class="feld" id="f-sandwiches" style="left:972px; top:568px; width:916px; height:468px"><div class="glanz"></div></div>
+  <img class="bild" src="../../assets/img/sandwich-sucuk.webp" style="left:992px; top:590px; width:196px" alt="">
+  <img class="bild" src="../../assets/img/sandwich-haehnchen.webp" style="left:996px; top:745px; width:188px" alt="">
+  <img class="bild" src="../../assets/img/sandwich-veggie.webp" style="left:992px; top:893px; width:196px" alt="">
+  <div class="sw-zeile" style="top:618px"><span class="n">Sucuk<sup>A, G</sup></span><span class="pr" style="left:278px">6,90 €</span><span class="pr" style="left:458px">8,90 €</span></div>
+  <div class="trenner" style="top:727px"></div>
+  <div class="sw-zeile" style="top:770px"><span class="n">Hähnchen<sup>A, C, G</sup></span><span class="pr" style="left:278px">6,90 €</span><span class="pr" style="left:458px">8,90 €</span></div>
+  <div class="trenner" style="top:880px"></div>
+  <div class="sw-zeile" style="top:921px"><span class="n">Vegetarisch<sup>A, G</sup></span><span class="pr" style="left:278px">4,90 €</span><span class="pr" style="left:458px">6,90 €</span></div>
+
+  <canvas class="fx" id="fx-dampf" width="1920" height="1080"></canvas>
+  <div class="vignette"></div>
+</div>
+
+<script src="../vendor/gsap.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const DAUER = 10, FPS = 30, W = 1920, H = 1080, TAU = Math.PI * 2;
+  window.DAUER = DAUER;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  gsap.config({ force3D: false });
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut', lazy: false } });
+
+  // Bilder schweben ruhig (je eine ganze Zahl von Perioden in 10 s)
+  [['#b-goezleme', 0, 7], ['#b-boerek', 1.3, 6], ['#b-suppe', 2.1, 6]].forEach(([sel, ph, hub]) => {
+    tl.fromTo(sel, { y: 0 }, { keyframes: [{ y: -hub, duration: 2.5 }, { y: 0, duration: 2.5 }, { y: hub * 0.6, duration: 2.5 }, { y: 0, duration: 2.5 }], ease: 'sine.inOut' }, 0);
+  });
+
+  // Lichtband wandert durch die vier Bereiche: Gözleme · Suppe · Börek · Sandwiches (je 2,5 s)
+  const BEREICHE = [
+    { feld: '#f-goezleme .glanz', kopf: '#k-goezleme h2', s: 0.0 },
+    { feld: '#f-suppe .glanz', kopf: '.suppe-text h3', s: 2.5 },
+    { feld: '#f-boerek .glanz', kopf: '#k-boerek h2', s: 5.0 },
+    { feld: '#f-sandwiches .glanz', kopf: '#k-sandwiches h2', s: 7.5 },
+  ];
+  BEREICHE.forEach((b) => {
+    gsap.set([b.feld], { opacity: 0 });
+    // jede Hervorhebung ist vor dem Ende ihres Abschnitts wieder aus: am Schleifenende ist nichts hervorgehoben
+    tl.to(b.feld, { opacity: 1, duration: 0.5, ease: 'power2.out' }, b.s + 0.1);
+    tl.to(b.feld, { opacity: 0, duration: 0.5, ease: 'power2.in' }, b.s + 1.9);
+    tl.to(b.kopf, { color: '#F1D99C', duration: 0.45 }, b.s + 0.1);
+    tl.to(b.kopf, { color: '#F7EFDF', duration: 0.45 }, b.s + 1.95);
+  });
+  // Preis der Suppe pulst, wenn sie dran ist; NEU wippt kurz
+  tl.to('#pr-suppe', { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut', transformOrigin: '100% 60%' }, 3.1);
+  tl.to('#neu', { rotation: -6, duration: 0.18, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 50%' }, 2.7);
+  // Licht wandert sanft hin und zurück
+  tl.fromTo('#licht', { x: 0, y: 0 }, { keyframes: [{ x: 220, y: 40, duration: 5 }, { x: 0, y: 0, duration: 5 }], ease: 'sine.inOut' }, 0);
+  tl.set({}, {}, DAUER);
+
+  // ---------------------------------------------------------------- Staub und Dampf
+  const staub = $('#fx-staub').getContext('2d'), dampf = $('#fx-dampf').getContext('2d');
+  function sprite(r, stops) {
+    const c = document.createElement('canvas'); c.width = c.height = r * 2; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, f]) => gr.addColorStop(o, f));
+    g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
+  }
+  const S_STAUB = sprite(16, [[0, 'rgba(255,236,200,0.9)'], [0.35, 'rgba(255,220,160,0.35)'], [1, 'rgba(255,220,160,0)']]);
+  const S_DAMPF = sprite(64, [[0, 'rgba(255,255,255,0.55)'], [0.5, 'rgba(255,255,255,0.18)'], [1, 'rgba(255,255,255,0)']]);
+  const STAUB = Array.from({ length: 46 }, (_, i) => ({ x0: rnd(i, 1) * W, y0: rnd(i, 2) * H, k: 1 + Math.floor(rnd(i, 3) * 2), a: 20 + rnd(i, 4) * 50,
+    m: 1 + Math.floor(rnd(i, 5) * 2), ph: rnd(i, 6) * TAU, r: 2 + rnd(i, 7) * 4, al: 0.15 + rnd(i, 8) * 0.35 }));
+  const QUELLEN = $$('[data-dampf]').map((el, k) => { const [fx, fy, fb] = el.dataset.dampf.split(',').map(Number); return { el, fx, fy, fb, k }; });
+  const DT = 1 / 15, LEBEN = 3.0, ANZ = Math.round(DAUER / DT);
+  function box(el) {
+    const r = el.getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
+    return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+  }
+  function zeichne(t) {
+    staub.clearRect(0, 0, W, H);
+    staub.globalCompositeOperation = 'lighter';
+    for (const p of STAUB) {
+      const y = ((p.y0 - (H + 40) * p.k * t / DAUER) % (H + 40) + (H + 40)) % (H + 40) - 20;
+      const x = p.x0 + p.a * Math.sin(TAU * p.m * t / DAUER + p.ph);
+      staub.globalAlpha = p.al * (0.6 + 0.4 * Math.sin(TAU * 2 * t / DAUER + p.ph));
+      staub.drawImage(S_STAUB, x - p.r * 2, y - p.r * 2, p.r * 4, p.r * 4);
+    }
+    staub.globalCompositeOperation = 'source-over'; staub.globalAlpha = 1;
+    dampf.clearRect(0, 0, W, H);
+    dampf.globalCompositeOperation = 'screen';
+    for (const q of QUELLEN) {
+      const b = box(q.el), ex = b.x + b.w * q.fx, ey = b.y + b.h * q.fy, breite = b.w * q.fb, sk = Math.min(1.2, breite / 220);
+      const j1 = Math.floor(t / DT), j0 = Math.floor((t - LEBEN * 1.4) / DT);
+      for (let j = j0; j <= j1; j++) {
+        const id = ((j % ANZ) + ANZ) % ANZ + q.k * 10000;
+        const L = LEBEN * (0.75 + rnd(id, 1) * 0.6), age = t - j * DT;
+        if (age < 0 || age > L) continue;
+        const u = age / L, schliere = id % 3 === 0;
+        const x = ex + (rnd(id, 2) - 0.5) * breite * 0.6 * (1 - 0.35 * u) + Math.sin(age * (0.9 + rnd(id, 3) * 0.8) + rnd(id, 4) * TAU) * (8 + 26 * u) * sk;
+        const y = ey - age * (46 + rnd(id, 6) * 36) * (0.5 + 0.5 * sk);
+        const r = (schliere ? 6 + rnd(id, 7) * 7 : 11 + rnd(id, 7) * 14) * (0.5 + u * 1.8) * sk;
+        const ein = Math.min(1, u / 0.15), aus = u < 0.4 ? 1 : 1 - (u - 0.4) / 0.6;
+        const a = ein * ein * (3 - 2 * ein) * aus * aus * (schliere ? 0.2 + rnd(id, 8) * 0.12 : 0.13 + rnd(id, 8) * 0.1);
+        if (a < 0.003) continue;
+        dampf.globalAlpha = a;
+        dampf.save(); dampf.translate(x, y); dampf.rotate((rnd(id, 9) - 0.5) * 0.6);
+        const streck = schliere ? 4 : 1.7;
+        dampf.drawImage(S_DAMPF, -r, -r * streck, r * 2, r * 2 * streck);
+        dampf.restore();
+      }
+    }
+    dampf.globalAlpha = 1; dampf.globalCompositeOperation = 'source-over';
+  }
+
+  window.renderAt = (t) => { t = ((t % DAUER) + DAUER) % DAUER; tl.seek(t, false); zeichne(t); };
+  window.bereit = document.fonts.ready.then(() => Promise.all($$('img').map((im) => im.decode().catch(() => {})))).then(() => { window.renderAt(0); return true; });
+  if (!/[?&]render=1/.test(location.search)) {
+    const start = performance.now();
+    const lauf = () => { window.renderAt((performance.now() - start) / 1000); requestAnimationFrame(lauf); };
+    window.bereit.then(() => requestAnimationFrame(lauf));
+  }
+})();
+</script>
+</body>
+</html>
