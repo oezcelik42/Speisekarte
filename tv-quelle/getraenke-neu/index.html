@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Getränke neu · Sirup-Zeile für die Übersicht</title>
+<!-- Nur die Zeile „Sirup nach Wahl“ auf durchsichtigem Grund. kodieren.py getraenke-neu setzt sie in die linke Hälfte
+     der Übersicht von tv/media/getraenke-neu.mp4 (Lage wie auf dem Bildschirm, wenn die Übersicht geschlossen ist).
+     Stil wie die Leiste „Sirup nach Wahl“ der warmen Karte (../warm/index.html) und das Etikett „Milch nach Wahl“. -->
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+:root { --gold: #D9B46A; --gold-hell: #F1D99C; --creme: #F7EFDF; --creme-2: rgba(247, 239, 223, 0.86); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+/* unter „Matcha Latte“ / „Kräutertee“, bündig mit den Listen (x 45…915); die Hervorhebung der Gruppen endet bei y 1007 */
+#zeile { position: absolute; left: 45px; width: 870px; top: 1016px; height: 36px;
+  display: flex; align-items: center; justify-content: space-between; }
+.tag { padding: 5px 9px 4px; border-radius: 5px; background: var(--gold); font: 800 12px/1 'Montserrat', sans-serif;
+  letter-spacing: 0.14em; color: #16261C; white-space: nowrap; }
+.preis { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.preis .je { font: italic 400 21px/1 'Fraunces', serif; color: var(--creme-2); }
+.preis .p { font: 800 24px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.01em; }
+.sorte { display: flex; align-items: center; gap: 8px; font: 700 24px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.sorte svg { width: 25px; height: 25px; flex: none; }
+.sorte svg.f { fill: var(--gold); }
+.sorte svg.s { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <div id="zeile">
+    <span class="tag">SIRUP NACH WAHL</span>
+    <div class="preis"><span class="je">je Sirup</span><span class="p">+ 0,50 €</span></div>
+    <span class="sorte"><svg class="f" viewBox="0 0 256 256"><path d="M209.35,131.09a42.24,42.24,0,0,0-6.82-3.090,42.24,42.24,0,0,0,6.82-3.09,38,38,0,1,0-38-65.82,43.33,43.33,0,0,0-6.08,4.36A42.94,42.94,0,0,0,166,56a38,38,0,0,0-76,0,42.94,42.94,0,0,0,.73,7.45,43.33,43.33,0,0,0-6.080-4.36,38,38,0,0,0-38,65.82A42.24,42.24,0,0,0,53.47,128a42.24,42.24,0,0,0-6.820,3.09,38,38,0,0,0,9.16,69.62,38.53,38.53,0,0,0,9.9,1.31,37.82,37.82,0,0,0,18.94-5.11,43.33,43.33,0,0,0,6.08-4.36A42.94,42.94,0,0,0,90,200a38,38,0,0,0,76,0,42.94,42.94,0,0,0-.73-7.45,43.33,43.33,0,0,0,6.08,4.36A37.82,37.82,0,0,0,190.29,202a38.53,38.53,0,0,0,9.9-1.31,38,38,0,0,0,9.16-69.62Zm-32-61.61a26,26,0,1,1,26,45c-4.77,2.75-14.92,6.15-36.4,7.47l-1.44-.08A38,38,0,0,0,152,98.58l.66-1.31C164.56,79.33,172.58,72.24,177.35,69.48ZM128,154a26,26,0,1,1,26-26A26,26,0,0,1,128,154Zm0-124a26,26,0,0,1,26,26c0,5.51-2.13,16-11.73,35.27-.26.4-.53.8-.79,1.21a37.88,37.88,0,0,0-27,0l-.79-1.22C104.13,72,102,61.51,102,56A26,26,0,0,1,128,30ZM52.65,114.52a26,26,0,0,1,26-45c4.77,2.76,12.79,9.850,24.67,27.79l.66,1.31a38,38,0,0,0-13.49,23.33l-1.44.08C67.57,120.67,57.42,117.27,52.65,114.52Zm26,72a26,26,0,0,1-26-45c4.77-2.75,14.92-6.15,36.4-7.47l1.44.08A38,38,0,0,0,104,157.42l-.66,1.31C91.44,176.67,83.42,183.76,78.65,186.52ZM128,226a26,26,0,0,1-26-26c0-5.51,2.13-16,11.73-35.27.26-.4.53-.8.79-1.21a37.88,37.88,0,0,0,27,0l.79,1.22C151.87,184,154,194.49,154,200A26,26,0,0,1,128,226Zm84.87-49a26,26,0,0,1-35.52,9.52c-4.77-2.76-12.79-9.850-24.67-27.79l-.66-1.31a38,38,0,0,0,13.49-23.33L167,134c21.48,1.32,31.63,4.72,36.4,7.47A26,26,0,0,1,212.87,177Z"/></svg>Vanille</span>
+    <span class="sorte"><svg class="f" viewBox="0 0 256 256"><path d="M222.72,67.9l-88-48.17a13.9,13.9,0,0,0-13.44,0l-88,48.18A14,14,0,0,0,26,80.18v95.64a14,14,0,0,0,7.28,12.27l88,48.18a13.92,13.92,0,0,0,13.44,0l88-48.18A14,14,0,0,0,230,175.82V80.18A14,14,0,0,0,222.72,67.9ZM127,30.25a2,2,0,0,1,1.92,0L212.51,76,128,122.24,43.49,76ZM39,177.57a2,2,0,0,1-1-1.75V86.66l84,46V223Zm177.920,0L134,223V132.64l84-46v89.16A2,2,0,0,1,217,177.57Z"/></svg>Karamell</span>
+    <span class="sorte"><svg class="s" viewBox="0 0 48 48"><path d="M24 6.5C22.6 9.4 19.2 11 15.6 12.8 10.6 15.3 7.5 20.2 7.5 26.5 7.5 35.5 15 42 24 42s16.5-6.5 16.5-15.5c0-6.3-3.1-11.2-8.1-13.7C28.8 11 25.4 9.4 24 6.5z"/><path d="M24 6.5V3.8"/><path d="M9.4 33.4c5.8-3.6 23.4-3.6 29.2 0"/><path d="M13.6 21.5c-1.2 2.4-1.4 5-.6 7.4"/><path d="M17.5 37.3h.01M24 38.6h.01M30.5 37.3h.01"/></svg>Haselnuss</span>
+  </div>
+<script>
+  window.DAUER = 1 / 30;            // ein einziges Bild
+  window.DURCHSICHTIG = true;       // render.cjs speichert mit Alphakanal
+  window.renderAt = () => {};
+  window.bereit = document.fonts.ready.then(() => true);
+</script>
+</body>
+</html>

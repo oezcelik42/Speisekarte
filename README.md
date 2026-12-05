@@ -38,7 +38,9 @@ und spielt die Karte in Dauerschleife ab. OK auf der Fernbedienung schaltet auf 
 - `tv/aussen/` – Außen-TV im Hochformat (1080 × 1920, ungedreht). `tv/aussen-andersrum/` war eine gedrehte
   Fassung und leitet jetzt nur noch auf `tv/aussen/` weiter.
 - `tv/getraenke-neu/` – Testfassung (52 s): Übersicht warme und kalte Getränke zusammen (29 s), danach je 10 s die
-  warme und die kalte Karte. Quelle: Projekt `getraenke-heiss-kalt` (HyperFrames).
+  warme und die kalte Karte. Quelle: Projekt `getraenke-heiss-kalt` (HyperFrames, nicht in diesem Repository). Seit
+  05.12.2026 mit Sirup: unten in der Übersicht die Zeile „Sirup nach Wahl“, dazu die neue warme Karte mit Sirup-Leiste;
+  umgebaut aus dem fertigen Video mit `tv-quelle/kodieren.py getraenke-neu`.
 - `tv/tv.js` – lädt das Video einmal ganz in den Arbeitsspeicher und spielt es von dort (kein Ruckeln, wenn das WLAN
   schwankt), stößt hängende Wiedergabe in Stufen wieder an, hält den Bildschirm wach, zeigt Hinweise nur kurz und holt
   neue Videofassungen. In den Seiten steht die Videoadresse deshalb in `data-src`, nicht in `src`.
@@ -46,8 +48,7 @@ und spielt die Karte in Dauerschleife ab. OK auf der Fernbedienung schaltet auf 
   5 Minuten erneut; vorher blieb sie dann dauerhaft beim Netz und hing bei schwachem Empfang.
 - `tv-quelle/` – Vorlagen der Bildschirmkarten (Türkische Spezialitäten mit Linsensuppe, Türkische Desserts mit den
   neuen Künefe- und Katmer-Fotos, Warme Getränke mit der Leiste „Sirup nach Wahl“) samt Render- und Kodierskript,
-  siehe `tv-quelle/LIESMICH.md`. Die Testfassung `tv/getraenke-neu/` zeigt den Sirup noch nicht (Quelle liegt im
-  Projekt `getraenke-heiss-kalt`).
+  siehe `tv-quelle/LIESMICH.md`. Dort steht auch, wie die Testfassung `tv/getraenke-neu/` zu ihrem Sirup kam.
 - Fehlersuche am Fernseher: die Seite mit `?info` öffnen, z. B. `tv/desserts-spezial/?info`. Oben links steht dann,
   ob das Video aus dem Speicher oder dem Netz läuft, wie viele Bilder der Fernseher verliert, wie oft der Wächter
   eingreifen musste, die Fenstergröße und der Browser. `?netz` spielt zum Vergleich ohne Speicher direkt aus dem Netz.

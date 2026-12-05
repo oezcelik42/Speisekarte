@@ -40,6 +40,7 @@ function server() {
   await page.evaluate(() => window.bereit);
   if (fehler.length) throw new Error('Fehler in der Seite:\n' + fehler.join('\n'));
   const dauer = await page.evaluate(() => window.DAUER);
+  const durchsichtig = await page.evaluate(() => !!window.DURCHSICHTIG);   // z. B. getraenke-neu: nur eine Zeile mit Alphakanal
   const probe = zeiten.length > 0;
   const ordner = path.join(__dirname, 'arbeit', probe ? `${karte}-probe` : karte);
   fs.mkdirSync(ordner, { recursive: true });
@@ -48,7 +49,7 @@ function server() {
   for (let i = 0; i < liste.length; i++) {
     await page.evaluate((x) => window.renderAt(x), liste[i]);
     const name = probe ? `t${liste[i].toFixed(2)}.png` : `${String(i).padStart(5, '0')}.png`;
-    await page.screenshot({ path: path.join(ordner, name) });
+    await page.screenshot({ path: path.join(ordner, name), omitBackground: durchsichtig });
     if (!probe && i % 60 === 0) console.log(`Bild ${i + 1}/${liste.length} (${((Date.now() - start) / 1000).toFixed(0)} s)`);
   }
   if (fehler.length) throw new Error('Fehler in der Seite:\n' + fehler.join('\n'));
