@@ -1,0 +1,74 @@
+# Aufträge aus der Menü-App
+
+Der Inhaber spricht oder tippt in der Menü-App (`app/`, Android-Hülle in `app-android/`) eine Änderung, zum
+Beispiel „Künefe kostet ab sofort 8,90 €“, und hängt bei Bedarf Fotos, Videos oder Dateien an. Claude setzt die
+Änderung in GitHub Actions um und schickt Vorschaubilder zurück. Live geht erst etwas, wenn in der App
+„Freigeben“ getippt wird.
+
+## Ablauf
+
+1. Die App legt ein Issue an. Anhänge lädt sie in den Zweig `anhaenge` (`<nr>/<zeitstempel>-<i>-<name>`), dann
+   setzt sie das Label `auftrag`.
+2. `.github/workflows/auftrag.yml` startet bei diesem Label oder bei jedem weiteren Kommentar des Inhabers:
+   - `annehmen` setzt das Label `in-arbeit`.
+   - `arbeiten` holt Issue, Kommentare und Anhänge (`auftrag.py vorbereiten`), dann arbeitet Claude Code auf dem
+     Zweig `auftrag-<nr>`. Dieser Job hat **kein Schreibrecht** auf das Repository. Die Commits gehen als
+     Git-Bündel an den nächsten Job, die Regeln für Claude stehen in `regeln.md`.
+   - `abliefern` lädt den Zweig `auftrag-<nr>` hoch, legt die Vorschaubilder nach
+     `anhaenge:<nr>/vorschau-<lauf>-<versuch>/` und antwortet mit einem Kommentar. Danach steht eines der Labels
+     `vorschau`, `rueckfrage` oder `fehler`.
+3. In der App:
+   - **Freigeben** führt `auftrag-<nr>` über die Merges-API in `main` zusammen. GitHub Pages veröffentlicht nach
+     etwa einer Minute, die Fernseher holen neue Videos über die `?v=`-Nummern. Danach löscht die App den Zweig und
+     schließt das Issue als erledigt.
+   - **Ändern** oder eine Antwort auf eine Rückfrage schickt einen Kommentar, Claude macht auf demselben Zweig weiter.
+   - **Verwerfen** schließt das Issue als „not planned“ und löscht den Zweig.
+   - Gab es beim Freigeben einen Konflikt, weil `main` inzwischen geändert wurde, bittet die App Claude per
+     Kommentar, den Zweig anzupassen (der Workflow führt `origin/main` vorher hinein).
+
+## Einmal einrichten
+
+- **Schlüssel für Claude** als Repository-Secret unter Settings → Secrets and variables → Actions:
+  - `ANTHROPIC_API_KEY`: API-Schlüssel aus der Claude Console (platform.claude.com), dort mit Guthaben und
+    Ausgabenlimit. Abgerechnet wird pro Durchgang nach Verbrauch.
+  - oder `CLAUDE_CODE_OAUTH_TOKEN`: mit `claude setup-token` auf einem Computer erzeugt, läuft über ein
+    Claude-Abo. Ist er gesetzt, hat er Vorrang.
+  Fehlt beides, antwortet der Workflow mit einer Anleitung statt mit einer Änderung.
+- **Zugangsschlüssel für die App**: ein fine-grained Personal Access Token des Kontos `oezcelik42`, nur für dieses
+  Repository, mit Contents und Issues jeweils „Read and write“. Die App führt durch die Erstellung und speichert ihn
+  nur auf dem Handy. Weil die Freigabe mit diesem Schlüssel und nicht mit dem Actions-Token passiert, löst sie den
+  Pages-Build aus.
+
+## Marken in Issues und Kommentaren
+
+- `<!-- menue-app {"v":1,"anhaenge":[...]} -->`: Nachricht aus der App mit den Pfaden der Anhänge im Zweig
+  `anhaenge`. Darüber steht eine sichtbare Liste „📎 Anhänge:“ für Menschen.
+- `<!-- menue-app:info {...} -->`: Hinweise der App (freigegeben, verworfen). Sie starten keinen Durchgang.
+- `<!-- menue-antwort {"v":1,"status":...,"bilder":[...],"kosten":...} -->`: Antwort der Automatik. Die App liest
+  daraus Status, Vorschaubilder und Kosten.
+
+## Sicherheit
+
+- Das Repository ist öffentlich, also sind Aufträge, Anhänge und Antworten für alle sichtbar. Die App weist darauf hin.
+- Nur der Inhaber löst Durchgänge aus: Das Label setzen können nur Mitglieder, und Kommentare zählen nur vom
+  Repository-Besitzer. Kommentare anderer ignorieren Workflow und App.
+- Claude läuft ohne Schreibrecht und ohne Zugriff auf Secrets außer seinem eigenen Schlüssel. Ein Durchgang darf
+  höchstens 10 $ kosten (`--max-budget-usd`) und 90 Minuten dauern.
+
+## Kosten
+
+Claude Opus 5.5 kostet 4 $ je Million Eingabe- und 20 $ je Million Ausgabe-Tokens; wiederholte Eingaben aus dem
+Cache 0,20 $. Ein Durchgang mit Preisänderung und neu gerenderten Videos liegt erfahrungsgemäß bei einigen Dollar.
+Die tatsächlichen Kosten stehen unter jeder Antwort und als Monatssumme in den Einstellungen der App.
+
+## Testen ohne Claude
+
+Ein Issue mit den Labels `testlauf` und `auftrag` durchläuft alles außer Claude: Es entsteht `app/testlauf.txt` als
+Änderung und ein Testbild als Vorschau. Danach in der App verwerfen, nicht freigeben.
+
+## Fehlersuche
+
+- Hängt ein Auftrag auf „Claude arbeitet“, unter Actions → Auftrag den Lauf öffnen. Das Protokoll zeigt jeden Schritt
+  von Claude; das Ergebnis jedes Laufs liegt 14 Tage als Artefakt „ergebnis“ bereit.
+- Die App zeigt nach fünf Minuten ohne Start bzw. nach 100 Minuten Arbeit „Neu starten“ an.
+- Die Android-App baut `.github/workflows/app-apk.yml` bei Änderungen unter `app-android/`.

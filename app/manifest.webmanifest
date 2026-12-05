@@ -1,0 +1,17 @@
+{
+  "name": "Helvacı Menü-App",
+  "short_name": "Helvacı Menü",
+  "description": "Änderungen für Speisekarte und Fernseher an Claude schicken und freigeben.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10241A",
+  "theme_color": "#10241A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

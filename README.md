@@ -14,6 +14,13 @@ Online: https://oezcelik42.github.io/Speisekarte/
 `python3 assets-src/build.py --inline` erzeugt zusätzlich `Vorschau_Speisekarte.html`: eine einzelne Datei
 mit allem drin, zum Verschicken (wird nicht hochgeladen).
 
+## Änderungen per Handy: Menü-App
+
+Unter https://oezcelik42.github.io/Speisekarte/app/ (oder als Android-App:
+https://github.com/oezcelik42/Speisekarte/releases/download/app/helvaci-menue.apk) lassen sich Änderungen
+sprechen oder tippen, mit Fotos, Videos und Dateien. Claude setzt sie in GitHub Actions um und schickt eine
+Vorschau; live geht es erst nach „Freigeben“. Einrichtung, Ablauf und Kosten: `.github/auftrag/LIESMICH.md`.
+
 ## Aufbau
 
 - `index.html` – die fertige Seite. Die deutsche Karte steht fest im HTML, deshalb ist sie auch ohne

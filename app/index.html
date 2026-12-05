@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#10241A">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Helvacı Menü</title>
+<!-- Menü-App: Aufträge an Claude schicken (Ablauf: .github/auftrag/LIESMICH.md). Läuft im Browser und in der Android-App (app-android/). -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<div class="app">
+  <header class="kopf" id="kopf"></header>
+  <main class="inhalt" id="inhalt"></main>
+  <footer class="fuss" id="fuss"></footer>
+</div>
+<div class="betrachter" id="betrachter" hidden></div>
+<div class="dialog" id="dialog" hidden></div>
+<div class="sperre" id="sperre" hidden><div class="sperre-box"><span class="kreisel"></span><span id="sperre-text"></span></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="f-foto" accept="image/*,video/*" multiple hidden>
+<input type="file" id="f-datei" multiple hidden>
+<script src="app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+# Aufträge aus der Menü-App (app/): Claude arbeitet sie ab, Vorschau und Antwort kommen als Kommentar zurück.
+# Live geht erst etwas, wenn der Inhaber in der App „Freigeben“ tippt. Ablauf: .github/auftrag/LIESMICH.md
+name: Auftrag
+run-name: "Auftrag #${{ github.event.issue.number }}"
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: auftrag-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  annehmen:
+    # Nur der Inhaber: Die App setzt das Label „auftrag“, Nachträge sind seine Kommentare.
+    # Hinweise der App (Freigabe, Verwerfen) tragen „menue-app:info“ und starten nichts.
+    if: >-
+      github.event.issue.state == 'open' && (
+        (github.event_name == 'issues' && github.event.label.name == 'auftrag'
+          && github.event.sender.login == github.repository_owner)
+        || (github.event_name == 'issue_comment' && !github.event.issue.pull_request
+          && contains(github.event.issue.labels.*.name, 'auftrag')
+          && github.event.comment.user.login == github.repository_owner
+          && !contains(github.event.comment.body, '<!-- menue-app:info'))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Als „in Arbeit“ markieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NR: ${{ github.event.issue.number }}
+        run: |
+          for l in vorschau rueckfrage fehler; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$NR/labels/$l" --silent 2>/dev/null || true
+          done
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NR/labels" -f "labels[]=in-arbeit" --silent
+
+  arbeiten:
+    # Claude arbeitet ohne Schreibrecht: Der Zweig geht als Bündel an „abliefern“, das ihn hochlädt.
+    needs: annehmen
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      neu: ${{ steps.ergebnis.outputs.neu }}
+    env:
+      NR: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: Zweig vorbereiten
+        run: |
+          set -euo pipefail
+          A="$RUNNER_TEMP/auftrag"; W="$RUNNER_TEMP/werkzeug"
+          echo "A=$A" >> "$GITHUB_ENV"; echo "W=$W" >> "$GITHUB_ENV"
+          mkdir -p "$A/anhaenge" "$A/vorschau" "$A/ergebnis" "$W"
+          cp -r .github/auftrag/. "$W/"          # Werkzeuge immer aus main, nicht aus dem Auftragszweig
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          Z="auftrag-$NR"
+          if git rev-parse -q --verify "refs/remotes/origin/$Z" >/dev/null; then
+            git checkout -q -B "$Z" "origin/$Z"
+            git merge --no-edit -q origin/main || echo "MERGE_KONFLIKT=1" >> "$GITHUB_ENV"
+          else
+            git checkout -q -B "$Z" origin/main
+          fi
+          echo "START=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Auftrag und Anhänge holen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAT_API_SCHLUESSEL: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+          HAT_ABO_SCHLUESSEL: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: python3 "$W/auftrag.py" vorbereiten
+
+      - uses: actions/setup-python@v5
+        if: env.CLAUDE == '1'
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        if: env.CLAUDE == '1'
+        with:
+          node-version: '22'
+
+      - name: Werkzeuge installieren (ffmpeg, Playwright, Claude Code)
+        if: env.CLAUDE == '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet numpy pillow
+          cd "$W" && npm init -y >/dev/null
+          npm install --silent --no-audit --no-fund playwright@1.63.0 @anthropic-ai/claude-code@latest
+          npx playwright install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$W/node_modules" >> "$GITHUB_ENV"
+          echo "$W/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Claude arbeitet
+        if: env.CLAUDE == '1'
+        env:
+          KEY_API: ${{ secrets.ANTHROPIC_API_KEY }}
+          KEY_ABO: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          # Abo-Schlüssel (claude setup-token) hat Vorrang, sonst der API-Schlüssel.
+          if [ -n "$KEY_ABO" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$KEY_ABO"; else export ANTHROPIC_API_KEY="$KEY_API"; fi
+          unset KEY_API KEY_ABO
+          set +e
+          claude -p "$(cat "$A/prompt.md")" \
+            --model claude-opus-5-5 --fallback-model claude-sonnet-5-5 --effort high \
+            --max-budget-usd 10 \
+            --dangerously-skip-permissions \
+            --append-system-prompt "$(cat "$A/regeln.md")" \
+            --add-dir "$A" \
+            --output-format stream-json --verbose \
+            2> "$A/claude-fehler.log" | tee "$A/verlauf.jsonl" | python3 -u "$W/auftrag.py" protokoll
+          echo "CLAUDE_EXIT=${PIPESTATUS[0]}" >> "$GITHUB_ENV"
+          tail -c 3000 "$A/claude-fehler.log"
+
+      - name: Testlauf ohne Claude
+        if: env.TESTLAUF == '1'
+        run: |
+          set -euo pipefail
+          date -u +"Testlauf für Auftrag #$NR, %Y-%m-%d %H:%M UTC" > app/testlauf.txt
+          git add app/testlauf.txt
+          git commit -q -m "Testlauf für Auftrag #$NR"
+          cp tv/media/warm.jpg "$A/vorschau/testbild.jpg"
+          printf 'STATUS: vorschau\n\nTestlauf ohne Claude: Die Datei app/testlauf.txt wurde angelegt. Bitte verwerfen, nicht freigeben.\n' > "$A/antwort.md"
+
+      - name: Ergebnis einsammeln
+        id: ergebnis
+        if: always()
+        run: python3 "$W/auftrag.py" einsammeln
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ergebnis
+          path: ${{ runner.temp }}/auftrag/ergebnis
+          retention-days: 14
+
+  abliefern:
+    needs: [annehmen, arbeiten]
+    if: always() && needs.annehmen.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    env:
+      NR: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ergebnis
+          path: ${{ runner.temp }}/ergebnis
+
+      - name: Zweig hochladen
+        id: zweig
+        if: needs.arbeiten.outputs.neu == 'true'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git fetch -q "$RUNNER_TEMP/ergebnis/aenderung.bundle" "+auftrag-$NR:refs/heads/auftrag-$NR"
+          git push -q --force origin "refs/heads/auftrag-$NR:refs/heads/auftrag-$NR"
+
+      - name: Antwort und Vorschau schicken
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARBEIT: ${{ needs.arbeiten.result }}
+          NEU: ${{ needs.arbeiten.outputs.neu }}
+          PUSH: ${{ steps.zweig.outcome }}
+        run: python3 .github/auftrag/auftrag.py abliefern

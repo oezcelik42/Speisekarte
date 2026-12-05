@@ -1,0 +1,18 @@
+// Android-Hülle der Menü-App: lädt https://oezcelik42.github.io/Speisekarte/app/ und ergänzt Spracheingabe,
+// Kamera und Dateiauswahl. Gebaut wird in GitHub Actions (.github/workflows/app-apk.yml).
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'HelvaciMenue'
+include ':app'
