@@ -29,7 +29,8 @@ import java.util.Locale;
 /**
  * Hülle um die Menü-App (app/ im Repository, veröffentlicht über GitHub Pages). Die ganze Logik steckt in der
  * Webseite; hier kommen nur dazu: Spracherkennung des Handys, Kamera und Dateiauswahl, Zurück-Taste,
- * fremde Links im Browser öffnen und eine Seite für „keine Verbindung“.
+ * fremde Links im Browser öffnen und eine Seite für „keine Verbindung“. Deren Texte folgen der Sprache, die die
+ * Webseite zuletzt gemeldet hat (MenueApp.sprache), vorher der Sprache des Handys.
  */
 public class MainActivity extends Activity {
     private static final String START = "https://oezcelik42.github.io/Speisekarte/app/";
@@ -134,16 +135,29 @@ public class MainActivity extends Activity {
 
     private void zeigeOffline() {
         offline = true;
-        String html = "<!doctype html><html lang=de><meta charset=utf-8>"
+        String html = "<!doctype html><html lang=" + uiSprache() + "><meta charset=utf-8>"
                 + "<meta name=viewport content='width=device-width,initial-scale=1'>"
                 + "<body style='margin:0;min-height:100vh;display:grid;place-items:center;background:#10241A;"
                 + "color:#F7EFDF;font:16px/1.5 sans-serif;text-align:center'><div style='padding:24px'>"
-                + "<h1 style='font:600 26px Georgia,serif;color:#D9B46A;margin:0 0 12px'>Keine Verbindung</h1>"
-                + "<p>Die Menü-App braucht Internet. Prüft WLAN oder mobile Daten.</p>"
+                + "<h1 style='font:600 26px Georgia,serif;color:#D9B46A;margin:0 0 12px'>"
+                + text("Keine Verbindung", "Bağlantı yok") + "</h1>"
+                + "<p>" + text("Die Menü-App braucht Internet. Prüft WLAN oder mobile Daten.",
+                        "Menü uygulaması internet gerektirir. Wi-Fi'yi ya da mobil veriyi kontrol edin.") + "</p>"
                 + "<button onclick='MenueApp.neuLaden()' style='margin-top:16px;font:700 16px sans-serif;"
                 + "padding:15px 30px;border:0;border-radius:14px;background:#D9B46A;color:#16261C'>"
-                + "Nochmal versuchen</button></div>";
+                + text("Nochmal versuchen", "Tekrar dene") + "</button></div>";
         web.loadDataWithBaseURL(START, html, "text/html", "utf-8", null);
+    }
+
+    // Sprache der Oberfläche: „de“ oder „tr“, gemeldet von der Webseite, sonst die des Handys
+    private String uiSprache() {
+        String s = getSharedPreferences("menue", MODE_PRIVATE).getString("sprache", null);
+        if ("de".equals(s) || "tr".equals(s)) return s;
+        return "tr".equals(Locale.getDefault().getLanguage()) ? "tr" : "de";
+    }
+
+    private String text(String de, String tr) {
+        return "tr".equals(uiSprache()) ? tr : de;
     }
 
     private void js(String code) {
@@ -206,8 +220,8 @@ public class MainActivity extends Activity {
         }
         if (video) kamera.add(new Intent(MediaStore.ACTION_VIDEO_CAPTURE));
 
-        Intent waehler = Intent.createChooser(auswahl,
-                bild && video ? "Foto oder Video" : bild ? "Foto" : video ? "Video" : "Datei");
+        Intent waehler = Intent.createChooser(auswahl, bild && video ? text("Foto oder Video", "Fotoğraf veya video")
+                : bild ? text("Foto", "Fotoğraf") : video ? "Video" : text("Datei", "Dosya"));
         if (!kamera.isEmpty()) waehler.putExtra(Intent.EXTRA_INITIAL_INTENTS, kamera.toArray(new Intent[0]));
         try {
             startActivityForResult(waehler, ANFRAGE_DATEI);
@@ -235,7 +249,7 @@ public class MainActivity extends Activity {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, sprache);
-        i.putExtra(RecognizerIntent.EXTRA_PROMPT, sprache.startsWith("tr") ? "Siparişinizi söyleyin" : "Sprecht euren Auftrag");
+        i.putExtra(RecognizerIntent.EXTRA_PROMPT, sprache.startsWith("tr") ? "Talebinizi söyleyin" : "Sprecht euren Auftrag");
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
         try {
             startActivityForResult(i, ANFRAGE_SPRACHE);
@@ -301,6 +315,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String version() {
             return MainActivity.this.version();
+        }
+
+        @JavascriptInterface
+        public void sprache(String s) {
+            if ("de".equals(s) || "tr".equals(s)) {
+                getSharedPreferences("menue", MODE_PRIVATE).edit().putString("sprache", s).apply();
+            }
         }
     }
 }

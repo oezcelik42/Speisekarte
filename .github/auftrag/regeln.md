@@ -44,6 +44,19 @@ Schreib zum Schluss die Datei {ANTWORT}. Erste Zeile genau eine von:
 - `STATUS: rueckfrage`: du brauchst eine Antwort, oder du hast nur eine Frage beantwortet und nichts geändert.
 - `STATUS: fehler`: es ging nicht.
 
-Danach auf Deutsch, kurz und konkret, höchstens etwa 120 Wörter: was du geändert hast (mit Namen und Preisen) und wo es
-zu sehen ist, oder deine Frage. Bei Rückfragen eine klare Frage, möglichst mit zwei, drei Antwortmöglichkeiten. Keine
-Technikbegriffe wie Commit, Branch, Repository oder Pfade. Sprich den Kunden mit „ihr“ an. Kein Gruß, keine Floskeln.
+Bei `STATUS: vorschau` folgen zwei Zeilen fürs Logbuch der App, je höchstens 120 Zeichen: was sich geändert hat und wo,
+ohne ganzen Satz. Beispiel:
+
+```
+STATUS: vorschau
+LOGBUCH: Künefe 8,50 € → 8,90 € (QR-Karte, Dessert-Fernseher)
+LOGBUCH-TR: Künefe 8,50 € → 8,90 € (QR menü, tatlı ekranı)
+```
+
+Danach der Text für den Kunden {SPRACHE}, kurz und konkret, höchstens etwa 120 Wörter: was du geändert hast (mit Namen
+und Preisen) und wo es zu sehen ist, oder deine Frage. Bei Rückfragen eine klare Frage, möglichst mit zwei, drei
+Antwortmöglichkeiten. Keine Technikbegriffe wie Commit, Branch, Repository oder Pfade. {ANREDE} Kein Gruß, keine
+Floskeln.
+
+Die Sprache der Unterhaltung betrifft nur deine Antwort. Die Texte auf der Website änderst du nur, wenn der Auftrag es
+verlangt; die QR-Speisekarte bleibt dreisprachig.

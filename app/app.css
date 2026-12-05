@@ -198,6 +198,53 @@ input, textarea { font: inherit; font-size: 16px; color: var(--creme); }
 .chip.live { color: var(--ok); }
 @keyframes blinken { 50% { opacity: 0.25; } }
 
+.mehr {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 14px 12px 16px; margin-top: 4px;
+  border: 1px dashed var(--linie); border-radius: 16px; color: var(--gold-hell); font-weight: 600; text-decoration: none;
+  touch-action: manipulation; -webkit-touch-callout: none; transition: transform 120ms var(--aus), border-color 120ms;
+}
+.mehr span { flex: 1; }
+.mehr:active { transform: scale(0.985); border-color: var(--gold); }
+
+/* ---------- Sprache (Deutsch/Türkçe) */
+.umschalter { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 12px; background: var(--gruen-3); border: 1px solid var(--linie); }
+.umschalter button {
+  min-width: 44px; height: 40px; padding: 0 10px; border-radius: 9px;
+  font: 700 13px/1 "Montserrat", sans-serif; letter-spacing: 0.06em; color: var(--creme-2);
+  transition: background 140ms var(--aus), color 140ms, transform 120ms var(--aus);
+}
+.umschalter button[aria-pressed="true"] { background: var(--gold); color: var(--tinte); }
+.umschalter button:active { transform: scale(0.96); }
+.umschalter.gross { display: flex; width: 100%; }
+.umschalter.gross button { flex: 1; height: 46px; font: 600 16px/1 "Montserrat", sans-serif; letter-spacing: 0; }
+
+/* ---------- Logbuch */
+.suche {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 6px 0 14px; margin-bottom: 12px;
+  background: var(--gruen-2); border: 1.5px solid var(--linie); border-radius: 14px; color: var(--creme-2);
+}
+.suche:focus-within { border-color: var(--gold); }
+.suche input { flex: 1; height: 100%; background: none; border: 0; outline: none; padding: 0; }
+.suche input::placeholder { color: #8d9a8f; }
+.log-summe { margin: 0 2px; font-size: 14px; color: var(--creme-2); }
+.log-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 18px; color: var(--gold); margin: 24px 2px 10px; }
+.log-kopf small { font: 600 13px/1 "Montserrat", sans-serif; color: var(--creme-2); white-space: nowrap; }
+.log-eintrag {
+  display: grid; grid-template-columns: 40px 1fr; gap: 12px; text-decoration: none; color: inherit;
+  background: var(--gruen-2); border: 1px solid var(--linie); border-radius: 16px; padding: 14px 16px 14px 10px; margin-bottom: 8px;
+  touch-action: manipulation; -webkit-touch-callout: none; transition: transform 120ms var(--aus), border-color 120ms;
+}
+.log-eintrag:active { transform: scale(0.985); border-color: var(--gold); }
+.log-eintrag.verworfen { opacity: 0.62; }
+.log-tag { display: flex; flex-direction: column; align-items: center; padding-top: 1px; }
+.log-tag b { font: 600 24px/1 "Fraunces", serif; color: var(--creme); }
+.log-tag small { margin-top: 5px; font: 700 10px/1 "Montserrat", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.log-text { display: flex; flex-direction: column; gap: 6px; }
+.log-text .titel { font: 600 16px/1.3 "Fraunces", serif; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.log-text .was { font-size: 14px; line-height: 1.45; color: var(--creme-2); overflow-wrap: anywhere; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.log-text .zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 2px; }
+.log-text .meta { font-size: 13px; color: var(--creme-2); }
+
 /* ---------- Verlauf */
 .verlauf { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
 .nachricht { border-radius: 16px; padding: 12px 14px; max-width: 100%; }
@@ -264,7 +311,8 @@ input, textarea { font: inherit; font-size: 16px; color: var(--creme); }
 .toast.ok { border-color: var(--ok); }
 
 @media (hover: hover) and (pointer: fine) {
-  .auftrag:hover, .karte .zweit:hover { border-color: var(--gold); }
+  .auftrag:hover, .karte .zweit:hover, .mehr:hover, .log-eintrag:hover { border-color: var(--gold); }
+  .umschalter button[aria-pressed="false"]:hover { color: var(--creme); }
   .symbolknopf:hover, .werkzeug:hover { background: var(--gruen-3); }
   .haupt:hover { background: var(--gold-hell); }
 }

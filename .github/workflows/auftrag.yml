@@ -138,7 +138,11 @@ jobs:
           git add app/testlauf.txt
           git commit -q -m "Testlauf für Auftrag #$NR"
           cp tv/media/warm.jpg "$A/vorschau/testbild.jpg"
-          printf 'STATUS: vorschau\n\nTestlauf ohne Claude: Die Datei app/testlauf.txt wurde angelegt. Bitte verwerfen, nicht freigeben.\n' > "$A/antwort.md"
+          if [ "${SPRACHE:-de}" = tr ]; then
+            printf 'STATUS: vorschau\n\nClaude olmadan test: app/testlauf.txt dosyası oluşturuldu. Lütfen iptal edin, yayınlamayın.\n' > "$A/antwort.md"
+          else
+            printf 'STATUS: vorschau\n\nTestlauf ohne Claude: Die Datei app/testlauf.txt wurde angelegt. Bitte verwerfen, nicht freigeben.\n' > "$A/antwort.md"
+          fi
 
       - name: Ergebnis einsammeln
         id: ergebnis

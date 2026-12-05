@@ -8,6 +8,8 @@
   python3 auftrag.py abliefern     Vorschaubilder auf „anhaenge“ hochladen, Kommentar schreiben, Labels setzen
 
 Nur Standardbibliothek. Umgebung: GITHUB_REPOSITORY, NR, A, W, GH_TOKEN, GITHUB_ENV, GITHUB_OUTPUT, RUNNER_TEMP.
+Sprache: Die App schreibt ihre Sprache („de“ oder „tr“) in die Marke jeder Nachricht. Claudes Antwort und die festen
+Texte dieses Skripts folgen der letzten Nachricht des Kunden (Umgebungsvariable SPRACHE).
 """
 import base64
 import datetime
@@ -33,6 +35,8 @@ MARKE_APP = 'menue-app'           # <!-- menue-app {...} --> in Nachrichten aus 
 MARKE_INFO = 'menue-app:info'     # Hinweise der App (Freigabe, Verwerfen): starten nichts
 MARKE_ANTWORT = 'menue-antwort'   # <!-- menue-antwort {...} --> in Antworten von Claude
 STATUS = ('vorschau', 'rueckfrage', 'fehler')
+SPRACHEN = ('de', 'tr')
+MAX_LOGBUCH = 200                 # Zeichen je Logbuch-Zeile
 MAX_PROMPT = 90_000               # Zeichen; ein Argument darf unter Linux höchstens 128 KiB lang sein
 MAX_VORSCHAU = 8
 MAX_VORSCHAU_BYTES = 8 * 1024 * 1024
@@ -125,6 +129,30 @@ def zeit(iso):
     return t.strftime('%d.%m.%Y %H:%M')
 
 
+def sprache_von(bodies):
+    """Sprache der App aus der letzten Kundennachricht mit Marke; ohne Angabe Deutsch."""
+    sprache = 'de'
+    for body in bodies:
+        s = (marke(body, MARKE_APP) or {}).get('sprache')
+        if s in SPRACHEN:
+            sprache = s
+    return sprache
+
+
+def sprache_aus_issue():
+    besitzer = REPO.split('/')[0].lower()
+    issue = api(f'repos/{REPO}/issues/{NR}')
+    bodies = [issue.get('body') or '']
+    for k in alle(f'repos/{REPO}/issues/{NR}/comments'):
+        if (k.get('user') or {}).get('login', '').lower() == besitzer and MARKE_INFO not in (k.get('body') or ''):
+            bodies.append(k.get('body') or '')
+    return sprache_von(bodies)
+
+
+def je_sprache(sprache, de, tr):
+    return tr if sprache == 'tr' else de
+
+
 def sicherer_name(name):
     name = os.path.basename(name or 'datei')
     name = re.sub(r'[^A-Za-z0-9._-]+', '-', name).strip('-.') or 'datei'
@@ -149,6 +177,8 @@ def vorbereiten():
             nachrichten.append({'rolle': 'claude', 'zeit': k['created_at'], 'body': body})
         elif k['user']['login'].lower() == besitzer:
             nachrichten.append({'rolle': 'kunde', 'zeit': k['created_at'], 'body': body})
+
+    sprache = sprache_von(n['body'] for n in nachrichten if n['rolle'] == 'kunde')
 
     # Anhänge laden (Pfade stehen in der Marke der App-Nachricht)
     belegt = set()
@@ -205,6 +235,8 @@ def vorbereiten():
             *abschnitte,
             f'Bisherige Änderungen in diesem Auftrag (Zweig auftrag-{NR}):\n{stand}',
             *hinweise,
+            je_sprache(sprache, 'Die App des Kunden ist auf Deutsch eingestellt: Antworte auf Deutsch.',
+                      'Die App des Kunden ist auf Türkisch eingestellt: Antworte auf Türkisch.'),
             'Arbeite jetzt die neuen Nachrichten ab und halte dich an die Regeln aus dem Systemprompt.',
         ])
 
@@ -220,7 +252,11 @@ def vorbereiten():
 
     regeln = lies(os.path.join(w, 'regeln.md'))
     for k, v in {'{A}': a, '{W}': w, '{NR}': NR, '{ANHAENGE}': os.path.join(a, 'anhaenge'),
-                 '{VORSCHAU}': os.path.join(a, 'vorschau'), '{ANTWORT}': os.path.join(a, 'antwort.md')}.items():
+                 '{VORSCHAU}': os.path.join(a, 'vorschau'), '{ANTWORT}': os.path.join(a, 'antwort.md'),
+                 '{SPRACHE}': je_sprache(sprache, 'auf Deutsch',
+                                        'auf Türkisch (die App des Kunden ist auf Türkisch eingestellt)'),
+                 '{ANREDE}': je_sprache(sprache, 'Sprich den Kunden mit „ihr“ an.',
+                                       'Sprich den Kunden mit „siz“ an.')}.items():
         regeln = regeln.replace(k, v)
     schreib(os.path.join(a, 'regeln.md'), regeln)
 
@@ -228,9 +264,10 @@ def vorbereiten():
     abo = os.environ.get('HAT_ABO_SCHLUESSEL') == 'true'
     schluessel = abo or os.environ.get('HAT_API_SCHLUESSEL') == 'true'
     setze_env(TESTLAUF='1' if testlauf else '0', CLAUDE='1' if (schluessel and not testlauf) else '0',
-              ABO='1' if abo else '0')
+              ABO='1' if abo else '0', SPRACHE=sprache)
     if not testlauf and not schluessel:
-        schreib(os.path.join(a, 'antwort.md'), 'STATUS: fehler\n\n' + FEHLT_SCHLUESSEL)
+        schreib(os.path.join(a, 'antwort.md'), 'STATUS: fehler\n\n' + je_sprache(sprache, FEHLT_SCHLUESSEL,
+                                                                                  FEHLT_SCHLUESSEL_TR))
     print(prompt)
 
 
@@ -239,6 +276,11 @@ FEHLT_SCHLUESSEL = (
     'So hinterlegt ihr ihn: im Browser github.com/oezcelik42/Speisekarte öffnen → Settings → Secrets and '
     'variables → Actions → New repository secret. Name: `ANTHROPIC_API_KEY`, Secret: euer Schlüssel von '
     'platform.claude.com. Danach hier „Nochmal versuchen“ tippen.')
+FEHLT_SCHLUESSEL_TR = (
+    "GitHub'da Claude anahtarı henüz eksik, bu yüzden başlayamadım.\n\n"
+    'Anahtarı şöyle eklersiniz: tarayıcıda github.com/oezcelik42/Speisekarte adresini açın → Settings → Secrets and '
+    'variables → Actions → New repository secret. Name: `ANTHROPIC_API_KEY`, Secret: platform.claude.com '
+    "adresindeki anahtarınız. Ardından burada “Tekrar dene”ye dokunun.")
 
 
 # ---------------------------------------------------------------- protokoll
@@ -282,7 +324,8 @@ def einsammeln():
     os.makedirs(e, exist_ok=True)
     nr_zweig = f'auftrag-{NR}'
     claude_lief = os.environ.get('CLAUDE') == '1'
-    info = {'lauf': int(LAUF), 'versuch': int(VERSUCH), 'abo': os.environ.get('ABO') == '1'}
+    sprache = os.environ.get('SPRACHE') if os.environ.get('SPRACHE') in SPRACHEN else 'de'
+    info = {'lauf': int(LAUF), 'versuch': int(VERSUCH), 'abo': os.environ.get('ABO') == '1', 'sprache': sprache}
 
     erg = letztes_ergebnis(os.path.join(a, 'verlauf.jsonl'))
     if erg:
@@ -292,7 +335,8 @@ def einsammeln():
 
     if os.path.exists('.git/MERGE_HEAD'):          # Konflikt nicht gelöst
         git('merge', '--abort', pruefen=False)
-        hinweise.append('Der Abgleich mit dem aktuellen Stand der Website ist nicht gelungen.')
+        hinweise.append(je_sprache(sprache, 'Der Abgleich mit dem aktuellen Stand der Website ist nicht gelungen.',
+                                  'Sitenin güncel haliyle eşitleme başarısız oldu.'))
 
     start = os.environ.get('START') or 'HEAD'
     neue = int(git('rev-list', '--count', f'{start}..HEAD', pruefen=False) or 0)
@@ -311,13 +355,16 @@ def einsammeln():
     if m:
         status = m.group(1).lower()
         text = text[m.end():].strip()
+    text, logbuch = logbuch_zeilen(text)
+    if logbuch:
+        info['logbuch'] = logbuch
     if not text and erg and erg.get('result'):
         text = str(erg['result']).strip()
 
     fehlgeschlagen = claude_lief and (os.environ.get('CLAUDE_EXIT', '0') != '0' or not erg or erg.get('is_error'))
     if fehlgeschlagen and not lies(os.path.join(a, 'antwort.md')).strip():
         status = 'fehler'
-        text = fehlertext(erg, lies(os.path.join(a, 'claude-fehler.log')))
+        text = fehlertext(erg, lies(os.path.join(a, 'claude-fehler.log')), sprache)
     if status not in STATUS:
         status = 'vorschau' if neue else 'rueckfrage'
 
@@ -345,7 +392,8 @@ def einsammeln():
         neu = 'true'
 
     schreib(os.path.join(e, 'status'), status)
-    schreib(os.path.join(e, 'antwort.md'), text or '(Claude hat keine Antwort geschrieben.)')
+    schreib(os.path.join(e, 'antwort.md'), text or je_sprache(sprache, '(Claude hat keine Antwort geschrieben.)',
+                                                             '(Claude bir cevap yazmadı.)'))
     schreib(os.path.join(e, 'info.json'), json.dumps(info, ensure_ascii=False, indent=1))
     if os.path.exists(os.path.join(a, 'verlauf.jsonl')):
         shutil.copy(os.path.join(a, 'verlauf.jsonl'), os.path.join(e, 'verlauf.jsonl'))
@@ -353,22 +401,45 @@ def einsammeln():
     print(f'Status {status}, Änderungen {vor}, neu {neue}, Bündel {neu}')
 
 
-def fehlertext(erg, log):
+def logbuch_zeilen(text):
+    """Zeilen „LOGBUCH: …“ (Deutsch) und „LOGBUCH-TR: …“ aus der Antwort lösen: (Rest, {'de': …, 'tr': …})."""
+    logbuch = {}
+
+    def nimm(m):
+        wert = re.sub(r'\s+', ' ', m.group(2)).strip().strip('`*').strip()
+        if wert:
+            logbuch.setdefault((m.group(1) or 'de').lower(), wert[:MAX_LOGBUCH])
+        return ''
+
+    rest = re.sub(r'^[ \t]*\**LOGBUCH(?:-(DE|TR))?\**:\**[ \t]*(.*)(?:\n|$)', nimm, text, flags=re.M)
+    return rest.strip(), logbuch
+
+
+def fehlertext(erg, log, sprache='de'):
     gesamt = json.dumps(erg or {}, ensure_ascii=False) + '\n' + (log or '')
     if re.search(r'credit balance is too low|insufficient.*credit', gesamt, re.I):
-        return ('Das Guthaben bei Claude ist aufgebraucht. Auf platform.claude.com unter Billing Guthaben '
-                'aufladen, dann hier „Nochmal versuchen“ tippen.')
+        return je_sprache(sprache, 'Das Guthaben bei Claude ist aufgebraucht. Auf platform.claude.com unter Billing '
+                         'Guthaben aufladen, dann hier „Nochmal versuchen“ tippen.',
+                         "Claude'daki bakiye bitti. platform.claude.com adresinde Billing bölümünden bakiye yükleyin, "
+                         'sonra burada “Tekrar dene”ye dokunun.')
     if re.search(r'invalid.{0,20}(x-)?api.?key|authentication_error|\b401\b.{0,40}(unauthori|auth)|'
                  r'(unauthori|auth).{0,40}\b401\b', gesamt, re.I):
-        return ('Der Claude-Schlüssel wird nicht angenommen. Bitte in GitHub unter Settings → Secrets and '
-                'variables → Actions den Eintrag ANTHROPIC_API_KEY mit einem gültigen Schlüssel ersetzen.')
+        return je_sprache(sprache, 'Der Claude-Schlüssel wird nicht angenommen. Bitte in GitHub unter Settings → '
+                         'Secrets and variables → Actions den Eintrag ANTHROPIC_API_KEY mit einem gültigen Schlüssel '
+                         'ersetzen.',
+                         "Claude anahtarı kabul edilmiyor. Lütfen GitHub'da Settings → Secrets and variables → "
+                         'Actions altındaki ANTHROPIC_API_KEY kaydını geçerli bir anahtarla değiştirin.')
     if erg and 'budget' in str(erg.get('subtype', '')).lower():
-        return ('Der Auftrag war aufwendiger als das Limit von 10 $ pro Durchgang erlaubt. Bitte in kleinere '
-                'Schritte aufteilen oder „Nochmal versuchen“, dann mache ich an der Stelle weiter.')
+        return je_sprache(sprache, 'Der Auftrag war aufwendiger als das Limit von 10 $ pro Durchgang erlaubt. Bitte '
+                         'in kleinere Schritte aufteilen oder „Nochmal versuchen“, dann mache ich an der Stelle weiter.',
+                         'Bu talep, çalışma başına 10 $ sınırının karşılayabileceğinden daha kapsamlıydı. Lütfen '
+                         'daha küçük adımlara bölün ya da “Tekrar dene”ye dokunun, kaldığım yerden devam ederim.')
     if erg and 'max_turns' in str(erg.get('subtype', '')):
-        return 'Ich bin nicht fertig geworden. Mit „Nochmal versuchen“ mache ich weiter.'
-    return ('Bei der Arbeit ist ein technischer Fehler passiert. Mit „Nochmal versuchen“ starte ich neu; '
-            'die Einzelheiten stehen im Protokoll.')
+        return je_sprache(sprache, 'Ich bin nicht fertig geworden. Mit „Nochmal versuchen“ mache ich weiter.',
+                         'İşi bitiremedim. “Tekrar dene” ile devam ederim.')
+    return je_sprache(sprache, 'Bei der Arbeit ist ein technischer Fehler passiert. Mit „Nochmal versuchen“ starte '
+                     'ich neu; die Einzelheiten stehen im Protokoll.',
+                     'Çalışırken teknik bir hata oldu. “Tekrar dene” ile yeniden başlarım; ayrıntılar kayıtta.')
 
 
 # ---------------------------------------------------------------- abliefern
@@ -399,17 +470,27 @@ def abliefern():
         info = {}
     arbeit = os.environ.get('ARBEIT', '')
     protokoll_url = f'{SERVER}/{REPO}/actions/runs/{LAUF}'
+    sprache = info.get('sprache')
+    if sprache not in SPRACHEN:           # kein Ergebnis aus „arbeiten“: Sprache selbst nachlesen
+        try:
+            sprache = sprache_aus_issue()
+        except (urllib.error.URLError, ValueError, KeyError):
+            sprache = 'de'
 
     if not text:
         status = 'fehler'
-        text = ('Der Durchgang ist abgebrochen (Zeitlimit oder technischer Fehler). Mit „Nochmal versuchen“ '
-                'starte ich neu.')
+        text = je_sprache(sprache, 'Der Durchgang ist abgebrochen (Zeitlimit oder technischer Fehler). Mit „Nochmal '
+                         'versuchen“ starte ich neu.',
+                         'Çalışma yarıda kesildi (süre sınırı veya teknik hata). “Tekrar dene” ile yeniden başlarım.')
     elif arbeit == 'cancelled' and status != 'fehler':
         status = 'fehler'
-        text += '\n\nDer Durchgang wurde vor dem Ende abgebrochen (Zeitlimit).'
+        text += '\n\n' + je_sprache(sprache, 'Der Durchgang wurde vor dem Ende abgebrochen (Zeitlimit).',
+                                   'Çalışma bitmeden durduruldu (süre sınırı).')
     if os.environ.get('NEU') == 'true' and os.environ.get('PUSH') != 'success':
         status = 'fehler'
-        text += '\n\nDie Änderung konnte nicht gespeichert werden. Mit „Nochmal versuchen“ starte ich neu.'
+        text += '\n\n' + je_sprache(sprache, 'Die Änderung konnte nicht gespeichert werden. Mit „Nochmal versuchen“ '
+                                   'starte ich neu.',
+                                   'Değişiklik kaydedilemedi. “Tekrar dene” ile yeniden başlarım.')
         info['aenderungen'] = False
 
     bilder = []
@@ -422,18 +503,21 @@ def abliefern():
     meta = {'v': 1, 'status': status, 'lauf': int(LAUF), 'zweig': f'auftrag-{NR}',
             'aenderungen': bool(info.get('aenderungen')), 'bilder': bilder,
             'kosten': info.get('kosten'), 'abo': bool(info.get('abo')), 'dauer_s': info.get('dauer_s')}
-    zeilen = [f'<!-- {MARKE_ANTWORT} {json.dumps(meta, ensure_ascii=False)} -->', text]
+    if status == 'vorschau' and isinstance(info.get('logbuch'), dict) and info['logbuch']:
+        meta['logbuch'] = info['logbuch']
+    roh = json.dumps(meta, ensure_ascii=False).replace('-->', '--\\u003e')   # „-->“ würde den Kommentar beenden
+    zeilen = [f'<!-- {MARKE_ANTWORT} {roh} -->', text]
     for b in bilder:
         url = f'https://raw.githubusercontent.com/{REPO}/anhaenge/{urllib.parse.quote(b)}'
         zeilen.append(f'![{os.path.basename(b)}]({url})')
     fuss = []
     if info.get('abo'):
-        fuss.append('über euer Claude-Abo')
+        fuss.append(je_sprache(sprache, 'über euer Claude-Abo', 'Claude aboneliğinizle'))
     elif isinstance(info.get('kosten'), (int, float)):
         fuss.append(f'≈ {info["kosten"]:.2f} $'.replace('.', ','))
     if info.get('dauer_s'):
-        fuss.append(f'{max(1, round(info["dauer_s"] / 60))} Min')
-    fuss.append(f'[Protokoll]({protokoll_url})')
+        fuss.append(f'{max(1, round(info["dauer_s"] / 60))} ' + je_sprache(sprache, 'Min', 'dk'))
+    fuss.append(f'[{je_sprache(sprache, "Protokoll", "Kayıt")}]({protokoll_url})')
     zeilen.append('<sub>' + ' · '.join(fuss) + '</sub>')
 
     api(f'repos/{REPO}/issues/{NR}/comments', 'POST', {'body': '\n\n'.join(zeilen)})

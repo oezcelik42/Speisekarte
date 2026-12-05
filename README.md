@@ -19,7 +19,9 @@ mit allem drin, zum Verschicken (wird nicht hochgeladen).
 Unter https://oezcelik42.github.io/Speisekarte/app/ (oder als Android-App:
 https://github.com/oezcelik42/Speisekarte/releases/download/app/helvaci-menue.apk) lassen sich Änderungen
 sprechen oder tippen, mit Fotos, Videos und Dateien. Claude setzt sie in GitHub Actions um und schickt eine
-Vorschau; live geht es erst nach „Freigeben“. Einrichtung, Ablauf und Kosten: `.github/auftrag/LIESMICH.md`.
+Vorschau; live geht es erst nach „Freigeben“. Die App läuft auf Deutsch oder Türkisch, Claude antwortet in derselben
+Sprache. Im Logbuch der App steht jeder erledigte Auftrag mit Datum, Änderung und Kosten. Einrichtung, Ablauf und
+Kosten: `.github/auftrag/LIESMICH.md`.
 
 ## Aufbau
 
