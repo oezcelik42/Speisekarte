@@ -123,6 +123,10 @@ const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0).replace('.', ',') + 
 const euro = n => n.toFixed(2).replace('.', ',');
 const fest = s => s.replace(/≈ (\S+) \$/g, '≈\u00a0$1\u00a0$$');   // „≈ 1,87 $“ bleibt in einer Zeile
 const letztes = a => a[a.length - 1];
+// iPhone oder iPad (iPadOS meldet sich als Mac mit Touchscreen). Nur für die iPhone-Hinweise: kein APK-Knopf, Home-Bildschirm,
+// Diktierfunktion. Vom Home-Bildschirm gestartet hat die App eigenen Speicher, den Safari nicht nach 7 Tagen löscht.
+const istIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const alsSymbol = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const labelsVon = i => new Set((i.labels || []).map(l => (typeof l === 'string' ? l : l.name)));
 const chip = st => `<span class="chip ${STATUS[st].klasse}">${t(STATUS[st].text)}</span>`;
 
@@ -545,7 +549,9 @@ function zeigeEinrichtung() {
   const ersetzen = !!z.token;
   kopf(ersetzen ? kopfMitZurueck(t('Neuer Zugangsschlüssel')) : `<div class="kopfzeile"><div>
     <div class="marke">Helvacı Yakub Efendi</div><h1>${t('Menü-App einrichten')}</h1></div>${sprachUmschalter()}</div>`);
-  inhalt(`<section class="karte">
+  // Safari und das Symbol auf dem Home-Bildschirm teilen keinen Speicher: der Schlüssel gehört gleich ins Symbol.
+  const iphone = istIOS() && !alsSymbol() ? `<section class="karte tipp"><p>${t('<b>iPhone:</b> Erst die App auf den Home-Bildschirm legen (in Safari Teilen → „Zum Home-Bildschirm“), dann über das neue Symbol öffnen und den Schlüssel dort eintragen. Was ihr hier eintragt, kommt dort nicht an.')}</p></section>` : '';
+  inhalt(`${iphone}<section class="karte">
     <p>${t('Mit dieser App schickt ihr Änderungen für Speisekarte und Fernseher an Claude. Dafür braucht sie einmal einen Zugangsschlüssel von GitHub, der nur für die Speisekarte gilt.')}</p>
     <ol class="schritte">
       <li>${t('Auf <b>Schlüssel bei GitHub erstellen</b> tippen und mit dem Konto <b>{konto}</b> anmelden.', { konto: BESITZER })}</li>
@@ -618,6 +624,7 @@ function zeigeEinstellungen() {
     <section class="karte"><h2>${t('Zugangsschlüssel')}</h2>
       <p>${z.login ? t('Gespeichert für das Konto {konto}, endet auf „…{ende}“.', { konto: esc(z.login), ende })
         : t('Gespeichert, endet auf „…{ende}“.', { ende })}</p>
+      ${istIOS() && !alsSymbol() ? `<p>${t('Auf dem iPhone die App besser über Teilen → „Zum Home-Bildschirm“ ablegen und den Schlüssel dort einmal neu eintragen. In Safari kann er nach einer Woche ohne Nutzung verschwinden.')}</p>` : ''}
       <a class="zweit breit" href="#/schluessel">${t('Neuen Schlüssel eintragen')}</a>
       <button class="text-knopf gefahr" data-aktion="token-loeschen">${t('Schlüssel von diesem Handy löschen')}</button></section>
     <section class="karte"><h2>${t('Kosten')}</h2><p id="kosten">${t('Wird berechnet …')}</p></section>
@@ -625,7 +632,7 @@ function zeigeEinstellungen() {
       <p>${t('Aufträge, Anhänge und Antworten liegen öffentlich sichtbar auf GitHub. Keine privaten Daten und keine Fotos von Gästen schicken.')}</p>
       <p>${t('Wenn Claude antwortet, schickt GitHub euch eine Benachrichtigung per E-Mail oder in der GitHub-App.')}</p>
       <a class="zweit breit" href="https://github.com/${REPO}/issues?q=label%3Aauftrag" target="_blank" rel="noopener">${t('Alle Aufträge auf GitHub')}</a>
-      ${window.MenueApp ? '' : `<a class="zweit breit" href="https://github.com/${REPO}/releases/download/app/helvaci-menue.apk">${t('Android-App herunterladen')}</a>`}
+      ${window.MenueApp || istIOS() ? '' : `<a class="zweit breit" href="https://github.com/${REPO}/releases/download/app/helvaci-menue.apk">${t('Android-App herunterladen')}</a>`}
       <p class="hinweis">${t('Menü-App {version}', { version: VERSION })}${huelle ? ` · Android ${esc(huelle)}` : ''}</p></section>`);
   fuss('');
   ladeKosten();
@@ -1163,7 +1170,10 @@ function sprechen(id) {
     autoHoehe(ta);
   };
   r.onerror = ev => {
-    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') melde(t('Das Mikrofon ist nicht erlaubt. In den Einstellungen des Browsers freigeben.'), 'fehler');
+    // Auf dem iPhone heißt das meist: Diktierfunktion aus. Das Mikrofon der Tastatur braucht keine Freigabe von Safari.
+    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') melde(istIOS()
+      ? t('Die Spracheingabe geht hier nicht. Nehmt das Mikrofon auf der Tastatur. Fehlt es, auf dem iPhone unter Einstellungen → Allgemein → Tastatur die Diktierfunktion einschalten.')
+      : t('Das Mikrofon ist nicht erlaubt. In den Einstellungen des Browsers freigeben.'), 'fehler');
     else if (ev.error === 'network') melde(t('Für die Spracheingabe braucht es Internet.'), 'fehler');
   };
   r.onend = () => { if (z.hoerer === r) { z.hoerer = null; markiereMikro(id, false); } };

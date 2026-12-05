@@ -21,7 +21,8 @@ https://github.com/oezcelik42/Speisekarte/releases/download/app/helvaci-menue.ap
 sprechen oder tippen, mit Fotos, Videos und Dateien. Claude setzt sie in GitHub Actions um und schickt eine
 Vorschau; live geht es erst nach „Freigeben“. Die App läuft auf Deutsch oder Türkisch, Claude antwortet in derselben
 Sprache. Im Logbuch der App steht jeder erledigte Auftrag mit Datum, Änderung und Kosten. Einrichtung, Ablauf und
-Kosten: `.github/auftrag/LIESMICH.md`.
+Kosten: `.github/auftrag/LIESMICH.md`. Auf dem iPhone die Seite in Safari über Teilen → „Zum Home-Bildschirm“ ablegen
+und den Zugangsschlüssel erst im neuen Symbol eintragen: Safari und Home-Bildschirm haben getrennten Speicher.
 
 ## Aufbau
 
