@@ -362,6 +362,15 @@ HEISS = [
     ]),
 ]
 
+# Sirup in jedes warme Getränk (Wunsch des Nutzers vom 05.12.2026): Vanille, Karamell, Haselnuss, je Sirup 0,50 €
+HEISS_NOTES = [
+    dict(kind="addon", label=L("Sirup nach Wahl", "Şurup seçimi", "Choice of syrup"),
+         name=L("Vanille, Karamell oder Haselnuss – je Sirup",
+                "Vanilya, karamel veya fındık – şurup başına",
+                "Vanilla, caramel or hazelnut – per syrup"),
+         price="+ 0,50"),
+]
+
 # ---------------------------------------------------------------- Kalte Getränke
 KALT = [
     dict(name=L("Erfrischungen", "Ferahlatıcılar", "Refreshments"), items=[
@@ -449,7 +458,7 @@ CATS = [
     dict(id="heiss", chip=L("Heiße Getränke", "Sıcak İçecekler", "Hot drinks"),
          kicker=L("Frisch aufgebrüht", "Taze demlenmiş", "Freshly brewed"),
          title=L("Warme Getränke", "Sıcak İçecekler", "Hot drinks"),
-         groups=HEISS),
+         groups=HEISS, notes=HEISS_NOTES),
     dict(id="kalt", chip=L("Kalte Getränke", "Soğuk İçecekler", "Cold drinks"),
          kicker=L("Eiskalt", "Buz gibi", "Ice cold"),
          title=L("Kalte Getränke", "Soğuk İçecekler", "Cold drinks"),

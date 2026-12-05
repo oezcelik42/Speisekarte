@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Warme Getränke · Bildschirmkarte (Quelle)</title>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/fraunces-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url(../fonts/fraunces-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; src: url(../../assets/fonts/montserrat-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F; }
+
+:root {
+  --gold: #D9B46A; --gold-hell: #F1D99C;
+  --creme: #F7EFDF; --creme-2: rgba(247, 239, 223, 0.86); --creme-3: rgba(247, 239, 223, 0.66);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1a13; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  /* nachgemessen an der bisherigen Karte (gleicher Hintergrund wie die kalte Karte): Schein hinter dem Titel, Mitte hell */
+  background: radial-gradient(ellipse 23.9% 35.6% at 50% 1.6%, rgba(36, 55, 41, 0.64) 0%, rgba(36, 55, 41, 0) 100%),
+    radial-gradient(ellipse 94.9% 98.1% at 50% 54%, rgb(35, 64, 50) 0%, rgb(13, 29, 21) 57.6%, rgb(7, 17, 9) 100%); }
+.muster { position: absolute; inset: 0; opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d9b46a' stroke-width='1.5'%3E%3Cpath d='M60 18 L72 48 L102 60 L72 72 L60 102 L48 72 L18 60 L48 48 Z'/%3E%3Cpath d='M30 30 L90 30 L90 90 L30 90 Z' transform='rotate(45 60 60)'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='120' cy='0' r='5'/%3E%3Ccircle cx='0' cy='120' r='5'/%3E%3Ccircle cx='120' cy='120' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 82% 62%, #000 0%, rgba(0,0,0,0.55) 45%, transparent 85%);
+  mask-image: radial-gradient(ellipse 60% 75% at 82% 62%, #000 0%, rgba(0,0,0,0.55) 45%, transparent 85%); }
+.vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 85% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.092) 100%); }
+canvas.fx { position: absolute; left: 0; top: 0; pointer-events: none; }
+#fx-staub { z-index: 2; }
+#fx-dampf { z-index: 30; }
+
+/* Kopf */
+.logo { position: absolute; z-index: 5; left: 64px; top: 20px; width: 136px; }
+h1 { position: absolute; z-index: 5; left: 0; right: 0; top: 16px; text-align: center; color: var(--creme);
+  font: 900 83px/1.05 'Fraunces', serif; letter-spacing: 0; font-variation-settings: 'opsz' 144;
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.45); }
+.orn { position: absolute; z-index: 5; left: 0; right: 0; top: 118px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.orn i { width: 150px; height: 2px; background: linear-gradient(90deg, rgba(217, 180, 106, 0), var(--gold)); }
+.orn i:last-child { transform: scaleX(-1); }
+.orn b { width: 10px; height: 10px; border: 2px solid var(--gold); transform: rotate(45deg); }
+.folgt { position: absolute; z-index: 5; right: 70px; top: 41px; text-align: right; }
+.folgt .t { font: 700 17px/1 'Montserrat', sans-serif; letter-spacing: 0.19em; margin-right: -0.19em; color: var(--gold); }
+.folgt .l { margin-top: 11px; display: flex; align-items: center; justify-content: flex-end; gap: 14px;
+  font: 500 27px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.folgt .l svg { width: 22px; height: 22px; fill: var(--gold); }
+.folgt .l span { margin-left: 2px; }
+
+/* Abschnitte */
+.bild { position: absolute; z-index: 10; height: auto; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.55)); transform-origin: 50% 82%; }
+.feld { position: absolute; z-index: 8; border-radius: 18px; opacity: 0;
+  background: linear-gradient(180deg, rgba(210, 170, 100, 0.105), rgba(200, 160, 90, 0.09));
+  box-shadow: inset 0 1px 0 rgba(241, 217, 156, 0.10); }
+.kopf { position: absolute; z-index: 12; display: flex; align-items: center; gap: 14px; }
+.kopf svg { width: 52px; height: 52px; fill: none; stroke: var(--gold); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.kopf h2 { font: 900 47px/1 'Fraunces', serif; letter-spacing: 0; color: var(--creme); font-variation-settings: 'opsz' 64;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4); white-space: nowrap; }
+.zeile { position: absolute; z-index: 12; display: flex; align-items: baseline; }
+.zeile .n { font: 500 34px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.zeile .punkte { flex: 1; height: 0; min-width: 20px; border-bottom: 2px dotted rgba(217, 180, 106, 0.5); transform: translateY(-8px); margin: 0 12px 0 14px; }
+.zeile .pr { font: 800 34.5px/1 'Montserrat', sans-serif; color: var(--creme); white-space: nowrap; }
+.zeile .gr { align-self: center; transform: translateY(1px); padding: 5px 9px 4px; border: 1.5px solid rgba(217, 180, 106, 0.8); border-radius: 6px; margin-right: 10px;
+  font: 700 14px/1 'Montserrat', sans-serif; letter-spacing: 0.1em; color: var(--gold); white-space: nowrap; }
+.zeile .n + .gr { margin: 0 0 0 14px; }
+.zeile .pr + .gr { margin-left: 14px; }
+.linie { position: absolute; z-index: 12; height: 1px; background: linear-gradient(90deg, rgba(217, 180, 106, 0.38), rgba(217, 180, 106, 0.22)); }
+
+/* Sirup-Leiste (gleiche Lage wie die Milch-Leiste der kalten Karte) */
+.leiste { position: absolute; z-index: 12; left: 44px; top: 934px; width: 1831px; height: 95px; border-radius: 14px;
+  border: 2px solid rgba(217, 180, 106, 0.62); background: rgba(247, 239, 223, 0.068); overflow: hidden; }
+.leiste .schein { position: absolute; top: -40px; left: 0; width: 520px; height: 175px; opacity: 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 226, 170, 0.20) 0%, rgba(241, 217, 156, 0.07) 45%, transparent 72%); }
+.tag { position: absolute; z-index: 13; left: 75px; top: 921px; padding: 6px 12px 5px; border-radius: 6px; background: var(--gold);
+  font: 800 15px/1 'Montserrat', sans-serif; letter-spacing: 0.14em; color: #16261C; white-space: nowrap; }
+.preis { position: absolute; z-index: 13; left: 80px; top: 934px; height: 95px; display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.preis .je { font: italic 400 29px/1 'Fraunces', serif; color: var(--creme-2); }
+.preis .p { font: 800 36px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.01em; }
+.sorten { position: absolute; z-index: 13; left: 610px; width: 1232px; top: 934px; height: 95px; display: flex; align-items: center; justify-content: space-between; }
+.sorte { display: flex; align-items: center; gap: 16px; font: 700 35px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.sorte svg { width: 40px; height: 40px; flex: none; }
+.sorte svg.f { fill: var(--gold); }
+.sorte svg.s { fill: none; stroke: var(--gold); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="muster"></div>
+  <canvas class="fx" id="fx-staub" width="1920" height="1080"></canvas>
+
+  <!-- Kopf -->
+  <img class="logo" src="../../assets/brand/logo-gold.webp" alt="">
+  <h1>Warme Getränke</h1>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="folgt"><div class="t">FOLGT UNS</div>
+    <div class="l">
+      <svg viewBox="0 0 256 256"><path d="M224,74a50.06,50.06,0,0,1-50-50,6,6,0,0,0-6-6H128a6,6,0,0,0-6,6V156a22,22,0,1,1-31.43-19.890A6,6,0,0,0,94,130.69V88a6,6,0,0,0-7-5.91C52.2,88.28,26,120.050,26,156a74,74,0,0,0,148,0V112.93A101.28,101.28,0,0,0,224,126a6,6,0,0,0,6-6V80A6,6,0,0,0,224,74Zm-6,39.8a89.13,89.13,0,0,1-46.5-16.69A6,6,0,0,0,162,102v54a62,62,0,0,1-124,0c0-27.72,18.47-52.48,44-60.38v31.53A34,34,0,1,0,134,156V30h28.29A62.09,62.09,0,0,0,218,85.71Z"/></svg>
+      <svg viewBox="0 0 256 256"><path d="M128,82a46,46,0,1,0,46,46A46.06,46.06,0,0,0,128,82Zm0,80a34,34,0,1,1,34-34A34,34,0,0,1,128,162ZM176,26H80A54.06,54.06,0,0,0,26,80v96a54.06,54.06,0,0,0,54,54h96a54.06,54.06,0,0,0,54-54V80A54.06,54.06,0,0,0,176,26Zm42,150a42,42,0,0,1-42,42H80a42,42,0,0,1-42-42V80A42,42,0,0,1,80,38h96a42,42,0,0,1,42,42ZM190,76a10,10,0,1,1-10-10A10,10,0,0,1,190,76Z"/></svg>
+      <span>helvaciyakub.frankfurt</span>
+    </div></div>
+
+  <!-- Hervorhebungsfelder: links 44–944, rechts 976–1876 -->
+  <div class="feld" id="f-kaffee"  style="left:44px;  top:150px; width:900px; height:232px"></div>
+  <div class="feld" id="f-espresso" style="left:44px;  top:386px; width:900px; height:272px"></div>
+  <div class="feld" id="f-spezial" style="left:44px;  top:662px; width:900px; height:230px"></div>
+  <div class="feld" id="f-milch"   style="left:976px; top:150px; width:900px; height:232px"></div>
+  <div class="feld" id="f-tuerk"   style="left:976px; top:386px; width:900px; height:272px"></div>
+  <div class="feld" id="f-tee"     style="left:976px; top:662px; width:900px; height:230px"></div>
+
+  <!-- Bilder -->
+  <img class="bild" id="b-kaffee" src="../../assets/img/cafe-creme.webp" style="left:668px; top:166px; width:232px" data-dampf="0.42,0.16,0.44" alt="">
+  <img class="bild" id="b-latte" src="../../assets/img/latte-macchiato.webp" style="left:1000px; top:158px; width:110px; z-index:9" data-dampf="0.5,0.04,0.6" alt="">
+  <img class="bild" id="b-cappu" src="../../assets/img/cappuccino.webp" style="left:1062px; top:212px; width:194px" data-dampf="0.42,0.14,0.5" alt="">
+  <img class="bild" id="b-espresso" src="../../assets/img/espresso.webp" style="left:688px; top:438px; width:196px" data-dampf="0.4,0.12,0.42" alt="">
+  <img class="bild" id="b-mokka" src="../../assets/img/mokka.webp" style="left:1046px; top:428px; width:176px" data-dampf="0.4,0.12,0.5" alt="">
+  <img class="bild" id="b-salep" src="../../assets/img/salep.webp" style="left:774px; top:688px; width:128px; z-index:9" data-dampf="0.42,0.04,0.5" alt="">
+  <img class="bild" id="b-matcha" src="../../assets/img/matcha-latte.webp" style="left:654px; top:714px; width:188px" data-dampf="0.42,0.14,0.44" alt="">
+  <img class="bild" id="b-tee" src="../../assets/img/cay.webp" style="left:1044px; top:690px; width:182px" data-dampf="0.5,0.05,0.4" alt="">
+
+  <!-- Kaffee -->
+  <div class="kopf" id="k-kaffee" style="left:66px; top:170px">
+    <svg viewBox="0 0 48 48"><path d="M9 22h24v7a12 12 0 0 1-12 12h0A12 12 0 0 1 9 29z"/><path d="M33 25h3a5 5 0 0 1 0 10h-4"/><path d="M6 45h31"/><path d="M17 17c-2.2-2.4 2.2-4.6 0-7s2.2-4.6 0-7"/><path d="M25 17c-2.2-2.4 2.2-4.6 0-7s2.2-4.6 0-7"/></svg>
+    <h2>Kaffee</h2></div>
+  <div class="zeile" style="left:66px; top:236px; width:564px"><span class="n">Café Creme</span><span class="gr">M</span><span class="punkte"></span><span class="pr" data-a="kaffee">3,20 €</span></div>
+  <div class="zeile" style="left:66px; top:282px; width:564px"><span class="n">Americano</span><span class="gr">M</span><span class="punkte"></span><span class="pr" data-a="kaffee">3,20 €</span></div>
+  <div class="zeile" style="left:66px; top:328px; width:564px"><span class="n">Milchkaffee</span><span class="gr">L</span><span class="punkte"></span><span class="pr" data-a="kaffee">3,90 €</span></div>
+  <div class="linie" style="left:66px; top:384px; width:564px"></div>
+
+  <!-- Espresso -->
+  <div class="kopf" id="k-espresso" style="left:66px; top:404px">
+    <svg viewBox="0 0 48 48"><path d="M13 25h18v5a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9z"/><path d="M31 27h2.5a4.5 4.5 0 0 1 0 9H30"/><path d="M9 44h28"/><ellipse cx="22" cy="13" rx="7.5" ry="5.6" transform="rotate(-8 22 13)"/><path d="M15 14.5c4 -2.5 10 1 14.5 -2.6"/></svg>
+    <h2>Espresso</h2></div>
+  <div class="zeile" style="left:66px; top:470px; width:564px"><span class="n">Espresso</span><span class="punkte"></span><span class="pr" data-a="espresso">2,50 €</span></div>
+  <div class="zeile" style="left:66px; top:516px; width:564px"><span class="n">Doppio</span><span class="punkte"></span><span class="pr" data-a="espresso">3,50 €</span></div>
+  <div class="zeile" style="left:66px; top:562px; width:564px"><span class="n">Espresso Macchiato</span><span class="punkte"></span><span class="pr" data-a="espresso">2,90 €</span></div>
+  <div class="zeile" style="left:66px; top:608px; width:564px"><span class="n">Cortado</span><span class="punkte"></span><span class="pr" data-a="espresso">3,60 €</span></div>
+  <div class="linie" style="left:66px; top:660px; width:564px"></div>
+
+  <!-- Spezialitäten -->
+  <div class="kopf" id="k-spezial" style="left:66px; top:680px">
+    <svg viewBox="0 0 48 48"><path d="M9 20h21v17a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z"/><path d="M30 24h3a5 5 0 0 1 0 10h-3"/><path d="M15.5 15v-4.5M22.5 15v-4.5"/><path d="M39 3.5l1.7 4.6 4.6 1.7-4.6 1.7L39 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/></svg>
+    <h2>Spezialitäten</h2></div>
+  <div class="zeile" style="left:66px; top:746px; width:564px"><span class="n">Heiße Schokolade</span><span class="punkte"></span><span class="pr" data-a="spezial">4,50 €</span></div>
+  <div class="zeile" style="left:66px; top:792px; width:564px"><span class="n">Salep</span><span class="punkte"></span><span class="pr" data-a="spezial">3,90 €</span></div>
+  <div class="zeile" style="left:66px; top:838px; width:564px"><span class="n">Matcha Latte</span><span class="punkte"></span><span class="pr" data-a="spezial">5,00 €</span></div>
+
+  <!-- Mit Milchschaum -->
+  <div class="kopf" id="k-milch" style="left:1290px; top:170px">
+    <svg viewBox="0 0 48 48"><circle cx="22" cy="24" r="16.5"/><path d="M38.5 24h5"/><path d="M22 31.5s-7.5-4.4-7.5-9.4a3.9 3.9 0 0 1 7.5-1.8 3.9 3.9 0 0 1 7.5 1.8c0 5-7.5 9.4-7.5 9.4z"/></svg>
+    <h2>Mit Milchschaum</h2></div>
+  <div class="zeile" style="left:1290px; top:236px; width:563px"><span class="n">Cappuccino</span><span class="punkte"></span><span class="gr">M</span><span class="pr" data-a="milch">3,90 €</span><span class="gr">L</span><span class="pr" data-a="milch">4,70 €</span></div>
+  <div class="zeile" style="left:1290px; top:282px; width:563px"><span class="n">Latte Macchiato</span><span class="punkte"></span><span class="pr" data-a="milch">4,70 €</span></div>
+  <div class="zeile" style="left:1290px; top:328px; width:563px"><span class="n">Flat White</span><span class="punkte"></span><span class="pr" data-a="milch">4,50 €</span></div>
+  <div class="linie" style="left:1290px; top:384px; width:563px"></div>
+
+  <!-- Türkischer Kaffee -->
+  <div class="kopf" id="k-tuerk" style="left:1290px; top:404px">
+    <svg viewBox="0 0 48 48"><path d="M11 20h19"/><path d="M13 20l2.2 6.5-3.4 9.5a4 4 0 0 0 3.8 5.3h9.8a4 4 0 0 0 3.8-5.3l-3.4-9.5L28 20"/><path d="M29.5 23.5l14-7.5"/><path d="M8 45h28"/><path d="M20.5 15.5c-1.6-1.9 1.6-3.6 0-5.5"/></svg>
+    <h2>Türkischer Kaffee</h2></div>
+  <div class="zeile" style="left:1290px; top:470px; width:563px"><span class="n">Türkischer Mokka</span><span class="punkte"></span><span class="pr" data-a="tuerk">3,90 €</span></div>
+  <div class="zeile" style="left:1290px; top:516px; width:563px"><span class="n">Osmanischer Mokka</span><span class="punkte"></span><span class="pr" data-a="tuerk">3,90 €</span></div>
+  <div class="zeile" style="left:1290px; top:562px; width:563px"><span class="n">Dibek Kaffee</span><span class="punkte"></span><span class="pr" data-a="tuerk">3,90 €</span></div>
+  <div class="zeile" style="left:1290px; top:608px; width:563px"><span class="n">Menengiç Kaffee</span><span class="punkte"></span><span class="pr" data-a="tuerk">3,90 €</span></div>
+  <div class="linie" style="left:1290px; top:660px; width:563px"></div>
+
+  <!-- Tee -->
+  <div class="kopf" id="k-tee" style="left:1290px; top:680px">
+    <svg viewBox="0 0 48 48"><path d="M14.5 5h19"/><path d="M15.5 5c0 8.5 5.5 11.5 5.5 17s-5.5 8.8-5.5 17.5h17c0-8.7-5.5-12-5.5-17.5S32.5 13.5 32.5 5"/><path d="M10 44.5h28"/></svg>
+    <h2>Tee</h2></div>
+  <div class="zeile" style="left:1290px; top:746px; width:563px"><span class="n">Çay</span><span class="punkte"></span><span class="gr">KLEIN</span><span class="pr" data-a="tee">2,00 €</span><span class="gr">GROSS</span><span class="pr" data-a="tee">2,50 €</span></div>
+  <div class="zeile" style="left:1290px; top:792px; width:563px"><span class="n">Frischer Minztee</span><span class="punkte"></span><span class="pr" data-a="tee">4,90 €</span></div>
+  <div class="zeile" style="left:1290px; top:838px; width:563px"><span class="n">Kräutertee</span><span class="punkte"></span><span class="pr" data-a="tee">3,50 €</span></div>
+
+  <!-- Sirup nach Wahl -->
+  <div class="leiste" id="leiste"><div class="schein" id="schein"></div></div>
+  <span class="tag">SIRUP NACH WAHL</span>
+  <div class="preis"><span class="je">je Sirup</span><span class="p" id="sirup-preis">+ 0,50 €</span></div>
+  <div class="sorten">
+    <span class="sorte"><svg class="f" viewBox="0 0 256 256"><path d="M209.35,131.09a42.24,42.24,0,0,0-6.82-3.090,42.24,42.24,0,0,0,6.82-3.09,38,38,0,1,0-38-65.82,43.33,43.33,0,0,0-6.08,4.36A42.94,42.94,0,0,0,166,56a38,38,0,0,0-76,0,42.94,42.94,0,0,0,.73,7.45,43.33,43.33,0,0,0-6.080-4.36,38,38,0,0,0-38,65.82A42.24,42.24,0,0,0,53.47,128a42.24,42.24,0,0,0-6.820,3.09,38,38,0,0,0,9.16,69.62,38.53,38.53,0,0,0,9.9,1.31,37.82,37.82,0,0,0,18.94-5.11,43.33,43.33,0,0,0,6.08-4.36A42.94,42.94,0,0,0,90,200a38,38,0,0,0,76,0,42.94,42.94,0,0,0-.73-7.45,43.33,43.33,0,0,0,6.08,4.36A37.82,37.82,0,0,0,190.29,202a38.53,38.53,0,0,0,9.9-1.31,38,38,0,0,0,9.16-69.62Zm-32-61.61a26,26,0,1,1,26,45c-4.77,2.75-14.92,6.15-36.4,7.47l-1.44-.08A38,38,0,0,0,152,98.58l.66-1.31C164.56,79.33,172.58,72.24,177.35,69.48ZM128,154a26,26,0,1,1,26-26A26,26,0,0,1,128,154Zm0-124a26,26,0,0,1,26,26c0,5.51-2.13,16-11.73,35.27-.26.4-.53.8-.79,1.21a37.88,37.88,0,0,0-27,0l-.79-1.22C104.13,72,102,61.51,102,56A26,26,0,0,1,128,30ZM52.65,114.52a26,26,0,0,1,26-45c4.77,2.76,12.79,9.850,24.67,27.79l.66,1.31a38,38,0,0,0-13.49,23.33l-1.44.08C67.57,120.67,57.42,117.27,52.65,114.52Zm26,72a26,26,0,0,1-26-45c4.77-2.75,14.92-6.15,36.4-7.47l1.44.08A38,38,0,0,0,104,157.42l-.66,1.31C91.44,176.67,83.42,183.76,78.65,186.52ZM128,226a26,26,0,0,1-26-26c0-5.51,2.13-16,11.73-35.27.26-.4.53-.8.79-1.21a37.88,37.88,0,0,0,27,0l.79,1.22C151.87,184,154,194.49,154,200A26,26,0,0,1,128,226Zm84.87-49a26,26,0,0,1-35.52,9.52c-4.77-2.76-12.79-9.850-24.67-27.79l-.66-1.31a38,38,0,0,0,13.49-23.33L167,134c21.48,1.32,31.63,4.72,36.4,7.47A26,26,0,0,1,212.87,177Z"/></svg>Vanille</span>
+    <span class="sorte"><svg class="f" viewBox="0 0 256 256"><path d="M222.72,67.9l-88-48.17a13.9,13.9,0,0,0-13.44,0l-88,48.18A14,14,0,0,0,26,80.18v95.64a14,14,0,0,0,7.28,12.27l88,48.18a13.92,13.92,0,0,0,13.44,0l88-48.18A14,14,0,0,0,230,175.82V80.18A14,14,0,0,0,222.72,67.9ZM127,30.25a2,2,0,0,1,1.92,0L212.51,76,128,122.24,43.49,76ZM39,177.57a2,2,0,0,1-1-1.75V86.66l84,46V223Zm177.920,0L134,223V132.64l84-46v89.16A2,2,0,0,1,217,177.57Z"/></svg>Karamell</span>
+    <span class="sorte"><svg class="s" viewBox="0 0 48 48"><path d="M24 6.5C22.6 9.4 19.2 11 15.6 12.8 10.6 15.3 7.5 20.2 7.5 26.5 7.5 35.5 15 42 24 42s16.5-6.5 16.5-15.5c0-6.3-3.1-11.2-8.1-13.7C28.8 11 25.4 9.4 24 6.5z"/><path d="M24 6.5V3.8"/><path d="M9.4 33.4c5.8-3.6 23.4-3.6 29.2 0"/><path d="M13.6 21.5c-1.2 2.4-1.4 5-.6 7.4"/><path d="M17.5 37.3h.01M24 38.6h.01M30.5 37.3h.01"/></svg>Haselnuss</span>
+  </div>
+
+  <canvas class="fx" id="fx-dampf" width="1920" height="1080"></canvas>
+  <div class="vignette"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const DAUER = 12, W = 1920, H = 1080, TAU = Math.PI * 2;
+  window.DAUER = DAUER;
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const rnd = (i, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const glatt = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+  const mod = (x, m) => ((x % m) + m) % m;
+
+  // Reihenfolge wie bisher: je 2 s, Beginn bei 0,2 s; Tee reicht über das Schleifenende (10,2 s … 0,2 s)
+  const ABSCHNITTE = [
+    { id: 'kaffee', bilder: ['#b-kaffee'] },
+    { id: 'milch', bilder: ['#b-latte', '#b-cappu'] },
+    { id: 'espresso', bilder: ['#b-espresso'] },
+    { id: 'tuerk', bilder: ['#b-mokka'] },
+    { id: 'spezial', bilder: ['#b-salep', '#b-matcha'] },
+    { id: 'tee', bilder: ['#b-tee'] },
+  ].map((a, i) => ({ ...a, s: 0.2 + 2 * i, feld: $('#f-' + a.id), kopf: $('#k-' + a.id + ' h2'),
+    preise: $$('.pr[data-a="' + a.id + '"]'), els: a.bilder.map((b) => $(b)) }));
+  const UEBER = 0.25;                          // Überblendung zwischen zwei Abschnitten
+  function staerke(a, t) {                     // 0 … 1, periodisch in DAUER
+    const u = mod(t - a.s + UEBER / 2, DAUER); // 0 … DAUER ab Beginn der Einblendung
+    return glatt(u / UEBER) * (1 - glatt((u - 2) / UEBER));
+  }
+  const CREME = [247, 239, 223], GOLD = [241, 217, 156];
+  const farbe = (h) => 'rgb(' + CREME.map((c, i) => Math.round(c + (GOLD[i] - c) * h)).join(',') + ')';
+
+  // Bilder schweben ruhig (ganze Zahl von Perioden in 12 s)
+  const SCHWEBEN = { '#b-kaffee': [0.0, 6, 2], '#b-latte': [0.35, 5, 2], '#b-cappu': [0.6, 5, 2], '#b-espresso': [0.15, 6, 2],
+    '#b-mokka': [0.8, 6, 2], '#b-salep': [0.45, 5, 2], '#b-matcha': [0.7, 5, 2], '#b-tee': [0.25, 6, 2] };
+
+  function stellen(t) {
+    const hub = {};
+    for (const [sel, [ph, amp, per]] of Object.entries(SCHWEBEN)) hub[sel] = -amp * Math.sin(TAU * (per * t / DAUER + ph));
+    for (const a of ABSCHNITTE) {
+      const h = staerke(a, t);
+      a.feld.style.opacity = h.toFixed(4);
+      a.kopf.style.color = farbe(h);
+      for (const p of a.preise) p.style.color = farbe(h);
+      a.bilder.forEach((sel, k) => {
+        const el = a.els[k];
+        el.style.transform = 'translateY(' + hub[sel].toFixed(2) + 'px) scale(' + (1 + 0.045 * h).toFixed(4) + ')';
+      });
+    }
+    // Lichtschein läuft einmal über die Sirup-Leiste (5,0 … 7,0 s), der Preis leuchtet dabei kurz auf
+    const u = (t - 5.0) / 2.0, schein = $('#schein');
+    if (u > 0 && u < 1) {
+      const x = -520 + u * (1831 + 520);
+      schein.style.opacity = (Math.sin(Math.PI * u) * 1.0).toFixed(3);
+      schein.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+    } else schein.style.opacity = '0';
+    const nah = Math.max(0, 1 - Math.abs(t - 5.35) / 0.45);
+    $('#sirup-preis').style.textShadow = '0 0 ' + (8 + 18 * nah).toFixed(1) + 'px rgba(241, 217, 156, ' + (0.45 * glatt(nah)).toFixed(3) + ')';
+  }
+
+  // ---------------------------------------------------------------- Staub und Dampf
+  const staub = $('#fx-staub').getContext('2d'), dampf = $('#fx-dampf').getContext('2d');
+  function sprite(r, stops) {
+    const c = document.createElement('canvas'); c.width = c.height = r * 2; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, f]) => gr.addColorStop(o, f));
+    g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
+  }
+  const S_STAUB = sprite(16, [[0, 'rgba(255,236,200,0.9)'], [0.35, 'rgba(255,220,160,0.35)'], [1, 'rgba(255,220,160,0)']]);
+  const S_DAMPF = sprite(64, [[0, 'rgba(255,255,255,0.55)'], [0.5, 'rgba(255,255,255,0.18)'], [1, 'rgba(255,255,255,0)']]);
+  const STAUB = Array.from({ length: 46 }, (_, i) => ({ x0: rnd(i, 1) * W, y0: rnd(i, 2) * H, k: 1 + Math.floor(rnd(i, 3) * 2), a: 20 + rnd(i, 4) * 50,
+    m: 1 + Math.floor(rnd(i, 5) * 2), ph: rnd(i, 6) * TAU, r: 2 + rnd(i, 7) * 4, al: 0.15 + rnd(i, 8) * 0.35 }));
+  const QUELLEN = $$('[data-dampf]').map((el, k) => { const [fx, fy, fb] = el.dataset.dampf.split(',').map(Number); return { el, fx, fy, fb, k }; });
+  const DT = 1 / 15, LEBEN = 3.0, ANZ = Math.round(DAUER / DT);
+  function box(el) {   // ohne Schweben und Hervorhebung: der Dampf steigt ruhig aus der Tasse
+    return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
+  }
+  function zeichne(t) {
+    staub.clearRect(0, 0, W, H);
+    staub.globalCompositeOperation = 'lighter';
+    for (const p of STAUB) {
+      const y = ((p.y0 - (H + 40) * p.k * t / DAUER) % (H + 40) + (H + 40)) % (H + 40) - 20;
+      const x = p.x0 + p.a * Math.sin(TAU * p.m * t / DAUER + p.ph);
+      staub.globalAlpha = p.al * (0.6 + 0.4 * Math.sin(TAU * 2 * t / DAUER + p.ph));
+      staub.drawImage(S_STAUB, x - p.r * 2, y - p.r * 2, p.r * 4, p.r * 4);
+    }
+    staub.globalCompositeOperation = 'source-over'; staub.globalAlpha = 1;
+    dampf.clearRect(0, 0, W, H);
+    dampf.globalCompositeOperation = 'screen';
+    for (const q of QUELLEN) {
+      const b = box(q.el), ex = b.x + b.w * q.fx, ey = b.y + b.h * q.fy, breite = b.w * q.fb, sk = Math.min(1.0, breite / 220);
+      const j1 = Math.floor(t / DT), j0 = Math.floor((t - LEBEN * 1.4) / DT);
+      for (let j = j0; j <= j1; j++) {
+        const id = ((j % ANZ) + ANZ) % ANZ + q.k * 10000;
+        const L = LEBEN * (0.75 + rnd(id, 1) * 0.6), age = t - j * DT;
+        if (age < 0 || age > L) continue;
+        const u = age / L, schliere = id % 3 === 0;
+        const x = ex + (rnd(id, 2) - 0.5) * breite * 0.6 * (1 - 0.35 * u) + Math.sin(age * (0.9 + rnd(id, 3) * 0.8) + rnd(id, 4) * TAU) * (8 + 26 * u) * sk;
+        const y = ey - age * (40 + rnd(id, 6) * 30) * (0.5 + 0.5 * sk);
+        const r = (schliere ? 6 + rnd(id, 7) * 7 : 11 + rnd(id, 7) * 14) * (0.5 + u * 1.6) * sk;
+        const ein = Math.min(1, u / 0.15), aus = u < 0.4 ? 1 : 1 - (u - 0.4) / 0.6;
+        const a = ein * ein * (3 - 2 * ein) * aus * aus * (schliere ? 0.17 + rnd(id, 8) * 0.1 : 0.11 + rnd(id, 8) * 0.08);
+        if (a < 0.003) continue;
+        dampf.globalAlpha = a;
+        dampf.save(); dampf.translate(x, y); dampf.rotate((rnd(id, 9) - 0.5) * 0.6);
+        const streck = schliere ? 4 : 1.7;
+        dampf.drawImage(S_DAMPF, -r, -r * streck, r * 2, r * 2 * streck);
+        dampf.restore();
+      }
+    }
+    dampf.globalAlpha = 1; dampf.globalCompositeOperation = 'source-over';
+  }
+
+  window.renderAt = (t) => { t = mod(t, DAUER); stellen(t); zeichne(t); };
+  window.bereit = document.fonts.ready.then(() => Promise.all($$('img').map((im) => im.decode().catch(() => {})))).then(() => { window.renderAt(0); return true; });
+  if (!/[?&]render=1/.test(location.search)) {
+    const start = performance.now();
+    const lauf = () => { window.renderAt((performance.now() - start) / 1000); requestAnimationFrame(lauf); };
+    window.bereit.then(() => requestAnimationFrame(lauf));
+  }
+})();
+</script>
+</body>
+</html>

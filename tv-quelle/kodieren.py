@@ -3,6 +3,8 @@
   python3 tv-quelle/kodieren.py spezial          -> tv/media/spezial.mp4, spezial.jpg, spezial-klein.jpg
   python3 tv-quelle/kodieren.py desserts         -> tv/media/desserts.mp4, desserts.jpg, desserts-klein.jpg
   python3 tv-quelle/kodieren.py desserts-spezial -> tv/media/desserts-spezial.mp4, desserts-spezial.jpg (+ neue Kachel)
+  python3 tv-quelle/kodieren.py warm             -> tv/media/warm.mp4, warm.jpg, warm-klein.jpg (12 s, 360 Bilder)
+  python3 tv-quelle/kodieren.py getraenke        -> tv/media/getraenke.mp4, getraenke.jpg (+ neue Kachel)
 
 Einstellungen wie bei allen Fernsehvideos: H.264 High, Level 4.0, Schlüsselbild alle 2 s, Farben nach BT.709
 umgerechnet und gekennzeichnet, CRF 20. Die Wechselkarte zusätzlich mit x264 fastdecode (ohne CABAC, Deblocking,
@@ -12,6 +14,10 @@ Wechselkarte (20 s, 600 Bilder): Bild t zeigt von jeder Karte deren eigenes Bild
 Desserts für t < 276, dann 0,8 s lineare Überblendung zu Spezialitäten (t 276…299), Spezialitäten bis t 575,
 dann 0,8 s Überblendung zurück (t 576…599). So war die bisherige Fassung gebaut. Beide Karten kommen seit dem
 Nachbau der Desserts-Karte verlustfrei aus den PNG-Folgen (vorher Desserts aus dem fertigen desserts.mp4).
+
+Getränke-Wechselkarte (20 s, 600 Bilder) genauso wie die bisherige Fassung: warm k = 24…323 (t 0…299), kalt
+k = 0…323 (t 276…599), warm k = 0…23 (t 576…599); Gewicht der hinzukommenden Karte in der Überblendung j/24.
+Die warme Karte (12 s) kommt aus der PNG-Folge, die kalte hat keine Quelle und wird aus tv/media/kalt.mp4 gelesen.
 """
 import glob
 import os
@@ -39,10 +45,27 @@ def kodierer(ziel, leicht=False):
                              '-i', '-'] + TV + extra + [ziel], stdin=subprocess.PIPE)
 
 
-def png_bilder(karte):
+def png_bilder(karte, anzahl=300):
     dateien = sorted(glob.glob(os.path.join(HIER, 'arbeit', karte, '*.png')))
-    assert len(dateien) == 300, f'{karte}: {len(dateien)} Bilder statt 300 – erst render.cjs laufen lassen'
+    assert len(dateien) == anzahl, f'{karte}: {len(dateien)} Bilder statt {anzahl} – erst render.cjs laufen lassen'
     return dateien
+
+
+def video_bilder(datei):
+    """Liest ein fertiges Fernsehvideo Bild für Bild als RGB (Farben nach BT.709 zurückgerechnet)."""
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', datei, '-vf', 'scale=in_color_matrix=bt709:in_range=tv,format=rgb24',
+                           '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    n = W * H * 3
+    try:
+        while True:
+            b = ff.stdout.read(n)
+            if len(b) < n:
+                break
+            yield np.frombuffer(b, np.uint8).reshape(H, W, 3)
+    finally:                                        # vorzeitig beendet: Dekoder still beenden
+        if ff.poll() is None:
+            ff.kill()
+        ff.stdout.close(); ff.wait()
 
 
 def lade(datei):
@@ -93,18 +116,68 @@ def desserts_spezial():
         ff.stdin.write(np.clip(w * d_anfang[i] + (1 - w) * s_anfang[i] + 0.5, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close(); ff.wait()
     Image.fromarray(lade(de[24])).save(os.path.join(MEDIA, 'desserts-spezial.jpg'), quality=86, optimize=True, progressive=True)
-    # Kachel: hintere Karte Desserts (Innenfläche x 40–459, y 28–263), vordere Karte Spezialitäten (x 180–599, y 96–331).
-    # Von der hinteren Karte nur den sichtbaren Winkel ersetzen, damit Rahmen und Schatten der vorderen bleiben.
+    desserts_spezial_kachel(sp, de)
+    print('tv/media/desserts-spezial.mp4, desserts-spezial.jpg, desserts-spezial-klein.jpg')
+
+
+def desserts_spezial_kachel(sp=None, de=None):
+    """Kachel: hintere Karte Desserts (Innenfläche x 40–459, y 28–263), vordere Karte Spezialitäten (x 180–599, y 96–331).
+    Von der hinteren Karte den sichtbaren Winkel bis an den Rahmen der vorderen (x 177, y 93) ersetzen; die vordere
+    Karte wirft dorthin keinen Schatten. Rahmen und Schatten der vorderen Karte bleiben."""
+    sp, de = sp or png_bilder('spezial'), de or png_bilder('desserts')
     kachel = Image.open(os.path.join(MEDIA, 'desserts-spezial-klein.jpg')).convert('RGB')
     hinten = Image.fromarray(lade(de[150])).resize((420, 236), Image.LANCZOS)
     maske = Image.new('L', (420, 236), 255)
-    maske.paste(0, (170 - 40, 86 - 28, 420, 236))          # Bereich unter der vorderen Karte samt 8 px Schatten
+    maske.paste(0, (177 - 40, 93 - 28, 420, 236))
     kachel.paste(hinten, (40, 28), maske)
     vorn = Image.fromarray(lade(sp[90])).resize((420, 236), Image.LANCZOS)
     kachel.paste(vorn, (180, 96))
     kachel.save(os.path.join(MEDIA, 'desserts-spezial-klein.jpg'), quality=86, optimize=True)
-    print('tv/media/desserts-spezial.mp4, desserts-spezial.jpg, desserts-spezial-klein.jpg')
+
+
+def warm():
+    dateien = png_bilder('warm', 360)
+    ff = kodierer(os.path.join(MEDIA, 'warm.mp4'))
+    for d in dateien:
+        ff.stdin.write(lade(d).tobytes())
+    ff.stdin.close(); ff.wait()
+    standbild(lade(dateien[0]), 'warm')           # wie bisher das erste Bild
+    print('tv/media/warm.mp4, warm.jpg, warm-klein.jpg')
+
+
+def getraenke():
+    wa = png_bilder('warm', 360)
+    ka = video_bilder(os.path.join(MEDIA, 'kalt.mp4'))
+    ff = kodierer(os.path.join(MEDIA, 'getraenke.mp4'))
+    for k in range(24, 300):                                 # t 0…275: warm k 24…299
+        ff.stdin.write(lade(wa[k]).tobytes())
+    for j in range(24):                                      # t 276…299: warm k 300…323 -> kalt k 0…23
+        a = lade(wa[300 + j]).astype(np.float32); b = next(ka).astype(np.float32)
+        ff.stdin.write(np.clip(a + (b - a) * (j / 24) + 0.5, 0, 255).astype(np.uint8).tobytes())
+    for k in range(24, 300):                                 # t 300…575: kalt k 24…299
+        ff.stdin.write(np.ascontiguousarray(next(ka)).tobytes())
+    for j in range(24):                                      # t 576…599: kalt k 300…323 -> warm k 0…23
+        a = next(ka).astype(np.float32); b = lade(wa[j]).astype(np.float32)
+        ff.stdin.write(np.clip(a + (b - a) * (j / 24) + 0.5, 0, 255).astype(np.uint8).tobytes())
+    ka.close()
+    ff.stdin.close(); ff.wait()
+    Image.fromarray(lade(wa[24])).save(os.path.join(MEDIA, 'getraenke.jpg'), quality=86, optimize=True, progressive=True)
+    getraenke_kachel(wa)
+    print('tv/media/getraenke.mp4, getraenke.jpg, getraenke-klein.jpg')
+
+
+def getraenke_kachel(wa=None):
+    """Kachel: hintere Karte warm (Innenfläche x 40–459, y 28–263) neu, vordere Karte kalt (Rahmen ab x 177, y 93) bleibt.
+    Die vordere Karte wirft nach links und oben keinen Schatten, darum wird bis an ihren Rahmen ersetzt."""
+    wa = wa or png_bilder('warm', 360)
+    kachel = Image.open(os.path.join(MEDIA, 'getraenke-klein.jpg')).convert('RGB')
+    hinten = Image.fromarray(lade(wa[0])).resize((420, 236), Image.LANCZOS)
+    maske = Image.new('L', (420, 236), 255)
+    maske.paste(0, (177 - 40, 93 - 28, 420, 236))
+    kachel.paste(hinten, (40, 28), maske)
+    kachel.save(os.path.join(MEDIA, 'getraenke-klein.jpg'), quality=86, optimize=True)
 
 
 if __name__ == '__main__':
-    {'spezial': spezial, 'desserts': desserts, 'desserts-spezial': desserts_spezial}[sys.argv[1]]()
+    {'spezial': spezial, 'desserts': desserts, 'desserts-spezial': desserts_spezial,
+     'warm': warm, 'getraenke': getraenke}[sys.argv[1]]()
