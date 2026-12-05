@@ -134,7 +134,7 @@ jobs:
         if: env.TESTLAUF == '1'
         run: |
           set -euo pipefail
-          date -u +"Testlauf für Auftrag #$NR, %Y-%m-%d %H:%M UTC" > app/testlauf.txt
+          date -u +"Testlauf für Auftrag #$NR, Lauf $GITHUB_RUN_ID, %Y-%m-%d %H:%M:%S UTC" > app/testlauf.txt
           git add app/testlauf.txt
           git commit -q -m "Testlauf für Auftrag #$NR"
           cp tv/media/warm.jpg "$A/vorschau/testbild.jpg"
