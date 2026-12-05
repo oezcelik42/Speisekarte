@@ -46,10 +46,12 @@ const speicher = {
 };
 
 // Sprache der Oberfläche: gespeichert, sonst die des Handys (die erste Fassung kannte nur die Spracheingabe).
+// Gewählte Sprache; wer die App schon vor der Umstellung benutzt hat, bleibt bei Deutsch; ein neues Handy startet
+// in seiner Systemsprache.
 function startSprache() {
   const s = speicher.hol('ui');
   if (s === 'de' || s === 'tr') return s;
-  if (speicher.hol('sprache') === 'tr-TR') return 'tr';
+  if (speicher.hol('token')) return 'de';
   return /^tr\b/i.test(navigator.language || '') ? 'tr' : 'de';
 }
 const SPRACHEN = { de: 'Deutsch', tr: 'Türkçe' };
