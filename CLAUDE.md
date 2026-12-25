@@ -20,9 +20,11 @@ Pages aus `main`: https://oezcelik42.github.io/Speisekarte/. Ein Push auf `main`
     JJJJMMTT; steht dort schon heute oder ein späteres Datum, eins höher). Sonst holen die Fernseher sie nicht.
   - Fernsehtauglich kodieren (macht `kodieren.py`): H.264 High, Level 4.0, Schlüsselbild alle 2 s, BT.709, CRF 20,
     höchstens 8 Mbit/s, ohne Ton.
+- **Website-Entwurf** `entwurf/`: fertige Seiten aus dem privaten Website-Projekt, für Suchmaschinen gesperrt
+  (`noindex`). Hier nichts von Hand ändern, die nächste Kopie überschreibt es.
 - **Preise kommen mehrfach vor**: in der QR-Speisekarte und auf der Bildschirmkarte des Produkts, Getränke zusätzlich
-  in `getraenke` und `getraenke-neu`, manche im Außen-TV. Bei einer Preisänderung alle Stellen prüfen und sagen,
-  welche Karten geändert sind und welche nicht.
+  in `getraenke` und `getraenke-neu`, manche im Außen-TV, alle im Website-Entwurf. Bei einer Preisänderung alle Stellen
+  prüfen und sagen, welche Karten geändert sind und welche nicht.
 - `app/`, `app-android/`, `.github/`: Menü-App und die Automatik dahinter. Nur auf ausdrücklichen Wunsch ändern.
 
 ## Werkzeuge

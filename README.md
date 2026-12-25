@@ -32,6 +32,8 @@ und den Zugangsschlüssel erst im neuen Symbol eintragen: Safari und Home-Bildsc
 - `assets-src/render_core.js` – baut das HTML; läuft beim Bauen (Node) und im Browser (Sprachwechsel).
 - `assets-src/template.html` – Gestaltung (CSS) und Bedienung (JS).
 - `assets/` – Produktfotos (WebP), kurze Videos (MP4 + WebM, Standbilder), Schriften, Logo.
+- `entwurf/` – Entwurf der eigentlichen Website: https://oezcelik42.github.io/Speisekarte/entwurf/. Für Suchmaschinen
+  gesperrt. Er wird in einem eigenen Projekt gebaut und hier nur abgelegt, deshalb nichts von Hand ändern.
 
 Allergene stehen nur dort, wo sie auch auf den Bildschirmkarten stehen (Desserts, Spezialitäten).
 
