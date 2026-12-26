@@ -229,7 +229,7 @@ body[data-seite=ergebnis] .kam{display:none}
 .e-kopf .t{line-height:1.2}
 .e-kopf b{display:block;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .e-kopf span{font-size:14px;color:var(--leise);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.e-bild{overflow:hidden;background:#0b1a13;border-radius:20px;touch-action:none}
+.e-bild{overflow:hidden;background:#0b1a13 center/cover no-repeat;border-radius:20px;touch-action:none}
 .e-bild img,.e-bild video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;user-select:none;-webkit-user-drag:none}
 .e-bild .vergleich{opacity:0;transition:opacity .18s;pointer-events:none}
 .e-bild.zeigt .vergleich{opacity:1}
@@ -842,10 +842,10 @@ const fertig = m => m.fotos.filter((f, i) => stand[m.id + '/' + (i + 1)]).length
 function naechstes(nach) { const a = nach ? nach.nr + 1 : 0, n = ALLE.length; for (let i = 0; i < n; i++) { const s = ALLE[(a + i) % n]; if (!stand[s.id]) return s; } return null; }
 
 /* Die App gibt es nur für Android. Im Browser läuft dieselbe Seite zum Ausprobieren. */
-const APK = 'https://oezcelik42.github.io/Speisekarte/kamera/helvaci-kamera.apk', APK_NR = 1;
+const APK = 'https://oezcelik42.github.io/Speisekarte/kamera/helvaci-kamera.apk', APK_NR = 2;
 const holen = () => T.name !== 'web' || !/Android/.test(navigator.userAgent) ? '' : `<section class="holen"><div class="h-oben"><img src="f/icon-192.png" alt="" width="62" height="62"><div><h2>Für die echten Fotos: die App</h2><p>Sie stellt vor jedem Foto scharf und hält Helligkeit und Farben fest. Im Browser kannst du alles ausprobieren, aber die Fotos werden schwächer.</p></div></div>
 <a class="knopf" href="helvaci-kamera.apk" download>${ic('laden')}App für Android laden</a>
-<details><summary>So installierst du sie</summary><ol class="schritte"><li>Tippe auf „App für Android laden“. Warnt der Browser vor der Datei, wähle „Trotzdem herunterladen“.</li><li>Öffne die Datei. Fragt das Handy nach Apps aus dieser Quelle, erlaube es für deinen Browser, geh zurück und tippe auf „Installieren“.</li><li>Starte „Helvacı Kamera“ und erlaube die Kamera.</li></ol><p class="h-samsung"><b>Samsung blockiert die Installation?</b> Öffne die Einstellungen, dann „Sicherheit und Datenschutz“, und schalte den „Auto Blocker“ aus. Wenn die App drauf ist, schaltest du ihn wieder ein.</p></details></section>`;
+<details><summary>So installierst du sie</summary><ol class="schritte"><li>Tippe auf „App für Android laden“. Warnt der Browser vor der Datei, wähle „Trotzdem herunterladen“.</li><li>Öffne die Datei. Fragt das Handy nach Apps aus dieser Quelle, erlaube es für deinen Browser, geh zurück und tippe auf „Installieren“. Schlägt Google Play Protect vor, die App vorher zu prüfen, lass sie prüfen.</li><li>Starte „Helvacı Kamera“ und erlaube die Kamera.</li></ol><p class="h-samsung"><b>Samsung blockiert die Installation?</b> Öffne die Einstellungen, dann „Sicherheit und Datenschutz“, und schalte den „Auto Blocker“ aus. Wenn die App drauf ist, schaltest du ihn wieder ein.</p></details></section>`;
 
 function liste() {
   const n = ALLE.filter(s => stand[s.id]).length, s = naechstes(einst.letztes ? vonId(einst.letztes) : null);
@@ -1008,14 +1008,14 @@ const dateiname = s => { const d = new Date(), z = n => String(n).padStart(2, '0
 async function ausloesen(auto) {
   if (!K || K.phase !== 'fuehren') return; const s = K.s, f = s.f, k = K; if (f.art !== 'foto') return zaehlen(); const box = (K.a && K.a.kasten) || f.ref || f.box || [.25, .25, .75, .75], auftrag = { dreh: K.dreh, fensterQuer: !P.hoch, box, name: dateiname(s), zettel: zettel(s, K.a), anzahl: f.gruppe === 'team' ? 5 : f.raum ? 2 : 3, karton: f.karton };
   k.phase = 'scharf'; sage({ id: 'scharf', titel: 'Stillhalten', klein: 'Ich stelle scharf.', bild: 'scharf', sprich: 'Stillhalten.' });
-  try { k.scharfGestellt = await T.fokus(zurueck(box, K.dreh), K.dreh); if (K !== k) return; k.phase = 'foto'; k.beim = k.a; const bl = $('.blende'); bl.classList.remove('an'); void bl.offsetWidth; bl.classList.add('an'); const r = await T.foto(auftrag); if (K !== k) return; T.ruettel(45); await ergebnis(r); }   // vibriert erst danach, sonst verwackelt es
+  try { k.scharfGestellt = await T.fokus(zurueck(box, K.dreh), K.dreh); if (K !== k) return; k.phase = 'foto'; k.beim = k.a; k.querBeim = K.quer; const bl = $('.blende'); bl.classList.remove('an'); void bl.offsetWidth; bl.classList.add('an'); const r = await T.foto(auftrag); if (K !== k) return; T.ruettel(45); await ergebnis(r); }   // vibriert erst danach, sonst verwackelt es
   catch (e) { wieder(k, 'Das Foto hat nicht geklappt. Versuch es noch einmal.'); }
 }
 async function zaehlen() {
   const s = K.s, f = s.f, k = K, z = $('.zaehler'); k.phase = 'zaehlen'; const box = (K.a && K.a.kasten) || f.ref || f.box || [.25, .25, .75, .75]; sage({ id: 'gleich', titel: 'Gleich geht es los', klein: f.art === 'video' ? 'Bei null eine Sekunde Ruhe.' : 'Bei null langsam hochziehen.', bild: 'gut' }); const scharf = T.fokus(zurueck(box, K.dreh), K.dreh); z.hidden = false;
   for (const n of [3, 2, 1]) { z.innerHTML = `<b>${n}</b>`; if (einst.stimme) T.sprich(['', 'eins', 'zwei', 'drei'][n]); T.ruettel(20); await warte(900); if (K !== k) return; }
   await Promise.race([scharf, warte(4500)]); if (K !== k) return;                // eine Aufnahme mitten im Scharfstellen wäre unbrauchbar
-  z.innerHTML = `<b class="wort">${f.art === 'video' ? 'Ruhig' : 'Jetzt!'}</b>`; if (einst.stimme) T.sprich(f.art === 'video' ? 'Aufnahme läuft' : 'Jetzt hochziehen'); k.phase = 'film'; k.beim = k.a; $('#buehne').classList.add('laeuft'); setTimeout(() => z.hidden = true, 850);
+  z.innerHTML = `<b class="wort">${f.art === 'video' ? 'Ruhig' : 'Jetzt!'}</b>`; if (einst.stimme) T.sprich(f.art === 'video' ? 'Aufnahme läuft' : 'Jetzt hochziehen'); k.phase = 'film'; k.beim = k.a; k.querBeim = K.quer; $('#buehne').classList.add('laeuft'); setTimeout(() => z.hidden = true, 850);
   sage({ id: 'laeuft', titel: f.art === 'video' ? 'Aufnahme läuft' : 'Jetzt hochziehen', klein: f.art === 'video' ? 'Handy nicht anfassen.' : 'Langsam, das Handy bleibt stehen.', bild: 'auf' }); const q = { dreh: K.dreh, fensterQuer: !P.hoch, box, name: dateiname(s), zettel: zettel(s, K.a), sek: f.sek || 5, lauf: a => { k.anteil = a; } };
   const aus = () => $('#buehne').classList.remove('laeuft');
   try { const r = await (f.art === 'video' ? T.film(q) : T.serie(q)); aus(); if (K !== k) return; T.ruettel(80); await ergebnis(r); } catch (e) { aus(); wieder(k, 'Die Aufnahme hat nicht geklappt. Versuch es noch einmal.'); }
@@ -1034,9 +1034,12 @@ function pruefe(i, f, a, e) {
   if (f.ref && f.karton && m.kasten && m.sicher > .6) { const k = m.kasten, v = Math.sqrt((k[2] - k[0]) / z.b * (k[3] - k[1]) / z.h), t = f.locker ? .34 : .2; if (a && !a.sieht) l.push(v > 1 + t ? [0, 'Zu nah', 'Das Produkt ist zu groß im Bild.'] : v < 1 - t ? [0, 'Zu weit weg', 'Das Produkt ist zu klein im Bild.'] : [1, 'Größe']); else l.push([1, 'Größe']); }
   return l;
 }
+/* Von Hand ausgelöst, obwohl das Handy falsch herum war: Mit so einer Aufnahme lässt sich nichts anfangen */
+const falschHerum = (quer, f) => quer === !!f.quer ? [] : [[0, quer ? 'Quer' : 'Hochkant', quer ? 'Die Aufnahme ist quer, sie soll aber hochkant sein.' : 'Die Aufnahme ist hochkant, sie soll aber quer sein.']];
 async function ergebnis(fotos) {
   if (!Array.isArray(fotos) || !fotos.length) throw new Error('leer'); const k = K, s = k.s, f = s.f; k.fotos = fotos; k.film = !!fotos[0].film; k.zeig = fotos[0].id; clearTimeout(uhr); k.pruef = []; k.streifen = !k.film && fotos.length > 1 && (f.art === 'serie' || f.gruppe === 'team');
-  if (!k.film) { sage({ id: 'prueft', titel: 'Einen Moment', klein: 'Ich prüfe das Foto.', bild: 'scharf' }); const i = await lade(fotos[0].url).catch(() => null); if (K !== k) return; if (i) { k.bildV = i.naturalWidth / i.naturalHeight; try { k.pruef = pruefe(i, f, k.beim, fotos[0]); } catch (e) { k.pruef = []; } } }
+  if (!k.film) { sage({ id: 'prueft', titel: 'Einen Moment', klein: 'Ich prüfe das Foto.', bild: 'scharf' }); const i = await lade(fotos[0].url).catch(() => null); if (K !== k) return; if (i) { k.bildV = i.naturalWidth / i.naturalHeight; try { k.pruef = pruefe(i, f, k.beim, fotos[0]); } catch (e) { k.pruef = []; } } k.querBeim = i ? k.bildV > 1 : k.querBeim; }
+  const falsch = falschHerum(!!k.querBeim, f); if (falsch.length) { k.streifen = false; k.pruef = [...falsch, ...k.pruef.filter(p => !/^(Größe|Zu nah|Zu weit weg)$/.test(p[1]))]; }
   k.phase = 'ergebnis'; history.pushState({ z: 'ergebnis', id: s.id }, ''); seite = 'ergebnis'; D.body.dataset.seite = 'ergebnis'; $('.e-kopf .t b').textContent = s.m.name; $('.e-kopf .t span').textContent = s.m.fotos.length > 1 ? f.titel : ''; $('#sucher').style.visibility = ''; zeigErg(); stelle(true); drehe();
 }
 function drehe() { if (!K || seite !== 'ergebnis') return; const la = T.lage(); if (la && !K.regie.z.oben) { const d = RegieHilfe.lage(la.u, K.dreh).dreh; if (abs(la.u.z) < .85 && d !== K.dreh) { K.dreh = d; stelle(); } } uhr = setTimeout(drehe, 220); }
@@ -1045,11 +1048,11 @@ function ohneFilm() { const v = $('.e-bild video'); if (v) { v.pause(); v.remove
 function zeigErg() {
   ohneFilm();
   const k = K, { f } = k.s, e = k.fotos.find(x => x.id === k.zeig), schlecht = k.pruef.filter(p => !p[0]), ev = schlecht.find(p => p[3]), E = $('.e-bild');
-  E.className = 'feld e-bild'; E.innerHTML = k.film ? `<video src="${e.url}" controls loop muted autoplay playsinline></video>` : `<img class="foto" src="${e.url}" alt="Dein Foto" draggable="false"><img class="vergleich" src="b/${f.bild}.webp" alt=""><button class="e-knopf" data-halt>Beispiel</button><span class="lupe">${ic('lupe')}</span>`;
-  $('.e-feld').innerHTML = `<h2>${k.film ? 'Passt der Clip?' : k.streifen ? 'Such das schönste aus' : schlecht.length ? 'Lieber noch einmal' : 'Das passt'}</h2>
+  E.className = 'feld e-bild'; E.style.backgroundImage = !k.film && e.klein ? `url("${e.klein}")` : ''; E.innerHTML = k.film ? `<video src="${e.url}" controls loop muted autoplay playsinline></video>` : `<img class="foto" src="${e.url}" alt="Dein Foto" draggable="false"><img class="vergleich" src="b/${f.bild}.webp" alt=""><button class="e-knopf" data-halt>Beispiel</button><span class="lupe">${ic('lupe')}</span>`;
+  $('.e-feld').innerHTML = `<h2>${schlecht.length && !k.streifen ? 'Lieber noch einmal' : k.film ? 'Passt der Clip?' : k.streifen ? 'Such das schönste aus' : 'Das passt'}</h2>
 ${k.pruef.length && !k.streifen ? `<div class="marken" data-n="${k.pruef.length}">${k.pruef.map(p => `<span class="${p[0] ? 'an' : 'nein'}"><i></i>${esc(p[1])}</span>`).join('')}</div>` : ''}
 ${k.streifen ? `<div class="streifen">${k.fotos.map(x => `<button data-tu="wahl" data-id="${x.id}" class="${x.id === k.zeig ? 'an' : ''}" aria-label="Aufnahme ansehen"><img src="${x.klein || x.url}" alt=""></button>`).join('')}</div>` : ''}
-<p class="p${k.streifen ? ' weg' : ''}">${k.film ? 'Am Anfang und am Ende soll eine Sekunde Ruhe sein.' : schlecht.length ? esc(schlecht[0][2]) : k.streifen ? 'Tippe auf ein Bild, dann siehst du es groß.' : 'Schau noch, ob etwas stört: Krümel, Fingerabdrücke, der Schatten vom Handy.'}</p>
+<p class="p${k.streifen ? ' weg' : ''}">${k.film && !schlecht.length ? 'Am Anfang und am Ende soll eine Sekunde Ruhe sein.' : schlecht.length ? esc(schlecht[0][2]) : k.streifen ? 'Tippe auf ein Bild, dann siehst du es groß.' : 'Schau noch, ob etwas stört: Krümel, Fingerabdrücke, der Schatten vom Handy.'}</p>
 <div class="knoepfe">${ev ? `<button class="knopf breit" data-tu="hell" data-v="${ev[3] > 0 ? .7 : -.7}">${ev[3] > 0 ? 'Heller' : 'Dunkler'}, noch einmal</button><button class="knopf still breit" data-tu="behalten">Behalten</button>` : schlecht.length ? `<button class="knopf" data-tu="nochmal">Noch einmal</button><button class="knopf still" data-tu="behalten">Behalten</button>` : `<button class="knopf still" data-tu="nochmal">Noch einmal</button><button class="knopf" data-tu="behalten">${ic('haken')}Behalten</button>`}</div>`;
   const h = $('[data-halt]'); if (h) { const an = v => () => E.classList.toggle('zeigt', v); h.onpointerdown = x => { x.stopPropagation(); an(true)(); }; h.onpointerup = h.onpointerleave = h.onpointercancel = an(false); h.onclick = x => x.stopPropagation(); h.oncontextmenu = x => x.preventDefault(); lupe(E, $('.foto', E)); }
 }
