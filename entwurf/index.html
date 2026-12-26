@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" href="assets/img/marke/favicon-180.png">
 <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/sorten/pistazie-gross-1000.webp" imagesrcset="assets/img/sorten/pistazie-gross-560.webp 560w, assets/img/sorten/pistazie-gross-1000.webp 1000w" imagesizes="(max-width: 767px) 76vw, 42vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/scenes/stage.css?v=e34e7506">
-<link rel="stylesheet" href="assets/css/site.css?v=e34e7506">
+<link rel="preload" as="image" href="assets/img/sorten/pistazie-gross-1000.webp" imagesrcset="assets/img/sorten/pistazie-gross-560.webp 560w, assets/img/sorten/pistazie-gross-800.webp 800w, assets/img/sorten/pistazie-gross-1000.webp 1000w" imagesizes="(max-width: 1023px) 66vw, 29vw" fetchpriority="high">
+<link rel="stylesheet" href="assets/scenes/stage.css?v=8d522487">
+<link rel="stylesheet" href="assets/css/site.css?v=8d522487">
 <script>(function(h){h.classList.replace('no-js','js');try{if(sessionStorage.getItem('hy-vorhang')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('is-kommend')}sessionStorage.removeItem('hy-vorhang')}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Helvacı Yakub Efendi Frankfurt","servesCuisine":"Turkish","priceRange":"€","acceptsReservations":true,"hasMenu":"https://oezcelik42.github.io/Speisekarte/","currenciesAccepted":"EUR","telephone":"+49 69 24705637","email":"info@goeren-gmbh.de","address":{"@type":"PostalAddress","streetAddress":"Europa-Allee 6, Skyline Plaza, Erdgeschoss","postalCode":"60327","addressLocality":"Frankfurt am Main","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"13:30","closes":"19:00"}],"sameAs":["https://www.instagram.com/helvaciyakub.frankfurt/"]}
@@ -44,54 +44,79 @@
   <button type="button" class="kopf__menu" aria-haspopup="dialog" aria-controls="vollmenue" data-menu-auf><span class="kopf__menu-text" data-i18n="nav.menu">Menü</span><span class="kopf__striche" aria-hidden="true"></span></button>
 </header>
 
+<div class="dock" data-dock>
+  <button type="button" class="dock__menu" aria-haspopup="dialog" aria-controls="vollmenue" data-menu-auf><span class="kopf__striche" aria-hidden="true"></span><span data-i18n="nav.menu">Menü</span></button>
+  <button type="button" class="dock__bestellen" data-bestellen><span data-i18n="nav.bestellen">Vorbestellen</span> <span class="knopf__zahl" data-anzahl></span></button>
+</div>
+
 <main id="inhalt">
-<section class="buehne" id="start" data-buehne data-sorte="pistazie" data-groesse="gross" data-eis="mit" aria-labelledby="titel">
-  <div class="buehne__halb" aria-hidden="true"></div>
-  <div class="buehne__flut" data-flut aria-hidden="true"></div>
-  <canvas class="buehne__zutaten" data-zutaten aria-hidden="true"></canvas>
-  <div class="buehne__becher" data-becherfeld>
-    <canvas class="buehne__dampf" data-dampf aria-hidden="true"></canvas>
-    <div class="becher" data-becher>
-      <img class="becher__bild" data-src="assets/img/sorten/pistazie-klein-1000.webp" data-srcset="assets/img/sorten/pistazie-klein-560.webp 560w, assets/img/sorten/pistazie-klein-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="812" alt="Becher Pistazie, oben gemahlene Pistazie" data-i18n-attr="alt:s.pistazie.becher" data-groesse="klein" data-sorte="pistazie" aria-hidden="true" decoding="async">
-      <img class="becher__bild is-aktiv" src="assets/img/sorten/pistazie-gross-1000.webp" srcset="assets/img/sorten/pistazie-gross-560.webp 560w, assets/img/sorten/pistazie-gross-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="971" alt="Becher Pistazie, oben gemahlene Pistazie" data-i18n-attr="alt:s.pistazie.becher" data-groesse="gross" data-sorte="pistazie" decoding="async" fetchpriority="high">
-      <img class="becher__bild" data-src="assets/img/sorten/original-klein-1000.webp" data-srcset="assets/img/sorten/original-klein-560.webp 560w, assets/img/sorten/original-klein-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="781" alt="Becher Original mit Löffelrillen" data-i18n-attr="alt:s.original.becher" data-groesse="klein" data-sorte="original" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/original-gross-1000.webp" data-srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="938" alt="Becher Original mit Löffelrillen" data-i18n-attr="alt:s.original.becher" data-groesse="gross" data-sorte="original" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/lotus-klein-1000.webp" data-srcset="assets/img/sorten/lotus-klein-560.webp 560w, assets/img/sorten/lotus-klein-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="812" alt="Becher Lotus, oben Brösel vom Karamellkeks" data-i18n-attr="alt:s.lotus.becher" data-groesse="klein" data-sorte="lotus" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/lotus-gross-1000.webp" data-srcset="assets/img/sorten/lotus-gross-560.webp 560w, assets/img/sorten/lotus-gross-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="971" alt="Becher Lotus, oben Brösel vom Karamellkeks" data-i18n-attr="alt:s.lotus.becher" data-groesse="gross" data-sorte="lotus" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/weisse-schokolade-klein-1000.webp" data-srcset="assets/img/sorten/weisse-schokolade-klein-560.webp 560w, assets/img/sorten/weisse-schokolade-klein-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="755" alt="Becher Weiße Schokolade mit Mandelstücken" data-i18n-attr="alt:s.weisse-schokolade.becher" data-groesse="klein" data-sorte="weisse-schokolade" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/weisse-schokolade-gross-1000.webp" data-srcset="assets/img/sorten/weisse-schokolade-gross-560.webp 560w, assets/img/sorten/weisse-schokolade-gross-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="933" alt="Becher Weiße Schokolade mit Mandelstücken" data-i18n-attr="alt:s.weisse-schokolade.becher" data-groesse="gross" data-sorte="weisse-schokolade" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/schokolade-klein-1000.webp" data-srcset="assets/img/sorten/schokolade-klein-560.webp 560w, assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="755" alt="Becher Schokolade, dunkle Helva" data-i18n-attr="alt:s.schokolade.becher" data-groesse="klein" data-sorte="schokolade" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/schokolade-gross-1000.webp" data-srcset="assets/img/sorten/schokolade-gross-560.webp 560w, assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="933" alt="Becher Schokolade, dunkle Helva" data-i18n-attr="alt:s.schokolade.becher" data-groesse="gross" data-sorte="schokolade" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/mix-klein-1000.webp" data-srcset="assets/img/sorten/mix-klein-560.webp 560w, assets/img/sorten/mix-klein-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="796" alt="Becher Mix, links Original, rechts Pistazie" data-i18n-attr="alt:s.mix.becher" data-groesse="klein" data-sorte="mix" aria-hidden="true" decoding="async">
-      <img class="becher__bild" data-src="assets/img/sorten/mix-gross-1000.webp" data-srcset="assets/img/sorten/mix-gross-560.webp 560w, assets/img/sorten/mix-gross-1000.webp 1000w" sizes="(max-width: 767px) 76vw, 42vw" width="1000" height="938" alt="Becher Mix, links Original, rechts Pistazie" data-i18n-attr="alt:s.mix.becher" data-groesse="gross" data-sorte="mix" aria-hidden="true" decoding="async">
-    </div>
+<section class="buehne buehne--theke" id="start" data-buehne data-sorte="pistazie" data-groesse="gross" data-eis="mit" aria-labelledby="titel">
+  <div class="buehne__wand" aria-hidden="true">
+    <div class="buehne__halb"></div>
+    <div class="buehne__flut" data-flut></div>
+    <canvas class="buehne__zutaten" data-zutaten></canvas>
   </div>
+  <div class="buehne__theke brett" aria-hidden="true"></div>
 
   <h1 class="buehne__titel" id="titel"><span class="zeile zeile--1" data-i18n="hero.warm">Warm</span> <span class="zeile zeile--2" data-i18n="hero.eis">auf Eis.</span></h1>
 
-  <div class="buehne__reihe">
-    <fieldset class="buehne__sorten">
-      <legend class="sr" data-i18n="hero.sorte">Sorte</legend>
-      <div class="buehne__leiste" data-leiste>
-        <label class="chip chip--pistazie" style="--c:#A6BE4C"><input type="radio" name="b-sorte" value="pistazie" checked><span data-i18n="s.pistazie.name">Pistazie</span></label>
-        <label class="chip chip--original" style="--c:#E3A43F"><input type="radio" name="b-sorte" value="original"><span data-i18n="s.original.name">Original</span></label>
-        <label class="chip chip--lotus" style="--c:#8B3A17"><input type="radio" name="b-sorte" value="lotus"><span data-i18n="s.lotus.name">Lotus</span></label>
-        <label class="chip chip--weisse-schokolade" style="--c:#F1DEB2"><input type="radio" name="b-sorte" value="weisse-schokolade"><span data-i18n="s.weisse-schokolade.name">Weiße Schokolade</span></label>
-        <label class="chip chip--schokolade" style="--c:#3F2318"><input type="radio" name="b-sorte" value="schokolade"><span data-i18n="s.schokolade.name">Schokolade</span></label>
-        <label class="chip chip--mix" style="--c:#E3A43F"><input type="radio" name="b-sorte" value="mix"><span data-i18n="s.mix.name">Mix</span></label>
-      </div>
-    </fieldset>
-    <button type="button" class="rund rund--ring" data-pause aria-pressed="false" aria-label="Sortenwechsel anhalten" data-i18n-attr="aria-label:hero.pause"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" pathLength="1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
-  </div>
-
-  <div class="buehne__text">
-    <p class="buehne__satz" data-i18n="hero.lead">Grießhelva aus dem Kessel, warm auf einer Kugel Maraş-Eis. Sechs Sorten im Skyline Plaza Frankfurt.</p>
-    <div class="buehne__aktion">
-      <button type="button" class="knopf knopf--gross" data-bestellen="buehne"><span data-i18n="nav.bestellen">Vorbestellen</span><output class="knopf__preis" data-preis><span data-p="9,50">9,50&nbsp;€</span></output></button>
-      <p class="status" data-status></p>
+  <fieldset class="reihe" data-reihe>
+    <legend class="sr" data-i18n="hero.sorte">Sorte</legend>
+    <div class="reihe__bahn" data-leiste>
+      <label class="platz" data-platz="original">
+        <input type="radio" name="b-sorte" value="original">
+        <span class="platz__becher">
+          <img class="platz__bild" src="assets/img/sorten/original-gross-1000.webp" srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-800.webp 800w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="938" alt="" data-groesse="gross" loading="lazy" decoding="async">
+          <img class="platz__bild" src="assets/img/sorten/original-klein-1000.webp" srcset="assets/img/sorten/original-klein-560.webp 560w, assets/img/sorten/original-klein-800.webp 800w, assets/img/sorten/original-klein-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="781" alt="" data-groesse="klein" loading="lazy" decoding="async">
+        </span>
+        <span class="platz__name" data-i18n="s.original.name">Original</span>
+      </label>
+      <label class="platz" data-platz="pistazie">
+        <input type="radio" name="b-sorte" value="pistazie" checked>
+        <span class="platz__becher">
+          <img class="platz__bild" src="assets/img/sorten/pistazie-gross-1000.webp" srcset="assets/img/sorten/pistazie-gross-560.webp 560w, assets/img/sorten/pistazie-gross-800.webp 800w, assets/img/sorten/pistazie-gross-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="971" alt="" data-groesse="gross" decoding="async" fetchpriority="high">
+          <img class="platz__bild" src="assets/img/sorten/pistazie-klein-1000.webp" srcset="assets/img/sorten/pistazie-klein-560.webp 560w, assets/img/sorten/pistazie-klein-800.webp 800w, assets/img/sorten/pistazie-klein-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="812" alt="" data-groesse="klein" loading="lazy" decoding="async">
+        </span>
+        <span class="platz__name" data-i18n="s.pistazie.name">Pistazie</span>
+      </label>
+      <label class="platz" data-platz="lotus">
+        <input type="radio" name="b-sorte" value="lotus">
+        <span class="platz__becher">
+          <img class="platz__bild" src="assets/img/sorten/lotus-gross-1000.webp" srcset="assets/img/sorten/lotus-gross-560.webp 560w, assets/img/sorten/lotus-gross-800.webp 800w, assets/img/sorten/lotus-gross-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="971" alt="" data-groesse="gross" loading="lazy" decoding="async">
+          <img class="platz__bild" src="assets/img/sorten/lotus-klein-1000.webp" srcset="assets/img/sorten/lotus-klein-560.webp 560w, assets/img/sorten/lotus-klein-800.webp 800w, assets/img/sorten/lotus-klein-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="812" alt="" data-groesse="klein" loading="lazy" decoding="async">
+        </span>
+        <span class="platz__name" data-i18n="s.lotus.name">Lotus</span>
+      </label>
+      <label class="platz" data-platz="weisse-schokolade">
+        <input type="radio" name="b-sorte" value="weisse-schokolade">
+        <span class="platz__becher">
+          <img class="platz__bild" src="assets/img/sorten/weisse-schokolade-gross-1000.webp" srcset="assets/img/sorten/weisse-schokolade-gross-560.webp 560w, assets/img/sorten/weisse-schokolade-gross-800.webp 800w, assets/img/sorten/weisse-schokolade-gross-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="933" alt="" data-groesse="gross" loading="lazy" decoding="async">
+          <img class="platz__bild" src="assets/img/sorten/weisse-schokolade-klein-1000.webp" srcset="assets/img/sorten/weisse-schokolade-klein-560.webp 560w, assets/img/sorten/weisse-schokolade-klein-800.webp 800w, assets/img/sorten/weisse-schokolade-klein-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="755" alt="" data-groesse="klein" loading="lazy" decoding="async">
+        </span>
+        <span class="platz__name" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</span>
+      </label>
+      <label class="platz" data-platz="schokolade">
+        <input type="radio" name="b-sorte" value="schokolade">
+        <span class="platz__becher">
+          <img class="platz__bild" src="assets/img/sorten/schokolade-gross-1000.webp" srcset="assets/img/sorten/schokolade-gross-560.webp 560w, assets/img/sorten/schokolade-gross-800.webp 800w, assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="933" alt="" data-groesse="gross" loading="lazy" decoding="async">
+          <img class="platz__bild" src="assets/img/sorten/schokolade-klein-1000.webp" srcset="assets/img/sorten/schokolade-klein-560.webp 560w, assets/img/sorten/schokolade-klein-800.webp 800w, assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="755" alt="" data-groesse="klein" loading="lazy" decoding="async">
+        </span>
+        <span class="platz__name" data-i18n="s.schokolade.name">Schokolade</span>
+      </label>
+      <label class="platz" data-platz="mix">
+        <input type="radio" name="b-sorte" value="mix">
+        <span class="platz__becher">
+          <img class="platz__bild" src="assets/img/sorten/mix-gross-1000.webp" srcset="assets/img/sorten/mix-gross-560.webp 560w, assets/img/sorten/mix-gross-800.webp 800w, assets/img/sorten/mix-gross-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="938" alt="" data-groesse="gross" loading="lazy" decoding="async">
+          <img class="platz__bild" src="assets/img/sorten/mix-klein-1000.webp" srcset="assets/img/sorten/mix-klein-560.webp 560w, assets/img/sorten/mix-klein-800.webp 800w, assets/img/sorten/mix-klein-1000.webp 1000w" sizes="(max-width: 1023px) 66vw, 29vw" width="1000" height="796" alt="" data-groesse="klein" loading="lazy" decoding="async">
+        </span>
+        <span class="platz__name" data-i18n="s.mix.name">Mix</span>
+      </label>
     </div>
-  </div>
+  </fieldset>
+  <script>(function(b){var p=b.querySelector('[data-platz]:has(input:checked)');if(p&&b.scrollWidth>b.clientWidth)b.scrollLeft=p.offsetLeft-(b.clientWidth-p.offsetWidth)/2})(document.querySelector('[data-leiste]'))</script>
+  <canvas class="buehne__dampf" data-dampf aria-hidden="true"></canvas>
 
+  <p class="buehne__satz" data-i18n="hero.lead">Grießhelva aus dem Kessel, warm auf einer Kugel Maraş-Eis. Sechs Sorten im Skyline Plaza Frankfurt.</p>
   <div class="buehne__wahl" role="group" aria-labelledby="waehler-h" data-waehler>
     <h2 class="sr" id="waehler-h" data-i18n="hero.picker">Deinen Becher wählen</h2>
     <fieldset class="segment">
@@ -104,7 +129,63 @@
       <label><input type="radio" name="b-eis" value="mit" checked><span data-i18n="mit">Mit Eis</span></label>
       <label><input type="radio" name="b-eis" value="ohne"><span data-i18n="ohne">Ohne Eis</span></label>
     </fieldset>
-    <p class="waehler__preis"><span class="sr" data-i18n="hero.preis">Preis</span> <output data-preis><span data-p="9,50">9,50&nbsp;€</span></output></p>
+  </div>
+  <div class="buehne__aktion">
+    <button type="button" class="knopf knopf--gross" data-bestellen="buehne"><span data-i18n="nav.bestellen">Vorbestellen</span><output class="knopf__preis" data-preis><span data-p="9,50">9,50&nbsp;€</span></output></button>
+    <p class="status" data-status></p>
+  </div>
+</section>
+
+<section class="schicht scene" id="ablauf" data-ton data-scene="becher" data-options='{"hold": 4}' data-jetzt="1" aria-labelledby="ablauf-h">
+  <div class="scene-stage schicht__buehne">
+    <div class="schicht__waende" aria-hidden="true">
+      <div class="schicht__wand schicht__wand--1" data-wand><span class="schicht__gross" data-passend style="--em-h: 1.225; --em-q: 1.225" data-i18n="ablauf.1">Eis</span></div>
+      <div class="schicht__wand schicht__wand--2" data-wand data-move><span class="schicht__gross" data-passend style="--em-h: 2.363; --em-q: 2.363" data-i18n="ablauf.2">Helva</span></div>
+      <div class="schicht__wand schicht__wand--3" data-wand data-move><span class="schicht__gross" data-passend style="--em-h: 3.342; --em-q: 3.322" data-i18n="ablauf.3">Topping</span></div>
+      <div class="schicht__wand schicht__wand--4" data-wand data-move><span class="schicht__gross" data-passend style="--em-h: 2.384; --em-q: 2.384" data-i18n="ablauf.4">Löffel</span></div>
+      <div class="schicht__wand schicht__wand--5" data-wand data-move><span class="schicht__gross" data-passend style="--em-h: 1.552; --em-q: 1.552" data-i18n="ablauf.5">Çay</span></div>
+    </div>
+    <div class="schicht__kopf">
+      <h2 class="schicht__h" id="ablauf-h" data-i18n="ablauf.h">So kommt sie in den Becher</h2>
+      <p class="schicht__p" data-i18n="ablauf.p">Jeder Becher wird am Tresen geschichtet, vor deinen Augen und immer in dieser Reihenfolge.</p>
+    </div>
+    <div class="schicht__becher" aria-hidden="true" data-becher>
+      <div class="stapel" data-move>
+        <img class="lage lage--innen" data-lage="innen" style="--x:0.0;--y:0.0668;--b:1.0" src="assets/img/becher/innen-640.webp" srcset="assets/img/becher/innen-640.webp 640w, assets/img/becher/innen-800.webp 800w, assets/img/becher/innen-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="1000" height="906" alt="" loading="lazy" decoding="async">
+        <div class="innenform"><div class="masse" data-spiegel data-move><img class="lage lage--flaeche" data-lage="flaeche" style="--x:0.025;--y:0.0797;--b:0.9459" src="assets/img/becher/flaeche-640.webp" srcset="assets/img/becher/flaeche-640.webp 640w, assets/img/becher/flaeche-800.webp 800w, assets/img/becher/flaeche-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="946" height="217" alt="" loading="lazy" decoding="async"></div></div>
+        <img class="lage lage--loeffel" data-lage="loeffel" data-move style="--x:0.6306;--y:-0.4332;--b:0.1098" src="assets/img/becher/loeffel-640.webp" srcset="assets/img/becher/loeffel-640.webp 640w, assets/img/becher/loeffel-800.webp 800w, assets/img/becher/loeffel-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="110" height="575" alt="" loading="lazy" decoding="async">
+        <img class="lage lage--berg" data-lage="berg" data-move style="--x:0.0233;--y:0.0;--b:0.9545" src="assets/img/becher/berg-640.webp" srcset="assets/img/becher/berg-640.webp 640w, assets/img/becher/berg-800.webp 800w, assets/img/becher/berg-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="954" height="276" alt="" loading="lazy" decoding="async">
+        <div class="masse" data-masse><img class="lage lage--helva-1" data-lage="helva-1" style="--x:0.0865;--y:0.5487;--b:0.8258" src="assets/img/becher/helva-1-640.webp" srcset="assets/img/becher/helva-1-640.webp 640w, assets/img/becher/helva-1-800.webp 800w, assets/img/becher/helva-1-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="826" height="427" alt="" loading="lazy" decoding="async"><img class="lage lage--helva-2" data-lage="helva-2" style="--x:0.0347;--y:0.1975;--b:0.9317" src="assets/img/becher/helva-2-640.webp" srcset="assets/img/becher/helva-2-640.webp 640w, assets/img/becher/helva-2-800.webp 800w, assets/img/becher/helva-2-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="932" height="423" alt="" loading="lazy" decoding="async"></div>
+        <img class="lage lage--eis" data-lage="eis" data-move style="--x:0.1753;--y:0.4625;--b:0.6443" src="assets/img/becher/eis-640.webp" srcset="assets/img/becher/eis-640.webp 640w, assets/img/becher/eis-800.webp 800w, assets/img/becher/eis-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="644" height="524" alt="" loading="lazy" decoding="async">
+        <img class="lage lage--wand" data-lage="wand" data-move style="--x:0.0;--y:0.1307;--b:1.0" src="assets/img/becher/wand-640.webp" srcset="assets/img/becher/wand-640.webp 640w, assets/img/becher/wand-800.webp 800w, assets/img/becher/wand-1000.webp 1000w" sizes="(max-width: 767px) 64vw, 40vw" width="1000" height="844" alt="" loading="lazy" decoding="async">
+<img class="broesel" data-broesel src="assets/img/zutaten/crumb-01.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-02.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-03.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-04.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-05.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-06.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-07.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-08.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-09.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-01.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-02.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-03.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-04.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-05.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-06.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-07.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-08.webp" width="40" height="40" alt="" loading="lazy" decoding="async"><img class="broesel" data-broesel src="assets/img/zutaten/crumb-09.webp" width="40" height="40" alt="" loading="lazy" decoding="async">      </div>
+      <img class="schicht__tee" src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async" data-tee data-move>
+    </div>
+    <div class="schicht__brett brett" aria-hidden="true"></div>
+    <ol class="schicht__liste">
+      <li class="schicht__stufe" data-stufe>
+        <h3 class="schicht__wort" data-i18n="ablauf.1">Eis</h3>
+        <p class="schicht__text" data-text data-i18n="ablauf.1.t">Unten eine Kugel Maraş-Eis. Salep und Mastix machen es zäh, deshalb schmilzt es langsam.</p>
+      </li>
+      <li class="schicht__stufe" data-stufe>
+        <h3 class="schicht__wort" data-i18n="ablauf.2">Helva</h3>
+        <p class="schicht__text" data-text data-i18n="ablauf.2.t">Darauf warme Helva aus dem Kessel: Grieß, langsam in Butter geröstet und mit Sirup oder Milch gegart.</p>
+      </li>
+      <li class="schicht__stufe" data-stufe>
+        <h3 class="schicht__wort" data-i18n="ablauf.3">Topping</h3>
+        <p class="schicht__text" data-text data-i18n="ablauf.3.t">Dann das, was die Sorte ausmacht: gemahlene Pistazie oder Brösel vom Lotus-Keks. Das Original bleibt pur.</p>
+      </li>
+      <li class="schicht__stufe" data-stufe>
+        <h3 class="schicht__wort" data-i18n="ablauf.4">Löffel</h3>
+        <p class="schicht__text" data-text data-i18n="ablauf.4.t">Der erste Löffel geht bis ganz nach unten. So hast du warm und kalt zugleich.</p>
+      </li>
+      <li class="schicht__stufe" data-stufe>
+        <h3 class="schicht__wort" data-i18n="ablauf.5">Çay</h3>
+        <p class="schicht__text" data-text data-i18n="ablauf.5.t">Dazu ein Çay im Tulpenglas, klein für 2,00 €, groß für 2,50 €.</p>
+      </li>
+    </ol>
+    <div class="schicht__wahl" role="group" aria-label="So kommt sie in den Becher" data-i18n-attr="aria-label:ablauf.h">
+<button type="button" data-zu-stufe="1" aria-current="step" data-i18n="ablauf.1">Eis</button><button type="button" data-zu-stufe="2" data-i18n="ablauf.2">Helva</button><button type="button" data-zu-stufe="3" data-i18n="ablauf.3">Topping</button><button type="button" data-zu-stufe="4" data-i18n="ablauf.4">Löffel</button><button type="button" data-zu-stufe="5" data-i18n="ablauf.5">Çay</button>    </div>
   </div>
 </section>
 
@@ -118,113 +199,143 @@
     </p>
     <p class="satz__notiz" data-i18n="satz.note">Helvacı Yakub Efendi gibt es seit 1887. In Frankfurt findest du uns im Skyline Plaza, Erdgeschoss.</p>
   </div>
-  <div class="satz__bilder">
-    <figure class="satz__bild satz__bild--film" data-reveal>
-      <video class="film" muted loop playsinline preload="metadata" poster="assets/video/loeffel.jpg" width="480" height="600" aria-label="Video: Ein Löffel taucht in einen Becher Helva und zieht das Maraş-Eis lang" data-i18n-attr="aria-label:ablauf.film" data-film>
-        <source src="assets/video/loeffel.webm" type="video/webm"><source src="assets/video/loeffel.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="rund film__knopf" data-film-knopf aria-pressed="false" aria-label="Video anhalten"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
-    </figure>
-    <figure class="satz__bild" data-reveal><img src="assets/img/foto/satz-pistazie-900.webp" srcset="assets/img/foto/satz-pistazie-360.webp 360w, assets/img/foto/satz-pistazie-560.webp 560w, assets/img/foto/satz-pistazie-900.webp 900w" sizes="(max-width: 767px) 46vw, 24vw" width="900" height="1125" alt="Zwei Becher Pistazie von oben auf Schiefer, ringsum ganze Pistazien" data-i18n-attr="alt:satz.foto2" loading="lazy" decoding="async"></figure>
-  </div>
+  <figure class="blick" data-blick>
+    <video class="blick__film" muted loop playsinline preload="metadata" poster="assets/video/loeffel.jpg" width="480" height="600" aria-label="Video: Ein Löffel taucht in einen Becher Helva und zieht das Maraş-Eis lang" data-i18n-attr="aria-label:ablauf.film" data-film>
+      <source src="assets/video/loeffel.webm" type="video/webm"><source src="assets/video/loeffel.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="blick__knopf" data-film-knopf aria-pressed="false" aria-label="Video anhalten"></button>
+  </figure>
 </section>
 
-<section class="sorten scene" id="sorten" data-ton data-scene="bahn" data-options='{"hold": 3}' aria-labelledby="sorten-h">
+<section class="sorten scene" id="sorten" data-ton data-scene="bahn" data-options='{"hold": 4}' aria-labelledby="sorten-h">
   <div class="scene-stage sorten__buehne">
     <div class="bahn-fenster" data-bahn-fenster>
     <ul class="bahn" data-bahn>
-      <li class="bahn__kopf">
-        <h2 class="kopfzeile" id="sorten-h" data-i18n="sorten.h">Sechs Sorten</h2>
-        <p class="bahn__satz" data-i18n="sorten.p">Grieß und Butter stecken in allen sechs. Pistazie und Schokolade gehen durch die ganze Helva, Lotus liegt als Brösel obendrauf.</p>
+      <li class="tafel tafel--kopf">
+        <h2 class="tafel__h" data-passend style="--em-h: 2.705; --em-q: 2.691" id="sorten-h" data-i18n="sorten.h">Sechs Sorten</h2>
+        <p class="tafel__satz" data-i18n="sorten.p">Grieß und Butter stecken in allen sechs. Pistazie und Schokolade gehen durch die ganze Helva, Lotus liegt als Brösel obendrauf.</p>
+        <div class="tafel__groessen" aria-hidden="true">
+<div class="groesse groesse--klein"><img class="groesse__bild" src="assets/img/sorten/original-klein-1000.webp" srcset="assets/img/sorten/original-klein-560.webp 560w, assets/img/sorten/original-klein-800.webp 800w, assets/img/sorten/original-klein-1000.webp 1000w" sizes="(max-width: 767px) 46vw, 16vw" width="1000" height="781" alt="" loading="lazy" decoding="async"><span class="groesse__name" data-i18n="klein">Klein</span></div><div class="groesse groesse--gross"><img class="groesse__bild" src="assets/img/sorten/original-gross-1000.webp" srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-800.webp 800w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="(max-width: 767px) 46vw, 16vw" width="1000" height="938" alt="" loading="lazy" decoding="async"><span class="groesse__name" data-i18n="gross">Groß</span></div>        </div>
+        <div class="tafel__brett brett" aria-hidden="true"></div>
       </li>
-      <li class="sk" data-sorte="original" style="--sk:#E3A43F">
-        <article class="sk__karte sk__karte--ink" aria-labelledby="sk-original">
-          <div class="sk__bild" data-drehen><img class="sk__oben" src="assets/img/sorten/original-oben-640.webp" srcset="assets/img/sorten/original-oben-240.webp 240w, assets/img/sorten/original-oben-400.webp 400w, assets/img/sorten/original-oben-640.webp 640w, assets/img/sorten/original-oben-1200.webp 1200w" sizes="(max-width: 767px) 36vw, 20vw" width="1200" height="1200" alt="Original von oben: goldbraune Helva mit Löffelrillen" data-i18n-attr="alt:s.original.oben" loading="lazy" decoding="async"></div>
-          <h3 class="sk__name" id="sk-original"><a href="sorten/original.html" data-wechsel data-i18n="s.original.name">Original</a></h3>
-          <p class="sk__sub" data-i18n="s.original.sub">der Klassiker</p>
-          <dl class="bon">
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="5,00">5,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="7,50">7,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="6,00">6,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="9,00">9,00&nbsp;€</span></dd></div>
-          </dl>
-          <p class="sk__al"><span data-i18n="allergene">Allergene</span> A, G</p>
-          <button type="button" class="sk__add" data-add="original"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+      <li class="tafel tafel--ink" data-sorte="original" style="--sk:#E3A43F">
+        <article class="tafel__inhalt" aria-labelledby="sk-original">
+          <h3 class="tafel__name" id="sk-original"><a href="sorten/original.html" data-wechsel data-i18n="s.original.name">Original</a></h3>
+          <p class="tafel__sub" data-i18n="s.original.sub">der Klassiker</p>
+          <div class="tafel__rad" data-rad data-move><img class="tafel__oben" src="assets/img/sorten/original-oben-640.webp" srcset="assets/img/sorten/original-oben-240.webp 240w, assets/img/sorten/original-oben-400.webp 400w, assets/img/sorten/original-oben-640.webp 640w, assets/img/sorten/original-oben-880.webp 880w, assets/img/sorten/original-oben-1200.webp 1200w" sizes="(max-width: 767px) 77vw, (max-width: 1023px) 52vw, 30vw" width="1200" height="1200" alt="Original von oben: goldbraune Helva mit Löffelrillen" data-i18n-attr="alt:s.original.oben" loading="lazy" decoding="async"></div>
+          <div class="tafel__brett brett">
+            <span class="tafel__schatten" data-schatten data-move aria-hidden="true"></span>
+            <table class="tafel__preise">
+              <caption class="sr" data-i18n="s.original.name">Original</caption>
+              <thead><tr><td></td><th scope="col" data-i18n="klein">Klein</th><th scope="col" data-i18n="gross">Groß</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="bon.mit">mit Eis</th><td><span data-p="5,00">5,00&nbsp;€</span></td><td><span data-p="7,50">7,50&nbsp;€</span></td></tr>
+                <tr><th scope="row" data-i18n="bon.ohne">ohne Eis</th><td><span data-p="6,00">6,00&nbsp;€</span></td><td><span data-p="9,00">9,00&nbsp;€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="tafel__al"><span data-i18n="allergene">Allergene</span> A, G</p>
+            <button type="button" class="knopf tafel__add" data-add="original"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+          </div>
         </article>
       </li>
-      <li class="sk" data-sorte="pistazie" style="--sk:#A6BE4C">
-        <article class="sk__karte sk__karte--ink" aria-labelledby="sk-pistazie">
-          <div class="sk__bild" data-drehen><img class="sk__oben" src="assets/img/sorten/pistazie-oben-640.webp" srcset="assets/img/sorten/pistazie-oben-240.webp 240w, assets/img/sorten/pistazie-oben-400.webp 400w, assets/img/sorten/pistazie-oben-640.webp 640w, assets/img/sorten/pistazie-oben-1200.webp 1200w" sizes="(max-width: 767px) 36vw, 20vw" width="1200" height="1200" alt="Pistazie von oben: grüne Helva unter gemahlener Pistazie" data-i18n-attr="alt:s.pistazie.oben" loading="lazy" decoding="async"></div>
-          <h3 class="sk__name" id="sk-pistazie"><a href="sorten/pistazie.html" data-wechsel data-i18n="s.pistazie.name">Pistazie</a></h3>
-          <p class="sk__sub" data-i18n="s.pistazie.sub">mit Pistazie</p>
-          <dl class="bon">
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="6,90">6,90&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="9,50">9,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="7,90">7,90&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="12,00">12,00&nbsp;€</span></dd></div>
-          </dl>
-          <p class="sk__al"><span data-i18n="allergene">Allergene</span> A, G, H</p>
-          <button type="button" class="sk__add" data-add="pistazie"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+      <li class="tafel tafel--ink" data-sorte="pistazie" style="--sk:#A6BE4C">
+        <article class="tafel__inhalt" aria-labelledby="sk-pistazie">
+          <h3 class="tafel__name" id="sk-pistazie"><a href="sorten/pistazie.html" data-wechsel data-i18n="s.pistazie.name">Pistazie</a></h3>
+          <p class="tafel__sub" data-i18n="s.pistazie.sub">mit Pistazie</p>
+          <div class="tafel__rad" data-rad data-move><img class="tafel__oben" src="assets/img/sorten/pistazie-oben-640.webp" srcset="assets/img/sorten/pistazie-oben-240.webp 240w, assets/img/sorten/pistazie-oben-400.webp 400w, assets/img/sorten/pistazie-oben-640.webp 640w, assets/img/sorten/pistazie-oben-880.webp 880w, assets/img/sorten/pistazie-oben-1200.webp 1200w" sizes="(max-width: 767px) 77vw, (max-width: 1023px) 52vw, 30vw" width="1200" height="1200" alt="Pistazie von oben: grüne Helva unter gemahlener Pistazie" data-i18n-attr="alt:s.pistazie.oben" loading="lazy" decoding="async"></div>
+          <div class="tafel__brett brett">
+            <span class="tafel__schatten" data-schatten data-move aria-hidden="true"></span>
+            <table class="tafel__preise">
+              <caption class="sr" data-i18n="s.pistazie.name">Pistazie</caption>
+              <thead><tr><td></td><th scope="col" data-i18n="klein">Klein</th><th scope="col" data-i18n="gross">Groß</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="bon.mit">mit Eis</th><td><span data-p="6,90">6,90&nbsp;€</span></td><td><span data-p="9,50">9,50&nbsp;€</span></td></tr>
+                <tr><th scope="row" data-i18n="bon.ohne">ohne Eis</th><td><span data-p="7,90">7,90&nbsp;€</span></td><td><span data-p="12,00">12,00&nbsp;€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="tafel__al"><span data-i18n="allergene">Allergene</span> A, G, H</p>
+            <button type="button" class="knopf tafel__add" data-add="pistazie"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+          </div>
         </article>
       </li>
-      <li class="sk" data-sorte="lotus" style="--sk:#8B3A17">
-        <article class="sk__karte sk__karte--creme" aria-labelledby="sk-lotus">
-          <div class="sk__bild" data-drehen><img class="sk__oben" src="assets/img/sorten/lotus-oben-640.webp" srcset="assets/img/sorten/lotus-oben-240.webp 240w, assets/img/sorten/lotus-oben-400.webp 400w, assets/img/sorten/lotus-oben-640.webp 640w, assets/img/sorten/lotus-oben-1200.webp 1200w" sizes="(max-width: 767px) 36vw, 20vw" width="1200" height="1200" alt="Lotus von oben: Helva unter Bröseln vom Karamellkeks" data-i18n-attr="alt:s.lotus.oben" loading="lazy" decoding="async"></div>
-          <h3 class="sk__name" id="sk-lotus"><a href="sorten/lotus.html" data-wechsel data-i18n="s.lotus.name">Lotus</a></h3>
-          <p class="sk__sub" data-i18n="s.lotus.sub">mit Karamellkeks</p>
-          <dl class="bon">
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="5,50">5,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="8,00">8,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="6,50">6,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="9,50">9,50&nbsp;€</span></dd></div>
-          </dl>
-          <p class="sk__al"><span data-i18n="allergene">Allergene</span> A, F, G</p>
-          <button type="button" class="sk__add" data-add="lotus"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+      <li class="tafel tafel--creme" data-sorte="lotus" style="--sk:#8B3A17">
+        <article class="tafel__inhalt" aria-labelledby="sk-lotus">
+          <h3 class="tafel__name" id="sk-lotus"><a href="sorten/lotus.html" data-wechsel data-i18n="s.lotus.name">Lotus</a></h3>
+          <p class="tafel__sub" data-i18n="s.lotus.sub">mit Karamellkeks</p>
+          <div class="tafel__rad" data-rad data-move><img class="tafel__oben" src="assets/img/sorten/lotus-oben-640.webp" srcset="assets/img/sorten/lotus-oben-240.webp 240w, assets/img/sorten/lotus-oben-400.webp 400w, assets/img/sorten/lotus-oben-640.webp 640w, assets/img/sorten/lotus-oben-880.webp 880w, assets/img/sorten/lotus-oben-1200.webp 1200w" sizes="(max-width: 767px) 77vw, (max-width: 1023px) 52vw, 30vw" width="1200" height="1200" alt="Lotus von oben: Helva unter Bröseln vom Karamellkeks" data-i18n-attr="alt:s.lotus.oben" loading="lazy" decoding="async"></div>
+          <div class="tafel__brett brett">
+            <span class="tafel__schatten" data-schatten data-move aria-hidden="true"></span>
+            <table class="tafel__preise">
+              <caption class="sr" data-i18n="s.lotus.name">Lotus</caption>
+              <thead><tr><td></td><th scope="col" data-i18n="klein">Klein</th><th scope="col" data-i18n="gross">Groß</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="bon.mit">mit Eis</th><td><span data-p="5,50">5,50&nbsp;€</span></td><td><span data-p="8,00">8,00&nbsp;€</span></td></tr>
+                <tr><th scope="row" data-i18n="bon.ohne">ohne Eis</th><td><span data-p="6,50">6,50&nbsp;€</span></td><td><span data-p="9,50">9,50&nbsp;€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="tafel__al"><span data-i18n="allergene">Allergene</span> A, F, G</p>
+            <button type="button" class="knopf tafel__add" data-add="lotus"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+          </div>
         </article>
       </li>
-      <li class="sk" data-sorte="weisse-schokolade" style="--sk:#F1DEB2">
-        <article class="sk__karte sk__karte--ink" aria-labelledby="sk-weisse-schokolade">
-          <div class="sk__bild" data-drehen><img class="sk__oben" src="assets/img/sorten/weisse-schokolade-oben-640.webp" srcset="assets/img/sorten/weisse-schokolade-oben-240.webp 240w, assets/img/sorten/weisse-schokolade-oben-400.webp 400w, assets/img/sorten/weisse-schokolade-oben-640.webp 640w, assets/img/sorten/weisse-schokolade-oben-1200.webp 1200w" sizes="(max-width: 767px) 36vw, 20vw" width="1200" height="1200" alt="Weiße Schokolade von oben: helle Helva mit Mandelstücken" data-i18n-attr="alt:s.weisse-schokolade.oben" loading="lazy" decoding="async"></div>
-          <h3 class="sk__name" id="sk-weisse-schokolade"><a href="sorten/weisse-schokolade.html" data-wechsel data-i18n="s.weisse-schokolade.name">Weiße Schokolade</a></h3>
-          <p class="sk__sub" data-i18n="s.weisse-schokolade.sub">cremig, mit Mandelstücken</p>
-          <dl class="bon">
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="5,50">5,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="8,00">8,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="6,50">6,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="9,50">9,50&nbsp;€</span></dd></div>
-          </dl>
-          <p class="sk__al"><span data-i18n="allergene">Allergene</span> A, F, G, H</p>
-          <button type="button" class="sk__add" data-add="weisse-schokolade"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+      <li class="tafel tafel--ink" data-sorte="weisse-schokolade" style="--sk:#F1DEB2">
+        <article class="tafel__inhalt" aria-labelledby="sk-weisse-schokolade">
+          <h3 class="tafel__name" id="sk-weisse-schokolade"><a href="sorten/weisse-schokolade.html" data-wechsel data-i18n="s.weisse-schokolade.name">Weiße Schokolade</a></h3>
+          <p class="tafel__sub" data-i18n="s.weisse-schokolade.sub">cremig, mit Mandelstücken</p>
+          <div class="tafel__rad" data-rad data-move><img class="tafel__oben" src="assets/img/sorten/weisse-schokolade-oben-640.webp" srcset="assets/img/sorten/weisse-schokolade-oben-240.webp 240w, assets/img/sorten/weisse-schokolade-oben-400.webp 400w, assets/img/sorten/weisse-schokolade-oben-640.webp 640w, assets/img/sorten/weisse-schokolade-oben-880.webp 880w, assets/img/sorten/weisse-schokolade-oben-1200.webp 1200w" sizes="(max-width: 767px) 77vw, (max-width: 1023px) 52vw, 30vw" width="1200" height="1200" alt="Weiße Schokolade von oben: helle Helva mit Mandelstücken" data-i18n-attr="alt:s.weisse-schokolade.oben" loading="lazy" decoding="async"></div>
+          <div class="tafel__brett brett">
+            <span class="tafel__schatten" data-schatten data-move aria-hidden="true"></span>
+            <table class="tafel__preise">
+              <caption class="sr" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</caption>
+              <thead><tr><td></td><th scope="col" data-i18n="klein">Klein</th><th scope="col" data-i18n="gross">Groß</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="bon.mit">mit Eis</th><td><span data-p="5,50">5,50&nbsp;€</span></td><td><span data-p="8,00">8,00&nbsp;€</span></td></tr>
+                <tr><th scope="row" data-i18n="bon.ohne">ohne Eis</th><td><span data-p="6,50">6,50&nbsp;€</span></td><td><span data-p="9,50">9,50&nbsp;€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="tafel__al"><span data-i18n="allergene">Allergene</span> A, F, G, H</p>
+            <button type="button" class="knopf tafel__add" data-add="weisse-schokolade"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+          </div>
         </article>
       </li>
-      <li class="sk" data-sorte="schokolade" style="--sk:#3F2318">
-        <article class="sk__karte sk__karte--creme" aria-labelledby="sk-schokolade">
-          <div class="sk__bild" data-drehen><img class="sk__oben" src="assets/img/sorten/schokolade-oben-640.webp" srcset="assets/img/sorten/schokolade-oben-240.webp 240w, assets/img/sorten/schokolade-oben-400.webp 400w, assets/img/sorten/schokolade-oben-640.webp 640w, assets/img/sorten/schokolade-oben-1200.webp 1200w" sizes="(max-width: 767px) 36vw, 20vw" width="1200" height="1200" alt="Schokolade von oben: dunkle Helva" data-i18n-attr="alt:s.schokolade.oben" loading="lazy" decoding="async"></div>
-          <h3 class="sk__name" id="sk-schokolade"><a href="sorten/schokolade.html" data-wechsel data-i18n="s.schokolade.name">Schokolade</a></h3>
-          <p class="sk__sub" data-i18n="s.schokolade.sub">dunkel und intensiv</p>
-          <dl class="bon">
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="5,50">5,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="8,00">8,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="6,50">6,50&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="9,50">9,50&nbsp;€</span></dd></div>
-          </dl>
-          <p class="sk__al"><span data-i18n="allergene">Allergene</span> A, F, G</p>
-          <button type="button" class="sk__add" data-add="schokolade"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+      <li class="tafel tafel--creme" data-sorte="schokolade" style="--sk:#3F2318">
+        <article class="tafel__inhalt" aria-labelledby="sk-schokolade">
+          <h3 class="tafel__name" id="sk-schokolade"><a href="sorten/schokolade.html" data-wechsel data-i18n="s.schokolade.name">Schokolade</a></h3>
+          <p class="tafel__sub" data-i18n="s.schokolade.sub">dunkel und intensiv</p>
+          <div class="tafel__rad" data-rad data-move><img class="tafel__oben" src="assets/img/sorten/schokolade-oben-640.webp" srcset="assets/img/sorten/schokolade-oben-240.webp 240w, assets/img/sorten/schokolade-oben-400.webp 400w, assets/img/sorten/schokolade-oben-640.webp 640w, assets/img/sorten/schokolade-oben-880.webp 880w, assets/img/sorten/schokolade-oben-1200.webp 1200w" sizes="(max-width: 767px) 77vw, (max-width: 1023px) 52vw, 30vw" width="1200" height="1200" alt="Schokolade von oben: dunkle Helva" data-i18n-attr="alt:s.schokolade.oben" loading="lazy" decoding="async"></div>
+          <div class="tafel__brett brett">
+            <span class="tafel__schatten" data-schatten data-move aria-hidden="true"></span>
+            <table class="tafel__preise">
+              <caption class="sr" data-i18n="s.schokolade.name">Schokolade</caption>
+              <thead><tr><td></td><th scope="col" data-i18n="klein">Klein</th><th scope="col" data-i18n="gross">Groß</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="bon.mit">mit Eis</th><td><span data-p="5,50">5,50&nbsp;€</span></td><td><span data-p="8,00">8,00&nbsp;€</span></td></tr>
+                <tr><th scope="row" data-i18n="bon.ohne">ohne Eis</th><td><span data-p="6,50">6,50&nbsp;€</span></td><td><span data-p="9,50">9,50&nbsp;€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="tafel__al"><span data-i18n="allergene">Allergene</span> A, F, G</p>
+            <button type="button" class="knopf tafel__add" data-add="schokolade"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+          </div>
         </article>
       </li>
-      <li class="sk" data-sorte="mix" style="--sk:#E3A43F">
-        <article class="sk__karte sk__karte--ink sk__karte--mix" aria-labelledby="sk-mix">
-          <div class="sk__bild" data-drehen><img class="sk__oben" src="assets/img/sorten/mix-oben-640.webp" srcset="assets/img/sorten/mix-oben-240.webp 240w, assets/img/sorten/mix-oben-400.webp 400w, assets/img/sorten/mix-oben-640.webp 640w, assets/img/sorten/mix-oben-1200.webp 1200w" sizes="(max-width: 767px) 36vw, 20vw" width="1200" height="1200" alt="Mix von oben: links Original, rechts Pistazie" data-i18n-attr="alt:s.mix.oben" loading="lazy" decoding="async"></div>
-          <h3 class="sk__name" id="sk-mix"><a href="sorten/mix.html" data-wechsel data-i18n="s.mix.name">Mix</a></h3>
-          <p class="sk__sub" data-i18n="s.mix.sub">Original &amp; Pistazie</p>
-          <dl class="bon">
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="6,00">6,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="9,00">9,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="7,00">7,00&nbsp;€</span></dd></div>
-            <div><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.ohne">ohne Eis</span></dt><dd><span data-p="10,50">10,50&nbsp;€</span></dd></div>
-          </dl>
-          <p class="sk__al"><span data-i18n="allergene">Allergene</span> A, G, H</p>
-          <button type="button" class="sk__add" data-add="mix"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+      <li class="tafel tafel--ink tafel--mix" data-sorte="mix" style="--sk:#E3A43F">
+        <article class="tafel__inhalt" aria-labelledby="sk-mix">
+          <h3 class="tafel__name" id="sk-mix"><a href="sorten/mix.html" data-wechsel data-i18n="s.mix.name">Mix</a></h3>
+          <p class="tafel__sub" data-i18n="s.mix.sub">Original &amp; Pistazie</p>
+          <div class="tafel__rad" data-rad data-move><img class="tafel__oben" src="assets/img/sorten/mix-oben-640.webp" srcset="assets/img/sorten/mix-oben-240.webp 240w, assets/img/sorten/mix-oben-400.webp 400w, assets/img/sorten/mix-oben-640.webp 640w, assets/img/sorten/mix-oben-880.webp 880w, assets/img/sorten/mix-oben-1200.webp 1200w" sizes="(max-width: 767px) 77vw, (max-width: 1023px) 52vw, 30vw" width="1200" height="1200" alt="Mix von oben: links Original, rechts Pistazie" data-i18n-attr="alt:s.mix.oben" loading="lazy" decoding="async"></div>
+          <div class="tafel__brett brett">
+            <span class="tafel__schatten" data-schatten data-move aria-hidden="true"></span>
+            <table class="tafel__preise">
+              <caption class="sr" data-i18n="s.mix.name">Mix</caption>
+              <thead><tr><td></td><th scope="col" data-i18n="klein">Klein</th><th scope="col" data-i18n="gross">Groß</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-i18n="bon.mit">mit Eis</th><td><span data-p="6,00">6,00&nbsp;€</span></td><td><span data-p="9,00">9,00&nbsp;€</span></td></tr>
+                <tr><th scope="row" data-i18n="bon.ohne">ohne Eis</th><td><span data-p="7,00">7,00&nbsp;€</span></td><td><span data-p="10,50">10,50&nbsp;€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="tafel__al"><span data-i18n="allergene">Allergene</span> A, G, H</p>
+            <button type="button" class="knopf tafel__add" data-add="mix"><span data-i18n="sorten.add">Zur Bestellung</span></button>
+          </div>
         </article>
       </li>
     </ul>
@@ -232,179 +343,317 @@
   </div>
 </section>
 
-<section class="ablauf" id="ablauf" data-ton aria-labelledby="ablauf-h">
-  <div class="ablauf__kopf">
-    <h2 class="kopfzeile" id="ablauf-h" data-i18n="ablauf.h">So kommt sie in den Becher</h2>
-    <p class="ablauf__satz" data-i18n="ablauf.p">Jeder Becher wird am Tresen geschichtet, vor deinen Augen und immer in dieser Reihenfolge.</p>
-  </div>
-  <div class="akkordeon" data-akkordeon>
-    <article class="stufe stufe--1 is-offen" data-stufe>
-      <h3 class="stufe__name"><button type="button" class="stufe__knopf" aria-expanded="true" aria-controls="stufe-1" id="stufe-1-k"><span data-i18n="ablauf.1">Eis</span></button></h3>
-      <div class="stufe__inhalt" id="stufe-1" role="region" aria-labelledby="stufe-1-k">
-        <p class="stufe__text" data-i18n="ablauf.1.t">Unten eine Kugel Maraş-Eis. Salep und Mastix machen es zäh, deshalb schmilzt es langsam.</p>
-        <figure class="stufe__bild"><img src="assets/img/foto/ablauf-faeden-480.webp" srcset="assets/img/foto/ablauf-faeden-480.webp 480w" sizes="(max-width: 767px) 92vw, 30vw" width="480" height="600" alt="Ein Löffel zieht Helva und weißes Maraş-Eis aus dem Becher, das Eis zieht Fäden" data-i18n-attr="alt:ablauf.foto4f" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-    <article class="stufe stufe--2" data-stufe>
-      <h3 class="stufe__name"><button type="button" class="stufe__knopf" aria-expanded="false" aria-controls="stufe-2" id="stufe-2-k"><span data-i18n="ablauf.2">Helva</span></button></h3>
-      <div class="stufe__inhalt" id="stufe-2" role="region" aria-labelledby="stufe-2-k">
-        <p class="stufe__text" data-i18n="ablauf.2.t">Darauf warme Helva aus dem Kessel: Grieß, langsam in Butter geröstet und mit Sirup oder Milch gegart.</p>
-        <figure class="stufe__bild"><img src="assets/img/foto/ablauf-kelle-336.webp" srcset="assets/img/foto/ablauf-kelle-336.webp 336w" sizes="(max-width: 767px) 92vw, 30vw" width="336" height="420" alt="Die rote Kelle gibt Pistazien-Helva aus dem Kessel in den Becher" data-i18n-attr="alt:ablauf.foto2k" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-    <article class="stufe stufe--3" data-stufe>
-      <h3 class="stufe__name"><button type="button" class="stufe__knopf" aria-expanded="false" aria-controls="stufe-3" id="stufe-3-k"><span data-i18n="ablauf.3">Topping</span></button></h3>
-      <div class="stufe__inhalt" id="stufe-3" role="region" aria-labelledby="stufe-3-k">
-        <p class="stufe__text" data-i18n="ablauf.3.t">Dann das, was die Sorte ausmacht: gemahlene Pistazie oder Brösel vom Lotus-Keks. Das Original bleibt pur.</p>
-        <figure class="stufe__bild"><img src="assets/img/foto/ablauf-topping-1100.webp" srcset="assets/img/foto/ablauf-topping-600.webp 600w, assets/img/foto/ablauf-topping-1100.webp 1100w" sizes="(max-width: 767px) 92vw, 30vw" width="1100" height="1375" alt="Pistazien-Helva von oben, in der Mitte gemahlene Pistazie, daneben eine Kupferschale voll Pistazie" data-i18n-attr="alt:ablauf.foto3" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-    <article class="stufe stufe--4" data-stufe>
-      <h3 class="stufe__name"><button type="button" class="stufe__knopf" aria-expanded="false" aria-controls="stufe-4" id="stufe-4-k"><span data-i18n="ablauf.4">Löffel</span></button></h3>
-      <div class="stufe__inhalt" id="stufe-4" role="region" aria-labelledby="stufe-4-k">
-        <p class="stufe__text" data-i18n="ablauf.4.t">Der erste Löffel geht bis ganz nach unten. So hast du warm und kalt zugleich.</p>
-        <figure class="stufe__bild"><img src="assets/img/foto/ablauf-loeffel-1100.webp" srcset="assets/img/foto/ablauf-loeffel-600.webp 600w, assets/img/foto/ablauf-loeffel-1100.webp 1100w" sizes="(max-width: 767px) 92vw, 30vw" width="1100" height="1375" alt="Ein großer und ein kleiner Becher Pistazie mit roten Löffeln auf Schwarz, davor gemahlene Pistazie" data-i18n-attr="alt:ablauf.foto4" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-    <article class="stufe stufe--5" data-stufe>
-      <h3 class="stufe__name"><button type="button" class="stufe__knopf" aria-expanded="false" aria-controls="stufe-5" id="stufe-5-k"><span data-i18n="ablauf.5">Çay</span></button></h3>
-      <div class="stufe__inhalt" id="stufe-5" role="region" aria-labelledby="stufe-5-k">
-        <p class="stufe__text" data-i18n="ablauf.5.t">Dazu ein Çay im Tulpenglas, klein für 2,00 €, groß für 2,50 €.</p>
-        <figure class="stufe__bild"><img src="assets/img/foto/ablauf-cay-1100.webp" srcset="assets/img/foto/ablauf-cay-600.webp 600w, assets/img/foto/ablauf-cay-1100.webp 1100w" sizes="(max-width: 767px) 92vw, 30vw" width="1100" height="1375" alt="Ein Becher Pistazie auf dem Holztablett, daneben ein Çay im Tulpenglas" data-i18n-attr="alt:ablauf.foto5" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-  </div>
-  <svg class="tropfen tropfen--unten" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path class="tropfen__rand" d="M0 0H1440V34C1380 30 1320 40 1260 36S1140 26 1080 34 960 42 900 36 780 26 720 32 600 42 540 36 420 26 360 34 240 42 180 36 60 28 0 34Z"/>
-  <path class="tropfen__tropf" style="--h:92" d="M53.0 0 C53.0 50.6 53.0 75.0 70 92 C87.0 75.0 87.0 50.6 87.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:58" d="M202.0 0 C202.0 31.900000000000002 202.0 45.0 215 58 C228.0 45.0 228.0 31.900000000000002 228.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:128" d="M310.0 0 C310.0 70.4 310.0 108.0 330 128 C350.0 108.0 350.0 70.4 350.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:70" d="M491.0 0 C491.0 38.5 491.0 56.0 505 70 C519.0 56.0 519.0 38.5 519.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:150" d="M617.0 0 C617.0 82.5 617.0 127.0 640 150 C663.0 127.0 663.0 82.5 663.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:82" d="M785.0 0 C785.0 45.1 785.0 67.0 800 82 C815.0 67.0 815.0 45.1 815.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:116" d="M916.0 0 C916.0 63.800000000000004 916.0 97.0 935 116 C954.0 97.0 954.0 63.800000000000004 954.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:60" d="M1077.0 0 C1077.0 33.0 1077.0 47.0 1090 60 C1103.0 47.0 1103.0 33.0 1103.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:136" d="M1194.0 0 C1194.0 74.80000000000001 1194.0 115.0 1215 136 C1236.0 115.0 1236.0 74.80000000000001 1236.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:76" d="M1335.0 0 C1335.0 41.800000000000004 1335.0 61.0 1350 76 C1365.0 61.0 1365.0 41.800000000000004 1365.0 0Z"/>
-</svg>
-</section>
+<a class="band" data-ton href="#bestellung" data-bestellen="band">
+  <span class="band__satz" data-i18n="band.satz">Vorbestellen und im Skyline Plaza abholen, ohne zu warten.</span>
+  <svg class="band__pfeil" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
+  <span class="band__wort"><span data-i18n="band.wort">bestellen</span><img class="band__becher" src="assets/img/sorten/original-gross-1000.webp" srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-800.webp 800w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="(max-width: 767px) 50vw, 25vw" width="1000" height="938" alt="" loading="lazy" decoding="async"></span>
+</a>
 
-<section class="fenster scene" id="mehr" data-ton data-scene="fenster" data-options='{"hold": 1.5}' aria-labelledby="fenster-h">
+<section class="fenster scene" id="mehr" data-ton data-scene="fenster" data-options='{"hold": 2.6}' aria-labelledby="fenster-h">
   <div class="scene-stage fenster__buehne">
-    <div class="fenster__text" data-fenster-text>
-      <h2 class="kopfzeile" id="fenster-h" data-i18n="fenster.h">Mehr als Helva</h2>
-      <p class="fenster__satz" data-i18n="fenster.p">Türkischer Mokka aus dem Kännchen, Çay, Katmer, Künefe, Gözleme und Börek.</p>
-    </div>
+    <h2 class="fenster__h" id="fenster-h" data-fenster-wort data-passend style="--em-h: 3.461; --em-q: 3.437" data-i18n="fenster.h">Mehr als
+Helva</h2>
     <figure class="fenster__bild" data-fenster-bild data-move>
       <picture>
-        <source media="(max-width: 767px)" srcset="assets/img/foto/szene-mokka-hoch-640.webp 640w, assets/img/foto/szene-mokka-hoch-1080.webp 1080w" sizes="100vw">
+        <source media="(max-width: 767px), (max-width: 1023px) and (orientation: portrait)" srcset="assets/img/foto/szene-mokka-hoch-640.webp 640w, assets/img/foto/szene-mokka-hoch-1080.webp 1080w" sizes="100vw">
         <img class="fenster__img" src="assets/img/foto/szene-mokka-1920.webp" srcset="assets/img/foto/szene-mokka-1100.webp 1100w, assets/img/foto/szene-mokka-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Türkischer Mokka mit einem Glas Wasser auf dem Tablett, dahinter eine rote Schürze mit dem Logo" data-i18n-attr="alt:fenster.foto" loading="lazy" decoding="async">
       </picture>
     </figure>
+    <p class="fenster__satz" data-fenster-satz data-i18n="fenster.p">Türkischer Mokka aus dem Kännchen, Çay, Katmer, Künefe, Gözleme und Börek.</p>
   </div>
 </section>
 
-<section class="theke" id="theke" data-ton aria-labelledby="theke-h">
-  <h2 class="kopfzeile theke__h" id="theke-h" data-i18n="theke.h">Was es an der Theke noch gibt</h2>
-  <div class="regal" data-regal>
-    <ul class="regal__reihe">
-      <li class="stueck" style="--b:100%;--i:0">
-        <a class="stueck__link" href="#k-kuenefe" data-wechsel>
+<section class="regale" id="theke" aria-labelledby="theke-h">
+  <h2 class="sr" id="theke-h" data-i18n="theke.h">Was es an der Theke noch gibt</h2>
+  <section class="regal regal--suess regal--flach" data-ton data-regal style="--wand:#EDE3CB;--tinte:var(--ink)" aria-labelledby="regal-suess">
+    <h3 class="regal__h" id="regal-suess" data-passend style="--em-h: 1.671; --em-q: 1.672" data-i18n="regal.suess">Süß</h3>
+    <ul class="regal__reihe" style="--n:5" data-regal-reihe>
+      <li class="stueck" style="--b:96%;--i:0">
+        <a class="stueck__link" href="#k-kuenefe" data-wechsel data-blatt="kuenefe" data-bild="karte/kuenefe.webp">
           <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/kuenefe.webp" width="640" height="350" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.kuenefe.n">Künefe</span>
+<span class="stueck__name" data-i18n="k.kuenefe.n">Künefe</span>
           <span class="stueck__preis" data-i18n="theke.kuenefe.p">8,00 €</span>
         </a>
       </li>
-      <li class="stueck" style="--b:100%;--i:1">
-        <a class="stueck__link" href="#k-katmer" data-wechsel>
+      <li class="stueck" style="--b:92%;--i:1">
+        <a class="stueck__link" href="#k-katmer" data-wechsel data-blatt="katmer" data-bild="karte/katmer.webp">
           <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/katmer.webp" width="640" height="327" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.katmer.n">Katmer</span>
+<span class="stueck__name" data-i18n="k.katmer.n">Katmer</span>
           <span class="stueck__preis" data-i18n="theke.katmer.p">9,00 €</span>
         </a>
       </li>
-      <li class="stueck" style="--b:98%;--i:2">
-        <a class="stueck__link" href="#k-baklava" data-wechsel>
+      <li class="stueck" style="--b:92%;--i:2">
+        <a class="stueck__link" href="#k-baklava" data-wechsel data-blatt="baklava" data-bild="karte/baklava-pistazie.webp">
           <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/baklava-pistazie.webp" width="640" height="338" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.baklava.n">Baklava</span>
-          <span class="stueck__preis" data-i18n="theke.baklava.p">ab 5,50 €</span>
+<span class="stueck__name" data-i18n="k.baklava.v0">Pistazien-Baklava</span>
+          <span class="stueck__preis" data-i18n="theke.baklava.0">6,00 €</span>
         </a>
       </li>
-      <li class="stueck" style="--b:98%;--i:3">
-        <a class="stueck__link" href="#k-goezleme" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/goezleme.webp" width="639" height="371" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.goezleme.n">Gözleme</span>
-          <span class="stueck__preis" data-i18n="theke.goezleme.p">ab 6,00 €</span>
-        </a>
-      </li>
-      <li class="stueck" style="--b:94%;--i:4">
-        <a class="stueck__link" href="#k-havuc" data-wechsel>
+      <li class="stueck" style="--b:88%;--i:3">
+        <a class="stueck__link" href="#k-havuc" data-wechsel data-blatt="havuc" data-bild="karte/havuc.webp">
           <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/havuc.webp" width="581" height="287" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.havuc.n">Havuç Dilimi</span>
+<span class="stueck__name" data-i18n="k.havuc.n">Havuç Dilimi</span>
           <span class="stueck__preis" data-i18n="theke.havuc.p">7,00 €</span>
         </a>
       </li>
-      <li class="stueck" style="--b:94%;--i:5">
-        <a class="stueck__link" href="#k-boerek" data-wechsel>
+      <li class="stueck" style="--b:88%;--i:4">
+        <a class="stueck__link" href="#k-baklava" data-wechsel data-blatt="baklava" data-bild="karte/baklava-walnuss.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/baklava-walnuss.webp" width="581" height="274" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.baklava.v2">Walnuss-Baklava</span>
+          <span class="stueck__preis" data-i18n="theke.baklava.2">5,50 €</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="regal regal--herzhaft regal--flach" data-ton data-regal style="--wand:#DBB46B;--tinte:var(--ink)" aria-labelledby="regal-herzhaft">
+    <h3 class="regal__h" id="regal-herzhaft" data-passend style="--em-h: 3.667; --em-q: 3.627" data-i18n="regal.herzhaft">Herzhaft</h3>
+    <ul class="regal__reihe" style="--n:5" data-regal-reihe>
+      <li class="stueck" style="--b:94%;--i:0">
+        <a class="stueck__link" href="#k-goezleme" data-wechsel data-blatt="goezleme" data-bild="karte/goezleme.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/goezleme.webp" width="639" height="371" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.goezleme.n">Gözleme</span>
+          <span class="stueck__preis" data-i18n="theke.goezleme.p">ab 6,00 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:82%;--i:1">
+        <a class="stueck__link" href="#k-boerek" data-wechsel data-blatt="boerek" data-bild="karte/boerek.webp">
           <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/boerek.webp" width="640" height="337" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.boerek.n">Börek</span>
+<span class="stueck__name" data-i18n="k.boerek.n">Börek</span>
           <span class="stueck__preis" data-i18n="theke.boerek.p">3,90 €</span>
         </a>
       </li>
-    </ul>
-  </div>
-  <div class="regal" data-regal>
-    <ul class="regal__reihe">
-      <li class="stueck" style="--b:74%;--i:0">
-        <a class="stueck__link" href="#k-tuerkischer-mokka" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/mokka.webp" width="600" height="640" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.tuerkischer-mokka.n">Türkischer Mokka</span>
-          <span class="stueck__preis" data-i18n="theke.tuerkischer-mokka.p">3,90 €</span>
-        </a>
-      </li>
-      <li class="stueck" style="--b:68%;--i:1">
-        <a class="stueck__link" href="#k-cay" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.cay.n">Çay</span>
-          <span class="stueck__preis" data-i18n="theke.cay.p">ab 2,00 €</span>
-        </a>
-      </li>
-      <li class="stueck" style="--b:66%;--i:2">
-        <a class="stueck__link" href="#k-salep" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/salep.webp" width="481" height="640" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.salep.n">Salep</span>
-          <span class="stueck__preis" data-i18n="theke.salep.p">3,90 €</span>
+      <li class="stueck" style="--b:84%;--i:2">
+        <a class="stueck__link" href="#k-sandwich-sucuk" data-wechsel data-blatt="sandwich-sucuk" data-bild="karte/sandwich-sucuk.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/sandwich-sucuk.webp" width="640" height="395" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.sandwich-sucuk.n">Sucuk &amp; Käse</span>
+          <span class="stueck__preis" data-i18n="theke.sandwich-sucuk.p">ab 6,90 €</span>
         </a>
       </li>
       <li class="stueck" style="--b:80%;--i:3">
-        <a class="stueck__link" href="#k-ice-matcha" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha.webp" width="483" height="640" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.ice-matcha.n">Iced Matcha Latte</span>
-          <span class="stueck__preis" data-i18n="theke.ice-matcha.p">5,50 €</span>
+        <a class="stueck__link" href="#k-sandwich-haehnchen" data-wechsel data-blatt="sandwich-haehnchen" data-bild="karte/sandwich-haehnchen.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/sandwich-haehnchen.webp" width="473" height="292" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.sandwich-haehnchen.n">Hähnchen</span>
+          <span class="stueck__preis" data-i18n="theke.sandwich-haehnchen.p">ab 6,90 €</span>
         </a>
       </li>
-      <li class="stueck" style="--b:84%;--i:4">
-        <a class="stueck__link" href="#k-limonade" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/limonade.webp" width="513" height="640" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.limonade.n">Frische Limonade</span>
-          <span class="stueck__preis" data-i18n="theke.limonade.p">4,50 €</span>
-        </a>
-      </li>
-      <li class="stueck" style="--b:74%;--i:5">
-        <a class="stueck__link" href="#k-ice-latte" data-wechsel>
-          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-latte.webp" width="455" height="640" alt="" loading="lazy" decoding="async"></span>
-          <span class="stueck__name" data-i18n="k.ice-latte.n">Iced Latte</span>
-          <span class="stueck__preis" data-i18n="theke.ice-latte.p">5,00 €</span>
+      <li class="stueck" style="--b:82%;--i:4">
+        <a class="stueck__link" href="#k-sandwich-veggie" data-wechsel data-blatt="sandwich-veggie" data-bild="karte/sandwich-veggie.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/sandwich-veggie.webp" width="564" height="348" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.sandwich-veggie.n">Vegetarisch</span>
+          <span class="stueck__preis" data-i18n="theke.sandwich-veggie.p">ab 4,90 €</span>
         </a>
       </li>
     </ul>
-  </div>
+  </section>
+  <section class="regal regal--heiss regal--becher" data-ton data-regal style="--wand:#4A2118;--tinte:var(--creme)" aria-labelledby="regal-heiss">
+    <h3 class="regal__h" id="regal-heiss" data-passend style="--em-h: 2.056; --em-q: 2.056" data-i18n="regal.heiss">Heiß</h3>
+    <ul class="regal__reihe" style="--n:9" data-regal-reihe>
+      <li class="stueck" style="--b:84%;--i:0">
+        <a class="stueck__link" href="#k-tuerkischer-mokka" data-wechsel data-blatt="tuerkischer-mokka" data-bild="karte/mokka.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/mokka.webp" width="600" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.tuerkischer-mokka.n">Türkischer Mokka</span>
+          <span class="stueck__preis" data-i18n="theke.tuerkischer-mokka.p">3,90 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:82%;--i:1">
+        <a class="stueck__link" href="#k-cay" data-wechsel data-blatt="cay" data-bild="karte/cay.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.cay.n">Çay</span>
+          <span class="stueck__preis" data-i18n="theke.cay.p">ab 2,00 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:74%;--i:2">
+        <a class="stueck__link" href="#k-salep" data-wechsel data-blatt="salep" data-bild="karte/salep.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/salep.webp" width="481" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.salep.n">Salep</span>
+          <span class="stueck__preis" data-i18n="theke.salep.p">3,90 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:100%;--i:3">
+        <a class="stueck__link" href="#k-heisse-schokolade" data-wechsel data-blatt="heisse-schokolade" data-bild="karte/heisse-schokolade.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/heisse-schokolade.webp" width="640" height="565" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.heisse-schokolade.n">Heiße Schokolade</span>
+          <span class="stueck__preis" data-i18n="theke.heisse-schokolade.p">4,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:58%;--i:4">
+        <a class="stueck__link" href="#k-latte-macchiato" data-wechsel data-blatt="latte-macchiato" data-bild="karte/latte-macchiato.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/latte-macchiato.webp" width="341" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.latte-macchiato.n">Latte Macchiato</span>
+          <span class="stueck__preis" data-i18n="theke.latte-macchiato.p">4,70 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:100%;--i:5">
+        <a class="stueck__link" href="#k-matcha-latte" data-wechsel data-blatt="matcha-latte" data-bild="karte/matcha-latte.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha-latte.webp" width="640" height="567" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.matcha-latte.n">Matcha Latte</span>
+          <span class="stueck__preis" data-i18n="theke.matcha-latte.p">5,00 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:98%;--i:6">
+        <a class="stueck__link" href="#k-cappuccino" data-wechsel data-blatt="cappuccino" data-bild="karte/cappuccino.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/cappuccino.webp" width="492" height="430" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.cappuccino.n">Cappuccino</span>
+          <span class="stueck__preis" data-i18n="theke.cappuccino.p">ab 3,90 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:100%;--i:7">
+        <a class="stueck__link" href="#k-cafe-creme" data-wechsel data-blatt="cafe-creme" data-bild="karte/cafe-creme.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/cafe-creme.webp" width="640" height="556" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.cafe-creme.n">Café Creme</span>
+          <span class="stueck__preis" data-i18n="theke.cafe-creme.p">3,20 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:80%;--i:8">
+        <a class="stueck__link" href="#k-espresso" data-wechsel data-blatt="espresso" data-bild="karte/espresso.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/espresso.webp" width="404" height="341" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.espresso.n">Espresso</span>
+          <span class="stueck__preis" data-i18n="theke.espresso.p">2,50 €</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="regal regal--limonade regal--becher" data-ton data-regal style="--wand:#CFE3D6;--tinte:var(--ink)" aria-labelledby="regal-limonade">
+    <h3 class="regal__h" id="regal-limonade" data-passend style="--em-h: 4.039; --em-q: 3.966" data-i18n="regal.limonade">Limonade</h3>
+    <ul class="regal__reihe" style="--n:5" data-regal-reihe>
+      <li class="stueck" style="--b:88%;--i:0">
+        <a class="stueck__link" href="#k-limonade" data-wechsel data-blatt="limonade" data-bild="karte/limonade.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/limonade.webp" width="513" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.limonade.n">Frische Limonade</span>
+          <span class="stueck__preis" data-i18n="theke.limonade.p">4,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:84%;--i:1">
+        <a class="stueck__link" href="#k-frucht-limonade" data-wechsel data-blatt="frucht-limonade" data-geschmack="erdbeere" data-bild="karte/limonade-erdbeere.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/limonade-erdbeere.webp" width="461" height="610" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.frucht-limonade.n">Frucht-Limonade</span>, </span><span data-i18n="fl.erdbeere">Erdbeere</span></span>
+          <span class="stueck__preis" data-i18n="theke.frucht-limonade.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:80%;--i:2">
+        <a class="stueck__link" href="#k-frucht-limonade" data-wechsel data-blatt="frucht-limonade" data-geschmack="mango" data-bild="karte/limonade-mango.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/limonade-mango.webp" width="445" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.frucht-limonade.n">Frucht-Limonade</span>, </span><span data-i18n="fl.mango">Mango</span></span>
+          <span class="stueck__preis" data-i18n="theke.frucht-limonade.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:86%;--i:3">
+        <a class="stueck__link" href="#k-frucht-limonade" data-wechsel data-blatt="frucht-limonade" data-geschmack="blaubeere" data-bild="karte/limonade-blaubeere.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/limonade-blaubeere.webp" width="469" height="600" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.frucht-limonade.n">Frucht-Limonade</span>, </span><span data-i18n="fl.blaubeere">Blaubeere</span></span>
+          <span class="stueck__preis" data-i18n="theke.frucht-limonade.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:86%;--i:4">
+        <a class="stueck__link" href="#k-frucht-limonade" data-wechsel data-blatt="frucht-limonade" data-geschmack="ananas" data-bild="karte/limonade-ananas.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/limonade-ananas.webp" width="465" height="594" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.frucht-limonade.n">Frucht-Limonade</span>, </span><span data-i18n="fl.ananas">Ananas</span></span>
+          <span class="stueck__preis" data-i18n="theke.frucht-limonade.p">5,50 €</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="regal regal--matcha regal--becher" data-ton data-regal style="--wand:#A9C04B;--tinte:var(--ink)" aria-labelledby="regal-matcha">
+    <h3 class="regal__h" id="regal-matcha" data-passend style="--em-h: 3.056; --em-q: 3.049" data-i18n="regal.matcha">Matcha</h3>
+    <ul class="regal__reihe" style="--n:6" data-regal-reihe>
+      <li class="stueck" style="--b:82%;--i:0">
+        <a class="stueck__link" href="#k-ice-matcha" data-wechsel data-blatt="ice-matcha" data-bild="karte/matcha.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha.webp" width="483" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.ice-matcha.n">Iced Matcha Latte</span>
+          <span class="stueck__preis" data-i18n="theke.ice-matcha.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:82%;--i:1">
+        <a class="stueck__link" href="#k-ice-matcha-frucht" data-wechsel data-blatt="ice-matcha-frucht" data-geschmack="erdbeere" data-bild="karte/matcha-erdbeere.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha-erdbeere.webp" width="449" height="604" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-matcha-frucht.n">Iced Matcha mit Frucht</span>, </span><span data-i18n="fl.erdbeere">Erdbeere</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-matcha-frucht.p">6,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:80%;--i:2">
+        <a class="stueck__link" href="#k-ice-matcha-frucht" data-wechsel data-blatt="ice-matcha-frucht" data-geschmack="mango" data-bild="karte/matcha-mango.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha-mango.webp" width="446" height="615" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-matcha-frucht.n">Iced Matcha mit Frucht</span>, </span><span data-i18n="fl.mango">Mango</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-matcha-frucht.p">6,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:90%;--i:3">
+        <a class="stueck__link" href="#k-ice-matcha-frucht" data-wechsel data-blatt="ice-matcha-frucht" data-geschmack="blaubeere" data-bild="karte/matcha-blaubeere.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha-blaubeere.webp" width="498" height="597" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-matcha-frucht.n">Iced Matcha mit Frucht</span>, </span><span data-i18n="fl.blaubeere">Blaubeere</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-matcha-frucht.p">6,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:84%;--i:4">
+        <a class="stueck__link" href="#k-ice-matcha-frucht" data-wechsel data-blatt="ice-matcha-frucht" data-geschmack="kokos" data-bild="karte/matcha-kokos.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha-kokos.webp" width="483" height="637" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-matcha-frucht.n">Iced Matcha mit Frucht</span>, </span><span data-i18n="fl.kokos">Kokosnuss</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-matcha-frucht.p">6,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:94%;--i:5">
+        <a class="stueck__link" href="#k-ice-spanish-matcha" data-wechsel data-blatt="ice-spanish-matcha" data-bild="karte/matcha-spanish.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/matcha-spanish.webp" width="542" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.ice-spanish-matcha.n">Iced Spanish Matcha Latte</span>
+          <span class="stueck__preis" data-i18n="theke.ice-spanish-matcha.p">6,90 €</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="regal regal--kaffee regal--becher" data-ton data-regal style="--wand:#E6C49A;--tinte:var(--ink)" aria-labelledby="regal-kaffee">
+    <h3 class="regal__h" id="regal-kaffee" data-passend style="--em-h: 6.21; --em-q: 5.458" data-i18n="regal.kaffee">Kaffee auf Eis</h3>
+    <ul class="regal__reihe" style="--n:6" data-regal-reihe>
+      <li class="stueck" style="--b:80%;--i:0">
+        <a class="stueck__link" href="#k-ice-latte" data-wechsel data-blatt="ice-latte" data-bild="karte/ice-latte.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-latte.webp" width="455" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.ice-latte.n">Iced Latte</span>
+          <span class="stueck__preis" data-i18n="theke.ice-latte.p">5,00 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:78%;--i:1">
+        <a class="stueck__link" href="#k-ice-latte-sirup" data-wechsel data-blatt="ice-latte-sirup" data-geschmack="karamell" data-bild="karte/ice-latte-karamell.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-latte-karamell.webp" width="440" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-latte-sirup.n">Iced Latte mit Sirup</span>, </span><span data-i18n="fl.karamell">Karamell</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-latte-sirup.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:80%;--i:2">
+        <a class="stueck__link" href="#k-ice-latte-sirup" data-wechsel data-blatt="ice-latte-sirup" data-geschmack="vanille" data-bild="karte/ice-latte-vanille.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-latte-vanille.webp" width="447" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-latte-sirup.n">Iced Latte mit Sirup</span>, </span><span data-i18n="fl.vanille">Vanille</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-latte-sirup.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:80%;--i:3">
+        <a class="stueck__link" href="#k-ice-latte-sirup" data-wechsel data-blatt="ice-latte-sirup" data-geschmack="haselnuss" data-bild="karte/ice-latte-haselnuss.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-latte-haselnuss.webp" width="451" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name"><span class="sr"><span data-i18n="k.ice-latte-sirup.n">Iced Latte mit Sirup</span>, </span><span data-i18n="fl.haselnuss">Haselnuss</span></span>
+          <span class="stueck__preis" data-i18n="theke.ice-latte-sirup.p">5,50 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:82%;--i:4">
+        <a class="stueck__link" href="#k-ice-americano" data-wechsel data-blatt="ice-americano" data-bild="karte/ice-americano.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-americano.webp" width="472" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.ice-americano.n">Iced Americano</span>
+          <span class="stueck__preis" data-i18n="theke.ice-americano.p">4,00 €</span>
+        </a>
+      </li>
+      <li class="stueck" style="--b:76%;--i:5">
+        <a class="stueck__link" href="#k-ice-spanish-latte" data-wechsel data-blatt="ice-spanish-latte" data-bild="karte/ice-latte-spanish.webp">
+          <span class="stueck__platz"><img class="stueck__bild" src="assets/img/karte/ice-latte-spanish.webp" width="425" height="640" alt="" loading="lazy" decoding="async"></span>
+<span class="stueck__name" data-i18n="k.ice-spanish-latte.n">Iced Spanish Latte</span>
+          <span class="stueck__preis" data-i18n="theke.ice-spanish-latte.p">6,50 €</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 </section>
 
 <section class="karte" id="karte" data-ton aria-labelledby="karte-h">
   <div class="karte__spalte">
     <h2 class="riesenwort" id="karte-h" data-i18n="karte.h">Karte</h2>
-    <details class="balken" id="karte-helva" data-bild="sechs-sorten" open>
-      <summary class="balken__kopf"><span data-i18n="karte.helva">Helva im Becher</span><span class="balken__plus" aria-hidden="true"></span></summary>
+    <details class="balken balken--helva" id="karte-helva" data-bild="helva" open>
+      <summary class="balken__kopf"><span data-i18n="karte.helva">Helva im Becher</span><img class="balken__bild" src="assets/img/sorten/pistazie-gross-560.webp" width="560" height="544" alt="" loading="lazy" decoding="async"><span class="balken__plus" aria-hidden="true"></span></summary>
       <div class="balken__inhalt">
         <table class="preise">
           <caption class="sr" data-i18n="karte.helva">Helva im Becher</caption>
@@ -427,8 +676,8 @@
         <p class="hinweis" data-i18n="karte.helva.note">Jede Sorte mit einer Kugel Maraş-Eis darunter oder ohne Eis, dann mit mehr Helva.</p>
       </div>
     </details>
-    <details class="balken" id="karte-desserts" data-bild="karte-desserts">
-      <summary class="balken__kopf"><span data-i18n="k.desserts.titel">Desserts</span><span class="balken__plus" aria-hidden="true"></span></summary>
+    <details class="balken balken--desserts" id="karte-desserts" data-bild="desserts">
+      <summary class="balken__kopf"><span data-i18n="k.desserts.titel">Desserts</span><img class="balken__bild" src="assets/img/karte/kuenefe-klein.webp" width="144" height="79" alt="" loading="lazy" decoding="async"><span class="balken__plus" aria-hidden="true"></span></summary>
       <div class="balken__inhalt">
           <ul class="posten posten--bilder">
             <li id="k-katmer" data-produkt="assets/img/karte/katmer.webp">
@@ -451,8 +700,8 @@
         </ul>
       </div>
     </details>
-    <details class="balken" id="karte-herzhaft" data-bild="karte-herzhaft">
-      <summary class="balken__kopf"><span data-i18n="k.herzhaft.titel">Herzhaft</span><span class="balken__plus" aria-hidden="true"></span></summary>
+    <details class="balken balken--herzhaft" id="karte-herzhaft" data-bild="herzhaft">
+      <summary class="balken__kopf"><span data-i18n="k.herzhaft.titel">Herzhaft</span><img class="balken__bild" src="assets/img/karte/goezleme-klein.webp" width="144" height="84" alt="" loading="lazy" decoding="async"><span class="balken__plus" aria-hidden="true"></span></summary>
       <div class="balken__inhalt">
           <ul class="posten posten--bilder">
             <li id="k-goezleme" data-produkt="assets/img/karte/goezleme.webp">
@@ -491,8 +740,8 @@
           </ul>
       </div>
     </details>
-    <details class="balken" id="karte-heiss" data-bild="karte-mokka">
-      <summary class="balken__kopf"><span data-i18n="k.heiss.titel">Heiße Getränke</span><span class="balken__plus" aria-hidden="true"></span></summary>
+    <details class="balken balken--heiss" id="karte-heiss" data-bild="heiss">
+      <summary class="balken__kopf"><span data-i18n="k.heiss.titel">Heiße Getränke</span><img class="balken__bild" src="assets/img/karte/mokka-klein.webp" width="135" height="144" alt="" loading="lazy" decoding="async"><span class="balken__plus" aria-hidden="true"></span></summary>
       <div class="balken__inhalt">
 <p class="gruppe gruppe--bild"><img class="gruppe__bild" src="assets/img/karte/mokka-klein.webp" width="135" height="144" alt="" loading="lazy" decoding="async"><span data-i18n="k.heiss.g0">Türkischer Kaffee</span></p>          <ul class="posten">
             <li id="k-tuerkischer-mokka" data-produkt="assets/img/karte/mokka.webp">
@@ -581,8 +830,8 @@
         </ul>
       </div>
     </details>
-    <details class="balken" id="karte-kalt" data-bild="karte-kalt">
-      <summary class="balken__kopf"><span data-i18n="k.kalt.titel">Kalte Getränke</span><span class="balken__plus" aria-hidden="true"></span></summary>
+    <details class="balken balken--kalt" id="karte-kalt" data-bild="kalt">
+      <summary class="balken__kopf"><span data-i18n="k.kalt.titel">Kalte Getränke</span><img class="balken__bild" src="assets/img/karte/limonade-erdbeere-klein.webp" width="109" height="144" alt="" loading="lazy" decoding="async"><span class="balken__plus" aria-hidden="true"></span></summary>
       <div class="balken__inhalt">
 <p class="gruppe"><span data-i18n="k.kalt.g0">Erfrischungen</span></p>          <ul class="posten posten--bilder">
             <li id="k-limonade" data-produkt="assets/img/karte/limonade.webp">
@@ -631,8 +880,8 @@
           </ul>
 <p class="hinweis"><span data-i18n="k.milk.t">Milch nach Wahl</span>: <span data-i18n="k.milk.0">Kuhmilch</span>, <span data-i18n="k.milk.1">Laktosefrei</span>, <span data-i18n="k.milk.2">Hafermilch</span>, <span data-i18n="k.milk.3">Kokosmilch</span></p>      </div>
     </details>
-    <details class="balken" id="feiern" data-bild="karte-feier">
-      <summary class="balken__kopf"><span data-i18n="karte.feier">Für Feiern</span><span class="balken__plus" aria-hidden="true"></span></summary>
+    <details class="balken balken--feier" id="feiern" data-bild="feier">
+      <summary class="balken__kopf"><span data-i18n="karte.feier">Für Feiern</span><img class="balken__bild" src="assets/img/karte/baklava-pistazie-klein.webp" width="144" height="76" alt="" loading="lazy" decoding="async"><span class="balken__plus" aria-hidden="true"></span></summary>
       <div class="balken__inhalt">
         <p class="hinweis hinweis--gross" data-i18n="karte.feier.t">Für Familienfeste, Büros und Hochzeiten: Baklava pro Kilo und Helva im Becher auf Bestellung. Sag uns, für wie viele Gäste, wir melden uns mit einem Angebot.</p>
         <p class="gruppe" data-i18n="k.takeaway.t">Baklava zum Mitnehmen · pro Kilo</p>
@@ -645,27 +894,19 @@
     <p class="karte__legende" data-i18n="karte.legende">Allergene: A Gluten, C Eier, F Soja, G Milch, H Schalenfrüchte. Alle Preise in Euro inkl. MwSt.</p>
   </div>
   <div class="karte__bilder" aria-hidden="true" data-kartenbilder>
-      <img class="karte__bild is-aktiv" src="assets/img/foto/sechs-sorten-1000.webp" srcset="assets/img/foto/sechs-sorten-600.webp 600w, assets/img/foto/sechs-sorten-1000.webp 1000w" sizes="(max-width: 767px) 0px, 36vw" width="1000" height="1250" alt="" loading="lazy" decoding="async" data-bild="sechs-sorten">
-      <img class="karte__bild karte__bild--frei" src="assets/img/karte/kuenefe.webp" width="640" height="350" alt="" loading="lazy" decoding="async" data-bild="karte-desserts">
-      <img class="karte__bild" src="assets/img/foto/karte-herzhaft-1000.webp" srcset="assets/img/foto/karte-herzhaft-600.webp 600w, assets/img/foto/karte-herzhaft-1000.webp 1000w" sizes="(max-width: 767px) 0px, 36vw" width="1000" height="1250" alt="" loading="lazy" decoding="async" data-bild="karte-herzhaft">
-      <img class="karte__bild" src="assets/img/foto/karte-mokka-1000.webp" srcset="assets/img/foto/karte-mokka-600.webp 600w, assets/img/foto/karte-mokka-1000.webp 1000w" sizes="(max-width: 767px) 0px, 36vw" width="1000" height="1250" alt="" loading="lazy" decoding="async" data-bild="karte-mokka">
-      <img class="karte__bild" src="assets/img/foto/karte-kalt-1000.webp" srcset="assets/img/foto/karte-kalt-600.webp 600w, assets/img/foto/karte-kalt-1000.webp 1000w" sizes="(max-width: 767px) 0px, 36vw" width="1000" height="1250" alt="" loading="lazy" decoding="async" data-bild="karte-kalt">
-      <img class="karte__bild" src="assets/img/foto/karte-feier-1000.webp" srcset="assets/img/foto/karte-feier-600.webp 600w, assets/img/foto/karte-feier-1000.webp 1000w" sizes="(max-width: 767px) 0px, 36vw" width="1000" height="1250" alt="" loading="lazy" decoding="async" data-bild="karte-feier">
+    <img class="karte__bild is-aktiv" src="assets/img/sorten/pistazie-gross-1000.webp" width="1000" height="971" alt="" loading="lazy" decoding="async" data-bild="helva">
+    <img class="karte__bild" src="assets/img/karte/kuenefe.webp" width="640" height="350" alt="" loading="lazy" decoding="async" data-bild="desserts">
+    <img class="karte__bild" src="assets/img/karte/goezleme.webp" width="639" height="371" alt="" loading="lazy" decoding="async" data-bild="herzhaft">
+    <img class="karte__bild" src="assets/img/karte/mokka.webp" width="600" height="640" alt="" loading="lazy" decoding="async" data-bild="heiss">
+    <img class="karte__bild" src="assets/img/karte/limonade-erdbeere.webp" width="461" height="610" alt="" loading="lazy" decoding="async" data-bild="kalt">
+    <img class="karte__bild" src="assets/img/karte/baklava-pistazie.webp" width="640" height="338" alt="" loading="lazy" decoding="async" data-bild="feier">
   </div>
 </section>
 
-<div class="band-rahmen">
-  <a class="band" data-ton href="#bestellung" data-bestellen="band">
-    <span class="band__satz" data-i18n="band.satz">Vorbestellen und im Skyline Plaza abholen, ohne zu warten.</span>
-    <svg class="band__pfeil" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
-    <span class="band__wort"><span data-i18n="band.wort">bestellen</span><img class="band__becher" src="assets/img/sorten/original-gross-1000.webp" srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="(max-width: 767px) 32vw, 25vw" width="1000" height="938" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</div>
-
 <section class="geschichte" id="geschichte" data-ton aria-labelledby="gesch-h">
-  <figure class="geschichte__bild" data-reveal><img src="assets/img/foto/nav-geschichte-900.webp" srcset="assets/img/foto/nav-geschichte-560.webp 560w, assets/img/foto/nav-geschichte-900.webp 900w" sizes="(max-width: 767px) 92vw, 38vw" width="900" height="1125" alt="Zwei Hände halten drei Türme aus leeren Bechern vor einer roten Schürze mit dem Logo und 1887" data-i18n-attr="alt:gesch.foto" loading="lazy" decoding="async"></figure>
+  <figure class="geschichte__bild"><img src="assets/img/foto/nav-geschichte-900.webp" srcset="assets/img/foto/nav-geschichte-560.webp 560w, assets/img/foto/nav-geschichte-900.webp 900w" sizes="(max-width: 767px) 100vw, 50vw" width="900" height="1125" alt="Zwei Hände halten drei Türme aus leeren Bechern vor einer roten Schürze mit dem Logo und 1887" data-i18n-attr="alt:gesch.foto" loading="lazy" decoding="async"></figure>
   <div class="geschichte__text">
-    <h2 class="kopfzeile" id="gesch-h" data-i18n="gesch.h">Die Helva, die nicht ausgeht</h2>
+    <h2 class="geschichte__h" id="gesch-h" data-i18n="gesch.h">Die Helva, die nicht ausgeht</h2>
     <p class="geschichte__lead" data-i18n="gesch.p1">Helvacı Yakub geht auf Şeyh Yakub Efendi zurück, einen Gelehrten im Istanbul des 16. Jahrhunderts. Er lehrte an der Şehzade-Moschee und verteilte jeden Freitag nach dem Gebet unter der großen Platane im Hof Grießhelva an alle, die kamen. Man erzählt, sein Kessel sei nie leer geworden. Deshalb nannten die Leute sie die Helva, die nicht ausgeht.</p>
     <p data-i18n="gesch.p2">Die Platane steht bis heute, und noch immer binden Menschen Stoffbänder als Wünsche an ihre Zweige. Die Marke Helvacı Yakub Efendi gibt es seit 1887, ihre Zentrale sitzt in İnegöl. In Frankfurt gibt es sie im Skyline Plaza, warm aus dem Kessel und mit Maraş-Eis darunter.</p>
     <p class="geschichte__mehr"><a href="#besuch" data-i18n="gesch.link">Komm vorbei und nimm den ersten Löffel</a></p>
@@ -675,33 +916,40 @@
 <section class="besuch" id="besuch" data-ton aria-labelledby="besuch-h">
   <h2 class="besuch__zeile" id="besuch-h"><span data-i18n="besuch.ort">Skyline Plaza, Erdgeschoss</span><span class="besuch__klein" data-i18n="besuch.neben">neben Nordsee</span></h2>
   <p class="besuch__zeile"><a class="besuch__ziel" href="https://www.google.com/maps/search/?api=1&amp;query=Helvac%C4%B1%20Yakub%20Efendi%20Skyline%20Plaza%20Frankfurt" rel="noopener"><span data-i18n="besuch.strasse">Europa-Allee 6</span><span class="besuch__klein besuch__mehr"><span data-i18n="besuch.route">Route planen</span> <svg class="" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg></span></a></p>
-  <p class="besuch__zeile"><span data-i18n="besuch.stadt">60327 Frankfurt am Main</span><span class="besuch__klein" data-i18n="besuch.bahn">U4 bis Festhalle/Messe</span></p>
+  <p class="besuch__zeile"><span data-i18n="besuch.stadt">60327 Frankfurt am Main</span><span class="besuch__klein" data-i18n="besuch.bahn">U4 bis Festhalle/Messe</span></p>
   <p class="besuch__zeile besuch__zeile--zeiten"><span class="besuch__tage" data-i18n="besuch.t1">Mo–Do 10–20</span> <span class="besuch__tage" data-i18n="besuch.t2">Fr–Sa 10–21</span> <span class="besuch__tage" data-i18n="besuch.so">So 13:30–19</span><span class="besuch__klein status" data-status></span></p>
   <p class="besuch__zeile"><a class="besuch__ziel" href="tel:+496924705637"><span>069 24705637</span><span class="besuch__klein besuch__mehr"><span data-i18n="besuch.anrufen">Anrufen</span> <svg class="" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg></span></a></p>
   <div class="besuch__zeile besuch__zeile--gruss">
-    <p lang="tr" data-i18n="besuch.gruss">Merhaba</p>
-    <button type="button" class="knopf knopf--gross" data-reservieren data-i18n="nav.reservieren">Tisch reservieren</button>
-    <p class="besuch__klein" data-i18n="besuch.tische">Wir haben sieben Tische.</p>
+    <p class="besuch__merhaba" lang="tr" data-i18n="besuch.gruss">Merhaba</p>
+    <div class="besuch__platz">
+      <p class="besuch__klein" data-i18n="besuch.tische">Wir haben sieben Tische.</p>
+      <button type="button" class="knopf knopf--gross" data-reservieren data-i18n="nav.reservieren">Tisch reservieren</button>
+    </div>
+    <img class="besuch__glas" src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async">
   </div>
-  <svg class="tropfen tropfen--unten tropfen--besuch" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path class="tropfen__rand" d="M0 0H1440V34C1380 30 1320 40 1260 36S1140 26 1080 34 960 42 900 36 780 26 720 32 600 42 540 36 420 26 360 34 240 42 180 36 60 28 0 34Z"/>
-  <path class="tropfen__tropf" style="--h:92" d="M53.0 0 C53.0 50.6 53.0 75.0 70 92 C87.0 75.0 87.0 50.6 87.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:58" d="M202.0 0 C202.0 31.900000000000002 202.0 45.0 215 58 C228.0 45.0 228.0 31.900000000000002 228.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:128" d="M310.0 0 C310.0 70.4 310.0 108.0 330 128 C350.0 108.0 350.0 70.4 350.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:70" d="M491.0 0 C491.0 38.5 491.0 56.0 505 70 C519.0 56.0 519.0 38.5 519.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:150" d="M617.0 0 C617.0 82.5 617.0 127.0 640 150 C663.0 127.0 663.0 82.5 663.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:82" d="M785.0 0 C785.0 45.1 785.0 67.0 800 82 C815.0 67.0 815.0 45.1 815.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:116" d="M916.0 0 C916.0 63.800000000000004 916.0 97.0 935 116 C954.0 97.0 954.0 63.800000000000004 954.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:60" d="M1077.0 0 C1077.0 33.0 1077.0 47.0 1090 60 C1103.0 47.0 1103.0 33.0 1103.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:136" d="M1194.0 0 C1194.0 74.80000000000001 1194.0 115.0 1215 136 C1236.0 115.0 1236.0 74.80000000000001 1236.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:76" d="M1335.0 0 C1335.0 41.800000000000004 1335.0 61.0 1350 76 C1365.0 61.0 1365.0 41.800000000000004 1365.0 0Z"/>
+  <svg class="tropfen tropfen--unten tropfen--besuch" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+  <path d="M0 -2H1440V30C1380 26 1330 36 1270 33S1150 23 1085 30 965 38 900 33 780 23 720 29 600 38 540 32 420 23 360 30 240 38 180 32 60 25 0 30Z"/>
+  <path class="tropfen__tropf" d="M13 24C32.8 27 43 43.0 43 64V81A15 15 0 0 0 73 81V64C73 43.0 83.2 27 103 24Z"/>
+  <path class="tropfen__tropf" d="M119 24C144.07999999999998 27 157 45.4 157 72V125A21 21 0 0 0 199 125V72C199 45.4 211.92000000000002 27 237 24Z"/>
+  <path class="tropfen__tropf" d="M248 24C265.16 27 274 41.8 274 60V62A12 12 0 0 0 298 62V60C298 41.8 306.84 27 324 24Z"/>
+  <path class="tropfen__tropf" d="M360 24C382.44 27 394 44.2 394 68V104A18 18 0 0 0 430 104V68C430 44.2 441.56 27 464 24Z"/>
+  <path class="tropfen__tropf" d="M455 24C473.48 27 483 42.4 483 62V70A14 14 0 0 0 511 70V62C511 42.4 520.52 27 539 24Z"/>
+  <path class="tropfen__tropf" d="M528 24C554.4 27 568 46.0 568 74V154A22 22 0 0 0 612 154V74C612 46.0 625.6 27 652 24Z"/>
+  <path class="tropfen__tropf" d="M653 24C671.48 27 681 42.4 681 62V75A13 13 0 0 0 707 75V62C707 42.4 716.52 27 735 24Z"/>
+  <path class="tropfen__tropf" d="M731 24C754.76 27 767 44.8 767 70V119A19 19 0 0 0 805 119V70C805 44.8 817.24 27 841 24Z"/>
+  <path class="tropfen__tropf" d="M836 24C863.72 27 878 46.6 878 76V164A24 24 0 0 0 926 164V76C926 46.6 940.28 27 968 24Z"/>
+  <path class="tropfen__tropf" d="M964 24C982.48 27 992 42.4 992 62V78A14 14 0 0 0 1020 78V62C1020 42.4 1029.52 27 1048 24Z"/>
+  <path class="tropfen__tropf" d="M1064 24C1089.08 27 1102 45.4 1102 72V134A20 20 0 0 0 1142 134V72C1142 45.4 1154.92 27 1180 24Z"/>
+  <path class="tropfen__tropf" d="M1197 24C1214.16 27 1223 41.8 1223 60V67A13 13 0 0 0 1249 67V60C1249 41.8 1257.84 27 1275 24Z"/>
+  <path class="tropfen__tropf" d="M1278 24C1300.44 27 1312 44.2 1312 68V108A18 18 0 0 0 1348 108V68C1348 44.2 1359.56 27 1382 24Z"/>
+  <path class="tropfen__tropf" d="M1366 24C1384.48 27 1394 42.4 1394 62V76A14 14 0 0 0 1422 76V62C1422 42.4 1431.52 27 1450 24Z"/>
 </svg>
 </section>
 
 <section class="franchise" id="franchise" data-ton aria-labelledby="franchise-h">
+  <h2 class="kopfzeile franchise__h" id="franchise-h" data-i18n="fr.h">Welche Stadt bekommt den nächsten Kessel?</h2>
   <div class="franchise__text">
     <p class="franchise__vor" data-i18n="fr.vor">Helvacı Yakub Efendi gibt es auch als Franchise.</p>
-    <h2 class="kopfzeile franchise__h" id="franchise-h" data-i18n="fr.h">Welche Stadt bekommt den nächsten Kessel?</h2>
     <form class="franchise__start" data-frstart novalidate>
       <label class="sr" for="fr-stadt" data-i18n="fr.stadt">Deine Stadt</label>
       <input class="franchise__stadt" id="fr-stadt" name="stadt" autocomplete="address-level2" enterkeyhint="next" placeholder="Deine Stadt" data-i18n-attr="placeholder:fr.stadt" data-frstadt>
@@ -710,45 +958,42 @@
     <p class="franchise__p" data-i18n="fr.p">Sag uns, wo du eröffnen möchtest, dann melden wir uns mit den Einzelheiten. Probieren kannst du vorher bei uns im Skyline Plaza.</p>
     <p class="franchise__mail"><span data-i18n="fr.mail">Lieber direkt schreiben:</span> <a href="mailto:info@goeren-gmbh.de?subject=Franchise">info@goeren-gmbh.de</a></p>
   </div>
-  <figure class="franchise__bild" data-reveal>
-    <img src="assets/img/foto/nav-franchise-900.webp" srcset="assets/img/foto/nav-franchise-560.webp 560w, assets/img/foto/nav-franchise-900.webp 900w" sizes="(max-width: 767px) 92vw, 40vw" width="900" height="1125" alt="Ein Becher Pistazie mit rotem Löffel auf einem Holztablett, dahinter ein grüner Samtstuhl" data-i18n-attr="alt:fr.foto" loading="lazy" decoding="async">
-    <div class="franchise__schild" aria-hidden="true"><span class="franchise__marke">Helvacı Yakub Efendi</span><span class="franchise__ort" data-frschild data-i18n="fr.stadt">Deine Stadt</span></div>
-  </figure>
+  <div class="franchise__theke" aria-hidden="true">
+    <ul class="franchise__reihe">
+<li class="franchise__becher"><img class="" src="assets/img/sorten/lotus-gross-1000.webp" srcset="assets/img/sorten/lotus-gross-560.webp 560w, assets/img/sorten/lotus-gross-800.webp 800w, assets/img/sorten/lotus-gross-1000.webp 1000w" sizes="(max-width: 767px) 43vw, (max-width: 1023px) 30vw, 23vw" width="1000" height="971" alt="" loading="lazy" decoding="async"></li><li class="franchise__becher"><img class="" src="assets/img/sorten/pistazie-gross-1000.webp" srcset="assets/img/sorten/pistazie-gross-560.webp 560w, assets/img/sorten/pistazie-gross-800.webp 800w, assets/img/sorten/pistazie-gross-1000.webp 1000w" sizes="(max-width: 767px) 43vw, (max-width: 1023px) 30vw, 23vw" width="1000" height="971" alt="" loading="lazy" decoding="async"></li>      <li class="franchise__frei"><span class="franchise__schild"><span class="franchise__marke">Helvacı Yakub Efendi</span><span class="franchise__ort" data-frschild data-i18n="fr.stadt">Deine Stadt</span></span></li>
+      <li class="franchise__becher"><img class="" src="assets/img/sorten/original-gross-1000.webp" srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-800.webp 800w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="(max-width: 767px) 43vw, (max-width: 1023px) 30vw, 23vw" width="1000" height="938" alt="" loading="lazy" decoding="async"></li>
+    </ul>
+  </div>
 </section>
 </main>
 
-<footer class="fuss" id="kontakt" data-ton>
-  <figure class="fuss__bild">
-    <img src="assets/img/foto/fuss-1400.webp" srcset="assets/img/foto/fuss-800.webp 800w, assets/img/foto/fuss-1400.webp 1400w" sizes="(max-width: 767px) 100vw, 50vw" width="1281" height="1601" alt="Pistazien-Helva von oben auf einem Holzbrett mit Ornament, daneben Nüsse und ein Löffel" data-i18n-attr="alt:fuss.foto" loading="lazy" decoding="async">
-  </figure>
-  <div class="fuss__feld">
-    <a class="fuss__marke" href="index.html" aria-label="Startseite Helvacı Yakub Efendi" data-i18n-attr="aria-label:nav.home" data-wechsel><span class="logo" aria-hidden="true"></span></a>
-    <nav class="fuss__menu" aria-label="Navigation unten" data-i18n-attr="aria-label:nav.fuss">
-      <a href="index.html#sorten" data-wechsel><span data-i18n="nav.sorten">Sorten</span></a>
-      <a href="index.html#karte" data-wechsel><span data-i18n="nav.karte">Speisekarte</span></a>
-      <a href="#bestellung" data-bestellen><span data-i18n="nav.bestellen">Vorbestellen</span></a>
-      <a href="index.html#feiern" data-wechsel><span data-i18n="nav.catering">Catering</span></a>
-      <a href="index.html#geschichte" data-wechsel><span data-i18n="nav.geschichte">Geschichte</span></a>
-      <a href="index.html#besuch" data-wechsel><span data-i18n="nav.besuch">Besuch</span></a>
-      <a href="index.html#franchise" data-wechsel><span data-i18n="nav.franchise">Franchise</span></a>
-    </nav>
-    <div class="fuss__infos">
-      <div>
-        <h2 class="fuss__h" data-i18n="fuss.kontakt">Kontakt</h2>
-        <p><a href="tel:+496924705637">069 24705637</a><br><a href="mailto:info@goeren-gmbh.de">info@goeren-gmbh.de</a></p>
-      </div>
-      <div>
-        <h2 class="fuss__h" data-i18n="fuss.folgen">Instagram</h2>
-        <p><a href="https://www.instagram.com/helvaciyakub.frankfurt/" rel="noopener">@helvaciyakub.frankfurt</a><br><span data-i18n="fuss.liefer">Auch bei Lieferando und Wolt</span></p>
-      </div>
-      <div class="sprache fuss__sprache" role="group" aria-label="Sprache" data-i18n-attr="aria-label:nav.lang">
+<footer class="fuss brett" id="kontakt" data-ton>
+  <a class="fuss__marke" href="index.html" aria-label="Startseite Helvacı Yakub Efendi" data-i18n-attr="aria-label:nav.home" data-wechsel><span class="logo" aria-hidden="true"></span></a>
+  <nav class="fuss__menu" aria-label="Navigation unten" data-i18n-attr="aria-label:nav.fuss">
+    <a href="index.html#sorten" data-wechsel><span data-i18n="nav.sorten">Sorten</span></a>
+    <a href="index.html#karte" data-wechsel><span data-i18n="nav.karte">Speisekarte</span></a>
+    <a href="#bestellung" data-bestellen><span data-i18n="nav.bestellen">Vorbestellen</span></a>
+    <a href="index.html#feiern" data-wechsel><span data-i18n="nav.catering">Catering</span></a>
+    <a href="index.html#geschichte" data-wechsel><span data-i18n="nav.geschichte">Geschichte</span></a>
+    <a href="index.html#besuch" data-wechsel><span data-i18n="nav.besuch">Besuch</span></a>
+    <a href="index.html#franchise" data-wechsel><span data-i18n="nav.franchise">Franchise</span></a>
+  </nav>
+  <div class="fuss__infos">
+    <div>
+      <h2 class="fuss__h" data-i18n="fuss.kontakt">Kontakt</h2>
+      <p><a href="tel:+496924705637">069 24705637</a><br><a href="mailto:info@goeren-gmbh.de">info@goeren-gmbh.de</a></p>
+    </div>
+    <div>
+      <h2 class="fuss__h" data-i18n="fuss.folgen">Instagram</h2>
+      <p><a href="https://www.instagram.com/helvaciyakub.frankfurt/" rel="noopener">@helvaciyakub.frankfurt</a><br><span data-i18n="fuss.liefer">Auch bei Lieferando und Wolt</span></p>
+    </div>
+    <div class="sprache fuss__sprache" role="group" aria-label="Sprache" data-i18n-attr="aria-label:nav.lang">
   <button type="button" lang="de" data-lang="de" aria-pressed="true">DE</button>
   <button type="button" lang="tr" data-lang="tr" aria-pressed="false">TR</button>
   <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
 </div>
-    </div>
-    <p class="fuss__recht">© 2026 Gören GmbH · Skyline Plaza, Europa-Allee 6, 60327 Frankfurt am Main · <a href="impressum.html"><span data-i18n="fuss.impressum">Impressum</span></a> · <a href="datenschutz.html"><span data-i18n="fuss.datenschutz">Datenschutz</span></a></p>
   </div>
+  <p class="fuss__recht">© 2026 Gören GmbH · Skyline Plaza, Europa-Allee 6, 60327 Frankfurt am Main · <a href="impressum.html"><span data-i18n="fuss.impressum">Impressum</span></a> · <a href="datenschutz.html"><span data-i18n="fuss.datenschutz">Datenschutz</span></a></p>
 </footer>
 
 <dialog class="vollmenue" id="vollmenue" aria-label="Menü" data-i18n-attr="aria-label:nav.menu">
@@ -784,21 +1029,39 @@
   </div>
 </dialog>
 
-<dialog class="bestellung" id="bestellung" aria-labelledby="best-h">
+<dialog class="bestellung" id="bestellung" data-bilder="assets/img/" aria-labelledby="best-h">
   <form class="bestellung__form" method="dialog" novalidate data-bestellform>
     <div class="bestellung__kopf">
       <h2 id="best-h" class="bestellung__h" data-i18n="best.h">Vorbestellen</h2>
       <button type="button" class="zu" data-dialog-zu aria-label="Schließen" data-i18n-attr="aria-label:nav.close"><span aria-hidden="true"></span></button>
     </div>
-    <p class="bestellung__intro" data-i18n="best.intro">Wähle aus, wann du abholst, und schick uns die Bestellung per E-Mail. Bezahlt wird beim Abholen.</p>
+    <p class="bestellung__intro" data-i18n="best.intro">Wähle aus, wann du abholst, und schick uns die Bestellung per E-⁠Mail. Bezahlt wird beim Abholen.</p>
 
     <fieldset class="best-wahl">
-      <legend data-i18n="best.helva">Helva im Becher</legend>
+      <legend class="sr" data-i18n="best.helva">Helva im Becher</legend>
+      <fieldset class="best-theke" data-w-theke data-groesse="gross" style="--wand:#E3A43F"><legend class="sr" data-i18n="hero.sorte">Sorte</legend>
+        <div class="best-theke__reihe" data-w-reihe>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="original" checked>
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="assets/img/sorten/original-gross-1000.webp" srcset="assets/img/sorten/original-gross-560.webp 560w, assets/img/sorten/original-gross-800.webp 800w, assets/img/sorten/original-gross-1000.webp 1000w" sizes="110px" width="1000" height="938" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="assets/img/sorten/original-klein-1000.webp" srcset="assets/img/sorten/original-klein-560.webp 560w, assets/img/sorten/original-klein-800.webp 800w, assets/img/sorten/original-klein-1000.webp 1000w" sizes="110px" width="1000" height="781" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.original.name">Original</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="pistazie">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="assets/img/sorten/pistazie-gross-1000.webp" srcset="assets/img/sorten/pistazie-gross-560.webp 560w, assets/img/sorten/pistazie-gross-800.webp 800w, assets/img/sorten/pistazie-gross-1000.webp 1000w" sizes="110px" width="1000" height="971" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="assets/img/sorten/pistazie-klein-1000.webp" srcset="assets/img/sorten/pistazie-klein-560.webp 560w, assets/img/sorten/pistazie-klein-800.webp 800w, assets/img/sorten/pistazie-klein-1000.webp 1000w" sizes="110px" width="1000" height="812" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.pistazie.name">Pistazie</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="lotus">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="assets/img/sorten/lotus-gross-1000.webp" srcset="assets/img/sorten/lotus-gross-560.webp 560w, assets/img/sorten/lotus-gross-800.webp 800w, assets/img/sorten/lotus-gross-1000.webp 1000w" sizes="110px" width="1000" height="971" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="assets/img/sorten/lotus-klein-1000.webp" srcset="assets/img/sorten/lotus-klein-560.webp 560w, assets/img/sorten/lotus-klein-800.webp 800w, assets/img/sorten/lotus-klein-1000.webp 1000w" sizes="110px" width="1000" height="812" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.lotus.name">Lotus</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="weisse-schokolade">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="assets/img/sorten/weisse-schokolade-gross-1000.webp" srcset="assets/img/sorten/weisse-schokolade-gross-560.webp 560w, assets/img/sorten/weisse-schokolade-gross-800.webp 800w, assets/img/sorten/weisse-schokolade-gross-1000.webp 1000w" sizes="110px" width="1000" height="933" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="assets/img/sorten/weisse-schokolade-klein-1000.webp" srcset="assets/img/sorten/weisse-schokolade-klein-560.webp 560w, assets/img/sorten/weisse-schokolade-klein-800.webp 800w, assets/img/sorten/weisse-schokolade-klein-1000.webp 1000w" sizes="110px" width="1000" height="755" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="schokolade">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="assets/img/sorten/schokolade-gross-1000.webp" srcset="assets/img/sorten/schokolade-gross-560.webp 560w, assets/img/sorten/schokolade-gross-800.webp 800w, assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="110px" width="1000" height="933" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="assets/img/sorten/schokolade-klein-1000.webp" srcset="assets/img/sorten/schokolade-klein-560.webp 560w, assets/img/sorten/schokolade-klein-800.webp 800w, assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="110px" width="1000" height="755" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.schokolade.name">Schokolade</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="mix">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="assets/img/sorten/mix-gross-1000.webp" srcset="assets/img/sorten/mix-gross-560.webp 560w, assets/img/sorten/mix-gross-800.webp 800w, assets/img/sorten/mix-gross-1000.webp 1000w" sizes="110px" width="1000" height="938" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="assets/img/sorten/mix-klein-1000.webp" srcset="assets/img/sorten/mix-klein-560.webp 560w, assets/img/sorten/mix-klein-800.webp 800w, assets/img/sorten/mix-klein-1000.webp 1000w" sizes="110px" width="1000" height="796" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.mix.name">Mix</span></label>
+        </div>
+      </fieldset>
       <div class="best-wahl__reihe">
-        <label class="feld feld--sorte"><span class="sr" data-i18n="hero.sorte">Sorte</span>
-          <select name="w-sorte" data-w-sorte>
-<option value="original" data-i18n="s.original.name">Original</option><option value="pistazie" data-i18n="s.pistazie.name">Pistazie</option><option value="lotus" data-i18n="s.lotus.name">Lotus</option><option value="weisse-schokolade" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</option><option value="schokolade" data-i18n="s.schokolade.name">Schokolade</option><option value="mix" data-i18n="s.mix.name">Mix</option>          </select>
-        </label>
         <fieldset class="segment"><legend class="sr" data-i18n="hero.groesse">Größe</legend>
           <label><input type="radio" name="w-groesse" value="klein" checked><span data-i18n="klein">Klein</span></label>
           <label><input type="radio" name="w-groesse" value="gross"><span data-i18n="gross">Groß</span></label>
@@ -817,7 +1080,10 @@
 
     <fieldset class="best-baklava">
       <legend data-i18n="best.baklava">Baklava pro Kilo</legend>
-      <ul data-baklava></ul>
+      <div class="best-baklava__fach">
+        <span class="best-baklava__bild" aria-hidden="true"><img src="assets/img/karte/baklava-pistazie.webp" width="640" height="338" alt="" loading="lazy" decoding="async"></span>
+        <ul data-baklava></ul>
+      </div>
       <p class="best-al" data-i18n="k.takeaway.al">Enthält Gluten, Milch und Schalenfrüchte.</p>
     </fieldset>
 
@@ -831,20 +1097,18 @@
         <label class="feld feld--breit"><span data-i18n="best.notiz">Anmerkung</span><textarea name="notiz" rows="2"></textarea></label>
       </div>
       <p class="best-fehler" data-fehler role="alert"></p>
-    </fieldset>
-
-    <div class="best-fuss">
-      <p class="best-summe"><span data-i18n="best.summe">Summe</span> <output data-summe>0,00&nbsp;€</output></p>
-      <button type="submit" class="knopf knopf--voll" data-i18n="best.senden">Bestellung per E-Mail senden</button>
       <a class="best-anruf" href="tel:+496924705637" data-i18n="best.anruf">Lieber anrufen: 069 24705637</a>
-    </div>
-
+    </fieldset>
 <div class="best-fertig" data-fertig hidden tabindex="-1">
       <h3 data-i18n="best.fertig.h">Fast geschafft</h3>
-      <p data-i18n="best.fertig.t">Schick jetzt die E-Mail ab, die sich geöffnet hat. Erst dann ist die Bestellung bei uns.</p>
-      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
+      <p data-i18n="best.fertig.t">Schick jetzt die E-⁠Mail ab, die sich geöffnet hat. Erst dann ist die Bestellung bei uns.</p>
+      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-⁠Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
       <button type="button" class="knopf" data-kopieren aria-live="polite" data-i18n="best.kopieren">Text kopieren</button>
       <textarea class="best-fertig__text" data-kopiertext rows="8" readonly hidden aria-label="Text kopieren" data-i18n-attr="aria-label:best.kopieren"></textarea>
+    </div>
+    <div class="best-fuss">
+      <p class="best-summe"><span data-i18n="best.summe">Summe</span> <output data-summe>0,00&nbsp;€</output></p>
+      <button type="submit" class="knopf knopf--voll" data-i18n="best.senden">Bestellung per E-⁠Mail senden</button>
     </div>
   </form>
 </dialog>
@@ -855,26 +1119,29 @@
       <h2 id="res-h" class="bestellung__h" data-i18n="res.h">Tisch reservieren</h2>
       <button type="button" class="zu" data-dialog-zu aria-label="Schließen" data-i18n-attr="aria-label:nav.close"><span aria-hidden="true"></span></button>
     </div>
-    <p class="bestellung__intro" data-i18n="res.intro">Wir haben sieben Tische im Skyline Plaza. Schick uns deinen Wunsch, wir bestätigen per E-Mail.</p>
+    <div class="best-theke best-theke--tee" aria-hidden="true">
+      <div class="best-tee"><span class="best-tee__glas" data-glas><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span></div>
+    </div>
+    <p class="bestellung__intro" data-i18n="res.intro">Wir haben sieben Tische im Skyline Plaza. Schick uns deinen Wunsch, wir bestätigen per E-⁠Mail.</p>
     <div class="best-felder">
       <label class="feld"><span data-i18n="best.tag">Tag</span><select name="tag" data-tag required></select></label>
       <label class="feld"><span data-i18n="best.zeit">Uhrzeit</span><select name="zeit" data-zeit required></select></label>
-      <label class="feld"><span data-i18n="res.personen">Personen</span><select name="personen"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label class="feld"><span data-i18n="res.personen">Personen</span><select name="personen" data-personen><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
       <label class="feld"><span data-i18n="best.name">Name</span><input name="name" autocomplete="name" required></label>
       <label class="feld feld--breit"><span data-i18n="best.tel">Telefon für Rückfragen</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
       <label class="feld feld--breit"><span data-i18n="best.notiz">Anmerkung</span><textarea name="notiz" rows="2"></textarea></label>
     </div>
     <p class="best-fehler" data-fehler role="alert"></p>
-    <div class="best-fuss">
-      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-Mail senden</button>
-      <a class="best-anruf" href="tel:+496924705637" data-i18n="best.anruf">Lieber anrufen: 069 24705637</a>
-    </div>
+    <a class="best-anruf" href="tel:+496924705637" data-i18n="best.anruf">Lieber anrufen: 069 24705637</a>
 <div class="best-fertig" data-fertig hidden tabindex="-1">
       <h3 data-i18n="best.fertig.h">Fast geschafft</h3>
-      <p data-i18n="res.fertig.t">Schick jetzt die E-Mail ab, die sich geöffnet hat. Danach bestätigen wir dir den Tisch.</p>
-      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
+      <p data-i18n="res.fertig.t">Schick jetzt die E-⁠Mail ab, die sich geöffnet hat. Danach bestätigen wir dir den Tisch.</p>
+      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-⁠Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
       <button type="button" class="knopf" data-kopieren aria-live="polite" data-i18n="best.kopieren">Text kopieren</button>
       <textarea class="best-fertig__text" data-kopiertext rows="8" readonly hidden aria-label="Text kopieren" data-i18n-attr="aria-label:best.kopieren"></textarea>
+    </div>
+    <div class="best-fuss">
+      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-⁠Mail senden</button>
     </div>
   </form>
 </dialog>
@@ -901,27 +1168,47 @@
     </fieldset>
     <label class="feld fr-notiz"><span data-i18n="fr.notiz">Ein paar Worte zu dir und deinen Plänen</span><textarea name="notiz" rows="3"></textarea></label>
     <p class="best-fehler" data-fehler role="alert"></p>
-    <div class="best-fuss">
-      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-Mail senden</button>
-    </div>
 <div class="best-fertig" data-fertig hidden tabindex="-1">
       <h3 data-i18n="best.fertig.h">Fast geschafft</h3>
-      <p data-i18n="fr.fertig.t">Schick jetzt die E-Mail ab, die sich geöffnet hat. Danach melden wir uns.</p>
-      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
+      <p data-i18n="fr.fertig.t">Schick jetzt die E-⁠Mail ab, die sich geöffnet hat. Danach melden wir uns.</p>
+      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-⁠Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
       <button type="button" class="knopf" data-kopieren aria-live="polite" data-i18n="best.kopieren">Text kopieren</button>
       <textarea class="best-fertig__text" data-kopiertext rows="8" readonly hidden aria-label="Text kopieren" data-i18n-attr="aria-label:best.kopieren"></textarea>
     </div>
+    <div class="best-fuss">
+      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-⁠Mail senden</button>
+    </div>
   </form>
+</dialog><dialog class="blatt" id="blatt" aria-labelledby="blatt-h">
+  <div class="blatt__rolle">
+    <div class="blatt__wand" aria-hidden="true">
+      <img class="blatt__bild" data-blatt-bild alt="" decoding="async">
+    </div>
+    <div class="blatt__feld">
+      <h2 class="blatt__h" id="blatt-h" tabindex="-1" data-blatt-name></h2>
+      <p class="blatt__sub" data-blatt-sub></p>
+      <p class="blatt__info" data-blatt-info></p>
+      <div class="blatt__sorten" role="group" aria-label="Geschmack" data-i18n-attr="aria-label:blatt.sorten" data-blatt-sorten></div>
+      <dl class="blatt__preise" data-blatt-preise></dl>
+      <p class="blatt__al" data-blatt-al></p>
+      <div class="blatt__aktion">
+        <button type="button" class="knopf" data-bestellen="baklava" data-blatt-kilo hidden><span data-i18n="blatt.kilo">Baklava pro Kilo vorbestellen</span></button>
+        <a class="knopf knopf--hohl" href="#karte" data-blatt-karte data-i18n="blatt.karte">In der Karte zeigen</a>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="zu blatt__zu" data-dialog-zu aria-label="Schließen" data-i18n-attr="aria-label:nav.close"><span aria-hidden="true"></span></button>
 </dialog>
+
 <div class="vorhang" aria-hidden="true" data-vorhang><div class="vorhang__tuch"><span class="vorhang__kopf"></span></div></div>
 
-<script src="assets/vendor/gsap.min.js?v=e34e7506" defer></script>
-<script src="assets/vendor/ScrollTrigger.min.js?v=e34e7506" defer></script>
-<script src="assets/vendor/lenis.min.js?v=e34e7506" defer></script>
-<script src="assets/scenes/stage.js?v=e34e7506" defer></script>
-<script src="assets/js/daten.js?v=e34e7506" defer></script>
-<script src="assets/js/app.js?v=e34e7506" defer></script>
-<script src="assets/js/buehne.js?v=e34e7506" defer></script>
-<script src="assets/js/szenen.js?v=e34e7506" defer></script>
+<script src="assets/vendor/gsap.min.js?v=8d522487" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=8d522487" defer></script>
+<script src="assets/vendor/lenis.min.js?v=8d522487" defer></script>
+<script src="assets/scenes/stage.js?v=8d522487" defer></script>
+<script src="assets/js/daten.js?v=8d522487" defer></script>
+<script src="assets/js/app.js?v=8d522487" defer></script>
+<script src="assets/js/buehne.js?v=8d522487" defer></script>
+<script src="assets/js/szenen.js?v=8d522487" defer></script>
 </body>
 </html>

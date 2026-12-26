@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" href="../assets/img/marke/favicon-180.png">
 <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="../assets/img/sorten/schokolade-gross-1000.webp" imagesrcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" imagesizes="(max-width: 767px) 86vw, 44vw" fetchpriority="high">
-<link rel="stylesheet" href="../assets/scenes/stage.css?v=e34e7506">
-<link rel="stylesheet" href="../assets/css/site.css?v=e34e7506">
+<link rel="preload" as="image" href="../assets/img/sorten/schokolade-gross-1000.webp" imagesrcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-800.webp 800w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" imagesizes="(max-width: 1023px) and (orientation: portrait) 88vw, 42vw" fetchpriority="high">
+<link rel="stylesheet" href="../assets/scenes/stage.css?v=8d522487">
+<link rel="stylesheet" href="../assets/css/site.css?v=8d522487">
 <script>(function(h){h.classList.replace('no-js','js');try{if(sessionStorage.getItem('hy-vorhang')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('is-kommend')}sessionStorage.removeItem('hy-vorhang')}catch(e){}})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Helvacı Yakub Efendi Frankfurt","servesCuisine":"Turkish","priceRange":"€","acceptsReservations":true,"hasMenu":"https://oezcelik42.github.io/Speisekarte/","currenciesAccepted":"EUR","telephone":"+49 69 24705637","email":"info@goeren-gmbh.de","address":{"@type":"PostalAddress","streetAddress":"Europa-Allee 6, Skyline Plaza, Erdgeschoss","postalCode":"60327","addressLocality":"Frankfurt am Main","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"13:30","closes":"19:00"}],"sameAs":["https://www.instagram.com/helvaciyakub.frankfurt/"]}
@@ -44,160 +44,149 @@
   <button type="button" class="kopf__menu" aria-haspopup="dialog" aria-controls="vollmenue" data-menu-auf><span class="kopf__menu-text" data-i18n="nav.menu">Menü</span><span class="kopf__striche" aria-hidden="true"></span></button>
 </header>
 
+<div class="dock" data-dock>
+  <button type="button" class="dock__menu" aria-haspopup="dialog" aria-controls="vollmenue" data-menu-auf><span class="kopf__striche" aria-hidden="true"></span><span data-i18n="nav.menu">Menü</span></button>
+  <button type="button" class="dock__bestellen" data-bestellen><span data-i18n="nav.bestellen">Vorbestellen</span> <span class="knopf__zahl" data-anzahl></span></button>
+</div>
+
 <main id="inhalt">
-<section class="buehne buehne--sorte" id="start" data-buehne data-seite data-sorte="schokolade" data-groesse="gross" data-eis="mit" aria-labelledby="titel">
-  <canvas class="buehne__zutaten" data-zutaten aria-hidden="true"></canvas>
+<section class="buehne buehne--theke buehne--sorte" id="start" data-buehne data-seite data-sorte="schokolade" data-groesse="gross" data-eis="mit" aria-labelledby="titel">
+  <div class="buehne__wand" aria-hidden="true">
+    <canvas class="buehne__zutaten" data-zutaten></canvas>
+  </div>
+  <div class="buehne__theke brett" aria-hidden="true"></div>
+
+  <h1 class="buehne__titel" id="titel"><span class="zeile" data-passend style="--em-h: 5.115; --em-q: 4.615" data-i18n="s.schokolade.name">Schokolade</span></h1>
+
   <div class="buehne__becher" data-becherfeld>
-    <canvas class="buehne__dampf" data-dampf aria-hidden="true"></canvas>
-    <div class="becher" data-becher>
-      <img class="becher__bild" data-src="../assets/img/sorten/schokolade-klein-1000.webp" data-srcset="../assets/img/sorten/schokolade-klein-560.webp 560w, ../assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="(max-width: 767px) 86vw, 44vw" width="1000" height="755" alt="Becher Schokolade, dunkle Helva" data-i18n-attr="alt:s.schokolade.becher" data-groesse="klein" data-sorte="schokolade" aria-hidden="true" decoding="async">
-      <img class="becher__bild is-aktiv" src="../assets/img/sorten/schokolade-gross-1000.webp" srcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 767px) 86vw, 44vw" width="1000" height="933" alt="Becher Schokolade, dunkle Helva" data-i18n-attr="alt:s.schokolade.becher" data-groesse="gross" data-sorte="schokolade" decoding="async" fetchpriority="high">
-    </div>
+    <img class="becher__bild" data-src="../assets/img/sorten/schokolade-klein-1000.webp" data-srcset="../assets/img/sorten/schokolade-klein-560.webp 560w, ../assets/img/sorten/schokolade-klein-800.webp 800w, ../assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="(max-width: 1023px) and (orientation: portrait) 88vw, 42vw" width="1000" height="755" alt="Becher Schokolade, dunkle Helva" data-i18n-attr="alt:s.schokolade.becher" data-groesse="klein" data-sorte="schokolade" aria-hidden="true" decoding="async">
+    <img class="becher__bild is-aktiv" src="../assets/img/sorten/schokolade-gross-1000.webp" srcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-800.webp 800w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 1023px) and (orientation: portrait) 88vw, 42vw" width="1000" height="933" alt="Becher Schokolade, dunkle Helva" data-i18n-attr="alt:s.schokolade.becher" data-groesse="gross" data-sorte="schokolade" decoding="async" fetchpriority="high">
   </div>
+  <canvas class="buehne__dampf" data-dampf aria-hidden="true"></canvas>
 
-  <h1 class="buehne__titel buehne__titel--sorte" id="titel"><span class="zeile zeile--1" data-i18n="s.schokolade.name">Schokolade</span></h1>
-
-  <div class="buehne__text">
-    <p class="buehne__satz" data-i18n="s.schokolade.info">Mit Schokolade – dunkel, intensiv und herrlich zum kalten Maraş-Eis.</p>
-    <div class="buehne__aktion">
-      <button type="button" class="knopf knopf--gross" data-bestellen="schokolade"><span data-i18n="nav.bestellen">Vorbestellen</span><output class="knopf__preis" data-preis><span data-p="8,00">8,00&nbsp;€</span></output></button>
-      <a class="buehne__zurueck" href="../index.html#sorten" data-wechsel><span data-i18n="sorte.zurueck">Alle Sorten</span></a>
-    </div>
-  </div>
-
+  <p class="buehne__satz" data-i18n="s.schokolade.info">Mit Schokolade – dunkel, intensiv und herrlich zum kalten Maraş-Eis.</p>
   <div class="buehne__wahl" role="group" aria-labelledby="waehler-h" data-waehler>
     <h2 class="sr" id="waehler-h" data-i18n="hero.picker">Deinen Becher wählen</h2>
-      <fieldset class="segment">
-        <legend class="sr" data-i18n="hero.groesse">Größe</legend>
-        <label><input type="radio" name="b-groesse" value="klein"><span data-i18n="klein">Klein</span></label>
-        <label><input type="radio" name="b-groesse" value="gross" checked><span data-i18n="gross">Groß</span></label>
-      </fieldset>
-      <fieldset class="segment">
-        <legend class="sr" data-i18n="hero.eiswahl">Eis</legend>
-        <label><input type="radio" name="b-eis" value="mit" checked><span data-i18n="mit">Mit Eis</span></label>
-        <label><input type="radio" name="b-eis" value="ohne"><span data-i18n="ohne">Ohne Eis</span></label>
-      </fieldset>
-      <p class="waehler__preis"><span class="sr" data-i18n="hero.preis">Preis</span> <output data-preis><span data-p="8,00">8,00&nbsp;€</span></output></p>
+    <fieldset class="segment">
+      <legend class="sr" data-i18n="hero.groesse">Größe</legend>
+      <label><input type="radio" name="b-groesse" value="klein"><span data-i18n="klein">Klein</span></label>
+      <label><input type="radio" name="b-groesse" value="gross" checked><span data-i18n="gross">Groß</span></label>
+    </fieldset>
+    <fieldset class="segment">
+      <legend class="sr" data-i18n="hero.eiswahl">Eis</legend>
+      <label><input type="radio" name="b-eis" value="mit" checked><span data-i18n="mit">Mit Eis</span></label>
+      <label><input type="radio" name="b-eis" value="ohne"><span data-i18n="ohne">Ohne Eis</span></label>
+    </fieldset>
+  </div>
+  <div class="buehne__aktion">
+    <button type="button" class="knopf knopf--gross" data-bestellen="schokolade"><span data-i18n="nav.bestellen">Vorbestellen</span><output class="knopf__preis" data-preis><span data-p="8,00">8,00&nbsp;€</span></output></button>
+    <a class="buehne__zurueck" href="../index.html#sorten" data-wechsel><span data-i18n="sorte.zurueck">Alle Sorten</span></a>
   </div>
 </section>
 
-<section class="fakten" data-ton aria-labelledby="fakten-h" data-sorte="schokolade">
-  <h2 class="kopfzeile" id="fakten-h" data-i18n="sorte.blick">Auf einen Blick</h2>
-  <dl class="fakten__liste">
-    <div class="fakt" data-reveal><dt><span data-i18n="klein">Klein</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="5,50">5,50&nbsp;€</span></dd></div>
-    <div class="fakt" data-reveal><dt><span data-i18n="gross">Groß</span> <span data-i18n="bon.mit">mit Eis</span></dt><dd><span data-p="8,00">8,00&nbsp;€</span></dd></div>
-    <div class="fakt" data-reveal><dt data-i18n="sorte.ab">ohne Eis ab</dt><dd><span data-p="6,50">6,50&nbsp;€</span></dd></div>
-    <div class="fakt" data-reveal><dt data-i18n="allergene">Allergene</dt><dd>A, F, G</dd></div>
+<section class="fakten" data-ton aria-labelledby="fakten-h">
+  <h2 class="fakten__h" id="fakten-h" data-passend style="--em-h: 6.844; --em-q: 5.966" data-i18n="sorte.blick">Auf einen Blick</h2>
+  <dl class="fakten__reihe">
+    <div class="fakt fakt--klein">
+      <dt><span class="fakt__becher"><img class="" src="../assets/img/sorten/schokolade-klein-1000.webp" srcset="../assets/img/sorten/schokolade-klein-560.webp 560w, ../assets/img/sorten/schokolade-klein-800.webp 800w, ../assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="(max-width: 767px) 46vw, 26vw" width="1000" height="755" alt="" loading="lazy" decoding="async"></span><span class="fakt__name" data-i18n="klein">Klein</span></dt>
+      <dd><span data-i18n="bon.mit">mit Eis</span> <strong><span data-p="5,50">5,50&nbsp;€</span></strong></dd>
+      <dd><span data-i18n="bon.ohne">ohne Eis</span> <strong><span data-p="6,50">6,50&nbsp;€</span></strong></dd>
+    </div>
+    <div class="fakt fakt--gross">
+      <dt><span class="fakt__becher"><img class="" src="../assets/img/sorten/schokolade-gross-1000.webp" srcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-800.webp 800w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 767px) 46vw, 26vw" width="1000" height="933" alt="" loading="lazy" decoding="async"></span><span class="fakt__name" data-i18n="gross">Groß</span></dt>
+      <dd><span data-i18n="bon.mit">mit Eis</span> <strong><span data-p="8,00">8,00&nbsp;€</span></strong></dd>
+      <dd><span data-i18n="bon.ohne">ohne Eis</span> <strong><span data-p="9,50">9,50&nbsp;€</span></strong></dd>
+    </div>
   </dl>
-  <svg class="tropfen tropfen--unten tropfen--fakten" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path class="tropfen__rand" d="M0 0H1440V34C1380 30 1320 40 1260 36S1140 26 1080 34 960 42 900 36 780 26 720 32 600 42 540 36 420 26 360 34 240 42 180 36 60 28 0 34Z"/>
-  <path class="tropfen__tropf" style="--h:92" d="M53.0 0 C53.0 50.6 53.0 75.0 70 92 C87.0 75.0 87.0 50.6 87.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:58" d="M202.0 0 C202.0 31.900000000000002 202.0 45.0 215 58 C228.0 45.0 228.0 31.900000000000002 228.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:128" d="M310.0 0 C310.0 70.4 310.0 108.0 330 128 C350.0 108.0 350.0 70.4 350.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:70" d="M491.0 0 C491.0 38.5 491.0 56.0 505 70 C519.0 56.0 519.0 38.5 519.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:150" d="M617.0 0 C617.0 82.5 617.0 127.0 640 150 C663.0 127.0 663.0 82.5 663.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:82" d="M785.0 0 C785.0 45.1 785.0 67.0 800 82 C815.0 67.0 815.0 45.1 815.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:116" d="M916.0 0 C916.0 63.800000000000004 916.0 97.0 935 116 C954.0 97.0 954.0 63.800000000000004 954.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:60" d="M1077.0 0 C1077.0 33.0 1077.0 47.0 1090 60 C1103.0 47.0 1103.0 33.0 1103.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:136" d="M1194.0 0 C1194.0 74.80000000000001 1194.0 115.0 1215 136 C1236.0 115.0 1236.0 74.80000000000001 1236.0 0Z"/>
-  <path class="tropfen__tropf" style="--h:76" d="M1335.0 0 C1335.0 41.800000000000004 1335.0 61.0 1350 76 C1365.0 61.0 1365.0 41.800000000000004 1365.0 0Z"/>
-</svg>
+  <p class="fakten__al"><span data-i18n="s.schokolade.al">Enthält Gluten, Soja und Milch.</span> <span data-i18n="ui.allergie">Fragen zu Allergenen? Wir helfen dir gern an der Theke.</span></p>
 </section>
 
 <section class="drin" data-ton aria-labelledby="drin-h">
+  <figure class="drin__bild"><img src="../assets/img/foto/sorte-schokolade-1200.webp" srcset="../assets/img/foto/sorte-schokolade-700.webp 700w, ../assets/img/foto/sorte-schokolade-1200.webp 1200w" sizes="(max-width: 767px) 100vw, 50vw" width="1200" height="1500" alt="Kleiner Becher Schokolade von oben auf Marmor" data-i18n-attr="alt:s.schokolade.foto" loading="lazy" decoding="async"></figure>
   <div class="drin__text">
-    <h2 class="kopfzeile" id="drin-h" data-i18n="sorte.drin">Was drin ist</h2>
-    <p class="drin__lead"><span data-i18n="s.schokolade.al">Enthält Gluten, Soja und Milch.</span> <span data-i18n="ui.allergie">Fragen zu Allergenen? Wir helfen dir gern an der Theke.</span></p>
-    <h3 class="drin__h" data-i18n="good.0.n">Was ist Helva?</h3>
+    <h2 class="drin__h" id="drin-h" data-i18n="sorte.drin">Was drin ist</h2>
+    <h3 class="drin__h3" data-i18n="good.0.n">Was ist Helva?</h3>
     <p data-i18n="good.0.i">Grieß wird langsam in Butter goldbraun geröstet und dann mit Zuckersirup oder Milch gegart. Heraus kommt eine warme, lockere Süßspeise – in der Türkei ein Klassiker zu jedem Anlass.</p>
-    <h3 class="drin__h" data-i18n="good.1.n">Was ist Maraş-Eis?</h3>
+    <h3 class="drin__h3" data-i18n="good.1.n">Was ist Maraş-Eis?</h3>
     <p data-i18n="good.1.i">Traditionelles Eis aus Kahramanmaraş. Salep (Orchideenmehl) und Mastix machen es dicht und elastisch, deshalb schmilzt es langsamer. Zur warmen Helva ein herrlicher Kontrast aus heiß und kalt.</p>
   </div>
-  <figure class="drin__bild" data-reveal><img src="../assets/img/foto/sorte-schokolade-1200.webp" srcset="../assets/img/foto/sorte-schokolade-700.webp 700w, ../assets/img/foto/sorte-schokolade-1200.webp 1200w" sizes="(max-width: 767px) 92vw, 44vw" width="1200" height="1500" alt="Kleiner Becher Schokolade von oben auf Marmor" data-i18n-attr="alt:s.schokolade.foto" loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="weitere" data-ton aria-labelledby="weitere-h">
-  <h2 class="kopfzeile" id="weitere-h" data-i18n="sorte.weitere">Die anderen Sorten</h2>
+  <h2 class="weitere__h" id="weitere-h" data-i18n="sorte.weitere">Die anderen Sorten</h2>
   <ul class="weitere__liste">
-    <li class="weitere__karte" style="--sk:#E3A43F" data-sorte="original">
-      <a href="original.html" data-wechsel class="weitere__link sk__karte--ink">
-        <img class="weitere__oben" src="../assets/img/sorten/original-oben-640.webp" srcset="../assets/img/sorten/original-oben-240.webp 240w, ../assets/img/sorten/original-oben-400.webp 400w, ../assets/img/sorten/original-oben-640.webp 640w, ../assets/img/sorten/original-oben-1200.webp 1200w" sizes="(max-width: 767px) 40vw, 14vw" width="1200" height="1200" alt="Original von oben: goldbraune Helva mit Löffelrillen" data-i18n-attr="alt:s.original.oben" loading="lazy" decoding="async">
+    <li class="weitere__karte weitere__karte--ink" style="--sk:#E3A43F" data-sorte="original">
+      <a href="original.html" data-wechsel class="weitere__link">
         <span class="weitere__name" data-i18n="s.original.name">Original</span>
         <span class="weitere__preis"><span data-i18n="klein">Klein</span> <span data-p="5,00">5,00&nbsp;€</span></span>
+        <img class="weitere__oben" src="../assets/img/sorten/original-oben-640.webp" srcset="../assets/img/sorten/original-oben-240.webp 240w, ../assets/img/sorten/original-oben-400.webp 400w, ../assets/img/sorten/original-oben-640.webp 640w, ../assets/img/sorten/original-oben-880.webp 880w, ../assets/img/sorten/original-oben-1200.webp 1200w" sizes="(max-width: 767px) 46vw, 24vw" width="1200" height="1200" alt="Original von oben: goldbraune Helva mit Löffelrillen" data-i18n-attr="alt:s.original.oben" loading="lazy" decoding="async">
       </a>
     </li>
-    <li class="weitere__karte" style="--sk:#A6BE4C" data-sorte="pistazie">
-      <a href="pistazie.html" data-wechsel class="weitere__link sk__karte--ink">
-        <img class="weitere__oben" src="../assets/img/sorten/pistazie-oben-640.webp" srcset="../assets/img/sorten/pistazie-oben-240.webp 240w, ../assets/img/sorten/pistazie-oben-400.webp 400w, ../assets/img/sorten/pistazie-oben-640.webp 640w, ../assets/img/sorten/pistazie-oben-1200.webp 1200w" sizes="(max-width: 767px) 40vw, 14vw" width="1200" height="1200" alt="Pistazie von oben: grüne Helva unter gemahlener Pistazie" data-i18n-attr="alt:s.pistazie.oben" loading="lazy" decoding="async">
+    <li class="weitere__karte weitere__karte--ink" style="--sk:#A6BE4C" data-sorte="pistazie">
+      <a href="pistazie.html" data-wechsel class="weitere__link">
         <span class="weitere__name" data-i18n="s.pistazie.name">Pistazie</span>
         <span class="weitere__preis"><span data-i18n="klein">Klein</span> <span data-p="6,90">6,90&nbsp;€</span></span>
+        <img class="weitere__oben" src="../assets/img/sorten/pistazie-oben-640.webp" srcset="../assets/img/sorten/pistazie-oben-240.webp 240w, ../assets/img/sorten/pistazie-oben-400.webp 400w, ../assets/img/sorten/pistazie-oben-640.webp 640w, ../assets/img/sorten/pistazie-oben-880.webp 880w, ../assets/img/sorten/pistazie-oben-1200.webp 1200w" sizes="(max-width: 767px) 46vw, 24vw" width="1200" height="1200" alt="Pistazie von oben: grüne Helva unter gemahlener Pistazie" data-i18n-attr="alt:s.pistazie.oben" loading="lazy" decoding="async">
       </a>
     </li>
-    <li class="weitere__karte" style="--sk:#8B3A17" data-sorte="lotus">
-      <a href="lotus.html" data-wechsel class="weitere__link sk__karte--creme">
-        <img class="weitere__oben" src="../assets/img/sorten/lotus-oben-640.webp" srcset="../assets/img/sorten/lotus-oben-240.webp 240w, ../assets/img/sorten/lotus-oben-400.webp 400w, ../assets/img/sorten/lotus-oben-640.webp 640w, ../assets/img/sorten/lotus-oben-1200.webp 1200w" sizes="(max-width: 767px) 40vw, 14vw" width="1200" height="1200" alt="Lotus von oben: Helva unter Bröseln vom Karamellkeks" data-i18n-attr="alt:s.lotus.oben" loading="lazy" decoding="async">
+    <li class="weitere__karte weitere__karte--creme" style="--sk:#8B3A17" data-sorte="lotus">
+      <a href="lotus.html" data-wechsel class="weitere__link">
         <span class="weitere__name" data-i18n="s.lotus.name">Lotus</span>
         <span class="weitere__preis"><span data-i18n="klein">Klein</span> <span data-p="5,50">5,50&nbsp;€</span></span>
+        <img class="weitere__oben" src="../assets/img/sorten/lotus-oben-640.webp" srcset="../assets/img/sorten/lotus-oben-240.webp 240w, ../assets/img/sorten/lotus-oben-400.webp 400w, ../assets/img/sorten/lotus-oben-640.webp 640w, ../assets/img/sorten/lotus-oben-880.webp 880w, ../assets/img/sorten/lotus-oben-1200.webp 1200w" sizes="(max-width: 767px) 46vw, 24vw" width="1200" height="1200" alt="Lotus von oben: Helva unter Bröseln vom Karamellkeks" data-i18n-attr="alt:s.lotus.oben" loading="lazy" decoding="async">
       </a>
     </li>
-    <li class="weitere__karte" style="--sk:#F1DEB2" data-sorte="weisse-schokolade">
-      <a href="weisse-schokolade.html" data-wechsel class="weitere__link sk__karte--ink">
-        <img class="weitere__oben" src="../assets/img/sorten/weisse-schokolade-oben-640.webp" srcset="../assets/img/sorten/weisse-schokolade-oben-240.webp 240w, ../assets/img/sorten/weisse-schokolade-oben-400.webp 400w, ../assets/img/sorten/weisse-schokolade-oben-640.webp 640w, ../assets/img/sorten/weisse-schokolade-oben-1200.webp 1200w" sizes="(max-width: 767px) 40vw, 14vw" width="1200" height="1200" alt="Weiße Schokolade von oben: helle Helva mit Mandelstücken" data-i18n-attr="alt:s.weisse-schokolade.oben" loading="lazy" decoding="async">
+    <li class="weitere__karte weitere__karte--ink" style="--sk:#F1DEB2" data-sorte="weisse-schokolade">
+      <a href="weisse-schokolade.html" data-wechsel class="weitere__link">
         <span class="weitere__name" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</span>
         <span class="weitere__preis"><span data-i18n="klein">Klein</span> <span data-p="5,50">5,50&nbsp;€</span></span>
+        <img class="weitere__oben" src="../assets/img/sorten/weisse-schokolade-oben-640.webp" srcset="../assets/img/sorten/weisse-schokolade-oben-240.webp 240w, ../assets/img/sorten/weisse-schokolade-oben-400.webp 400w, ../assets/img/sorten/weisse-schokolade-oben-640.webp 640w, ../assets/img/sorten/weisse-schokolade-oben-880.webp 880w, ../assets/img/sorten/weisse-schokolade-oben-1200.webp 1200w" sizes="(max-width: 767px) 46vw, 24vw" width="1200" height="1200" alt="Weiße Schokolade von oben: helle Helva mit Mandelstücken" data-i18n-attr="alt:s.weisse-schokolade.oben" loading="lazy" decoding="async">
       </a>
     </li>
-    <li class="weitere__karte" style="--sk:#E3A43F" data-sorte="mix">
-      <a href="mix.html" data-wechsel class="weitere__link sk__karte--ink">
-        <img class="weitere__oben" src="../assets/img/sorten/mix-oben-640.webp" srcset="../assets/img/sorten/mix-oben-240.webp 240w, ../assets/img/sorten/mix-oben-400.webp 400w, ../assets/img/sorten/mix-oben-640.webp 640w, ../assets/img/sorten/mix-oben-1200.webp 1200w" sizes="(max-width: 767px) 40vw, 14vw" width="1200" height="1200" alt="Mix von oben: links Original, rechts Pistazie" data-i18n-attr="alt:s.mix.oben" loading="lazy" decoding="async">
+    <li class="weitere__karte weitere__karte--ink" style="--sk:#E3A43F" data-sorte="mix">
+      <a href="mix.html" data-wechsel class="weitere__link">
         <span class="weitere__name" data-i18n="s.mix.name">Mix</span>
         <span class="weitere__preis"><span data-i18n="klein">Klein</span> <span data-p="6,00">6,00&nbsp;€</span></span>
+        <img class="weitere__oben" src="../assets/img/sorten/mix-oben-640.webp" srcset="../assets/img/sorten/mix-oben-240.webp 240w, ../assets/img/sorten/mix-oben-400.webp 400w, ../assets/img/sorten/mix-oben-640.webp 640w, ../assets/img/sorten/mix-oben-880.webp 880w, ../assets/img/sorten/mix-oben-1200.webp 1200w" sizes="(max-width: 767px) 46vw, 24vw" width="1200" height="1200" alt="Mix von oben: links Original, rechts Pistazie" data-i18n-attr="alt:s.mix.oben" loading="lazy" decoding="async">
       </a>
     </li>
   </ul>
 </section>
 
-<div class="band-rahmen">
-  <a class="band" data-ton href="#bestellung" data-bestellen="schokolade">
-    <span class="band__satz" data-i18n="band.satz">Vorbestellen und im Skyline Plaza abholen, ohne zu warten.</span>
-    <svg class="band__pfeil" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
-    <span class="band__wort"><span data-i18n="band.wort">bestellen</span><img class="band__becher" src="../assets/img/sorten/schokolade-gross-1000.webp" srcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 767px) 32vw, 25vw" width="1000" height="933" alt="" loading="lazy" decoding="async"></span>
-  </a>
-</div>
+<a class="band" data-ton href="#bestellung" data-bestellen="schokolade">
+  <span class="band__satz" data-i18n="band.satz">Vorbestellen und im Skyline Plaza abholen, ohne zu warten.</span>
+  <svg class="band__pfeil" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 34 34 14M17 14h17v17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/></svg>
+  <span class="band__wort"><span data-i18n="band.wort">bestellen</span><img class="band__becher" src="../assets/img/sorten/schokolade-gross-1000.webp" srcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-800.webp 800w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="(max-width: 767px) 32vw, 25vw" width="1000" height="933" alt="" loading="lazy" decoding="async"></span>
+</a>
 </main>
 
-<footer class="fuss" id="kontakt" data-ton>
-  <figure class="fuss__bild">
-    <img src="../assets/img/foto/fuss-1400.webp" srcset="../assets/img/foto/fuss-800.webp 800w, ../assets/img/foto/fuss-1400.webp 1400w" sizes="(max-width: 767px) 100vw, 50vw" width="1281" height="1601" alt="Pistazien-Helva von oben auf einem Holzbrett mit Ornament, daneben Nüsse und ein Löffel" data-i18n-attr="alt:fuss.foto" loading="lazy" decoding="async">
-  </figure>
-  <div class="fuss__feld">
-    <a class="fuss__marke" href="../index.html" aria-label="Startseite Helvacı Yakub Efendi" data-i18n-attr="aria-label:nav.home" data-wechsel><span class="logo" aria-hidden="true"></span></a>
-    <nav class="fuss__menu" aria-label="Navigation unten" data-i18n-attr="aria-label:nav.fuss">
-      <a href="../index.html#sorten" data-wechsel><span data-i18n="nav.sorten">Sorten</span></a>
-      <a href="../index.html#karte" data-wechsel><span data-i18n="nav.karte">Speisekarte</span></a>
-      <a href="#bestellung" data-bestellen><span data-i18n="nav.bestellen">Vorbestellen</span></a>
-      <a href="../index.html#feiern" data-wechsel><span data-i18n="nav.catering">Catering</span></a>
-      <a href="../index.html#geschichte" data-wechsel><span data-i18n="nav.geschichte">Geschichte</span></a>
-      <a href="../index.html#besuch" data-wechsel><span data-i18n="nav.besuch">Besuch</span></a>
-      <a href="../index.html#franchise" data-wechsel><span data-i18n="nav.franchise">Franchise</span></a>
-    </nav>
-    <div class="fuss__infos">
-      <div>
-        <h2 class="fuss__h" data-i18n="fuss.kontakt">Kontakt</h2>
-        <p><a href="tel:+496924705637">069 24705637</a><br><a href="mailto:info@goeren-gmbh.de">info@goeren-gmbh.de</a></p>
-      </div>
-      <div>
-        <h2 class="fuss__h" data-i18n="fuss.folgen">Instagram</h2>
-        <p><a href="https://www.instagram.com/helvaciyakub.frankfurt/" rel="noopener">@helvaciyakub.frankfurt</a><br><span data-i18n="fuss.liefer">Auch bei Lieferando und Wolt</span></p>
-      </div>
-      <div class="sprache fuss__sprache" role="group" aria-label="Sprache" data-i18n-attr="aria-label:nav.lang">
+<footer class="fuss brett" id="kontakt" data-ton>
+  <a class="fuss__marke" href="../index.html" aria-label="Startseite Helvacı Yakub Efendi" data-i18n-attr="aria-label:nav.home" data-wechsel><span class="logo" aria-hidden="true"></span></a>
+  <nav class="fuss__menu" aria-label="Navigation unten" data-i18n-attr="aria-label:nav.fuss">
+    <a href="../index.html#sorten" data-wechsel><span data-i18n="nav.sorten">Sorten</span></a>
+    <a href="../index.html#karte" data-wechsel><span data-i18n="nav.karte">Speisekarte</span></a>
+    <a href="#bestellung" data-bestellen><span data-i18n="nav.bestellen">Vorbestellen</span></a>
+    <a href="../index.html#feiern" data-wechsel><span data-i18n="nav.catering">Catering</span></a>
+    <a href="../index.html#geschichte" data-wechsel><span data-i18n="nav.geschichte">Geschichte</span></a>
+    <a href="../index.html#besuch" data-wechsel><span data-i18n="nav.besuch">Besuch</span></a>
+    <a href="../index.html#franchise" data-wechsel><span data-i18n="nav.franchise">Franchise</span></a>
+  </nav>
+  <div class="fuss__infos">
+    <div>
+      <h2 class="fuss__h" data-i18n="fuss.kontakt">Kontakt</h2>
+      <p><a href="tel:+496924705637">069 24705637</a><br><a href="mailto:info@goeren-gmbh.de">info@goeren-gmbh.de</a></p>
+    </div>
+    <div>
+      <h2 class="fuss__h" data-i18n="fuss.folgen">Instagram</h2>
+      <p><a href="https://www.instagram.com/helvaciyakub.frankfurt/" rel="noopener">@helvaciyakub.frankfurt</a><br><span data-i18n="fuss.liefer">Auch bei Lieferando und Wolt</span></p>
+    </div>
+    <div class="sprache fuss__sprache" role="group" aria-label="Sprache" data-i18n-attr="aria-label:nav.lang">
   <button type="button" lang="de" data-lang="de" aria-pressed="true">DE</button>
   <button type="button" lang="tr" data-lang="tr" aria-pressed="false">TR</button>
   <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
 </div>
-    </div>
-    <p class="fuss__recht">© 2026 Gören GmbH · Skyline Plaza, Europa-Allee 6, 60327 Frankfurt am Main · <a href="../impressum.html"><span data-i18n="fuss.impressum">Impressum</span></a> · <a href="../datenschutz.html"><span data-i18n="fuss.datenschutz">Datenschutz</span></a></p>
   </div>
+  <p class="fuss__recht">© 2026 Gören GmbH · Skyline Plaza, Europa-Allee 6, 60327 Frankfurt am Main · <a href="../impressum.html"><span data-i18n="fuss.impressum">Impressum</span></a> · <a href="../datenschutz.html"><span data-i18n="fuss.datenschutz">Datenschutz</span></a></p>
 </footer>
 
 <dialog class="vollmenue" id="vollmenue" aria-label="Menü" data-i18n-attr="aria-label:nav.menu">
@@ -233,21 +222,39 @@
   </div>
 </dialog>
 
-<dialog class="bestellung" id="bestellung" aria-labelledby="best-h">
+<dialog class="bestellung" id="bestellung" data-bilder="../assets/img/" aria-labelledby="best-h">
   <form class="bestellung__form" method="dialog" novalidate data-bestellform>
     <div class="bestellung__kopf">
       <h2 id="best-h" class="bestellung__h" data-i18n="best.h">Vorbestellen</h2>
       <button type="button" class="zu" data-dialog-zu aria-label="Schließen" data-i18n-attr="aria-label:nav.close"><span aria-hidden="true"></span></button>
     </div>
-    <p class="bestellung__intro" data-i18n="best.intro">Wähle aus, wann du abholst, und schick uns die Bestellung per E-Mail. Bezahlt wird beim Abholen.</p>
+    <p class="bestellung__intro" data-i18n="best.intro">Wähle aus, wann du abholst, und schick uns die Bestellung per E-⁠Mail. Bezahlt wird beim Abholen.</p>
 
     <fieldset class="best-wahl">
-      <legend data-i18n="best.helva">Helva im Becher</legend>
+      <legend class="sr" data-i18n="best.helva">Helva im Becher</legend>
+      <fieldset class="best-theke" data-w-theke data-groesse="gross" style="--wand:#E3A43F"><legend class="sr" data-i18n="hero.sorte">Sorte</legend>
+        <div class="best-theke__reihe" data-w-reihe>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="original" checked>
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="../assets/img/sorten/original-gross-1000.webp" srcset="../assets/img/sorten/original-gross-560.webp 560w, ../assets/img/sorten/original-gross-800.webp 800w, ../assets/img/sorten/original-gross-1000.webp 1000w" sizes="110px" width="1000" height="938" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="../assets/img/sorten/original-klein-1000.webp" srcset="../assets/img/sorten/original-klein-560.webp 560w, ../assets/img/sorten/original-klein-800.webp 800w, ../assets/img/sorten/original-klein-1000.webp 1000w" sizes="110px" width="1000" height="781" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.original.name">Original</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="pistazie">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="../assets/img/sorten/pistazie-gross-1000.webp" srcset="../assets/img/sorten/pistazie-gross-560.webp 560w, ../assets/img/sorten/pistazie-gross-800.webp 800w, ../assets/img/sorten/pistazie-gross-1000.webp 1000w" sizes="110px" width="1000" height="971" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="../assets/img/sorten/pistazie-klein-1000.webp" srcset="../assets/img/sorten/pistazie-klein-560.webp 560w, ../assets/img/sorten/pistazie-klein-800.webp 800w, ../assets/img/sorten/pistazie-klein-1000.webp 1000w" sizes="110px" width="1000" height="812" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.pistazie.name">Pistazie</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="lotus">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="../assets/img/sorten/lotus-gross-1000.webp" srcset="../assets/img/sorten/lotus-gross-560.webp 560w, ../assets/img/sorten/lotus-gross-800.webp 800w, ../assets/img/sorten/lotus-gross-1000.webp 1000w" sizes="110px" width="1000" height="971" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="../assets/img/sorten/lotus-klein-1000.webp" srcset="../assets/img/sorten/lotus-klein-560.webp 560w, ../assets/img/sorten/lotus-klein-800.webp 800w, ../assets/img/sorten/lotus-klein-1000.webp 1000w" sizes="110px" width="1000" height="812" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.lotus.name">Lotus</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="weisse-schokolade">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="../assets/img/sorten/weisse-schokolade-gross-1000.webp" srcset="../assets/img/sorten/weisse-schokolade-gross-560.webp 560w, ../assets/img/sorten/weisse-schokolade-gross-800.webp 800w, ../assets/img/sorten/weisse-schokolade-gross-1000.webp 1000w" sizes="110px" width="1000" height="933" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="../assets/img/sorten/weisse-schokolade-klein-1000.webp" srcset="../assets/img/sorten/weisse-schokolade-klein-560.webp 560w, ../assets/img/sorten/weisse-schokolade-klein-800.webp 800w, ../assets/img/sorten/weisse-schokolade-klein-1000.webp 1000w" sizes="110px" width="1000" height="755" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="schokolade">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="../assets/img/sorten/schokolade-gross-1000.webp" srcset="../assets/img/sorten/schokolade-gross-560.webp 560w, ../assets/img/sorten/schokolade-gross-800.webp 800w, ../assets/img/sorten/schokolade-gross-1000.webp 1000w" sizes="110px" width="1000" height="933" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="../assets/img/sorten/schokolade-klein-1000.webp" srcset="../assets/img/sorten/schokolade-klein-560.webp 560w, ../assets/img/sorten/schokolade-klein-800.webp 800w, ../assets/img/sorten/schokolade-klein-1000.webp 1000w" sizes="110px" width="1000" height="755" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.schokolade.name">Schokolade</span></label>
+          <label class="best-platz"><input type="radio" name="w-sorte" value="mix">
+            <span class="best-platz__becher" aria-hidden="true"><img class="" src="../assets/img/sorten/mix-gross-1000.webp" srcset="../assets/img/sorten/mix-gross-560.webp 560w, ../assets/img/sorten/mix-gross-800.webp 800w, ../assets/img/sorten/mix-gross-1000.webp 1000w" sizes="110px" width="1000" height="938" alt="" data-groesse="gross" loading="lazy" decoding="async"><img class="" src="../assets/img/sorten/mix-klein-1000.webp" srcset="../assets/img/sorten/mix-klein-560.webp 560w, ../assets/img/sorten/mix-klein-800.webp 800w, ../assets/img/sorten/mix-klein-1000.webp 1000w" sizes="110px" width="1000" height="796" alt="" data-groesse="klein" loading="lazy" decoding="async"></span>
+            <span class="best-platz__name" data-i18n="s.mix.name">Mix</span></label>
+        </div>
+      </fieldset>
       <div class="best-wahl__reihe">
-        <label class="feld feld--sorte"><span class="sr" data-i18n="hero.sorte">Sorte</span>
-          <select name="w-sorte" data-w-sorte>
-<option value="original" data-i18n="s.original.name">Original</option><option value="pistazie" data-i18n="s.pistazie.name">Pistazie</option><option value="lotus" data-i18n="s.lotus.name">Lotus</option><option value="weisse-schokolade" data-i18n="s.weisse-schokolade.name">Weiße Schokolade</option><option value="schokolade" data-i18n="s.schokolade.name">Schokolade</option><option value="mix" data-i18n="s.mix.name">Mix</option>          </select>
-        </label>
         <fieldset class="segment"><legend class="sr" data-i18n="hero.groesse">Größe</legend>
           <label><input type="radio" name="w-groesse" value="klein" checked><span data-i18n="klein">Klein</span></label>
           <label><input type="radio" name="w-groesse" value="gross"><span data-i18n="gross">Groß</span></label>
@@ -266,7 +273,10 @@
 
     <fieldset class="best-baklava">
       <legend data-i18n="best.baklava">Baklava pro Kilo</legend>
-      <ul data-baklava></ul>
+      <div class="best-baklava__fach">
+        <span class="best-baklava__bild" aria-hidden="true"><img src="../assets/img/karte/baklava-pistazie.webp" width="640" height="338" alt="" loading="lazy" decoding="async"></span>
+        <ul data-baklava></ul>
+      </div>
       <p class="best-al" data-i18n="k.takeaway.al">Enthält Gluten, Milch und Schalenfrüchte.</p>
     </fieldset>
 
@@ -280,20 +290,18 @@
         <label class="feld feld--breit"><span data-i18n="best.notiz">Anmerkung</span><textarea name="notiz" rows="2"></textarea></label>
       </div>
       <p class="best-fehler" data-fehler role="alert"></p>
-    </fieldset>
-
-    <div class="best-fuss">
-      <p class="best-summe"><span data-i18n="best.summe">Summe</span> <output data-summe>0,00&nbsp;€</output></p>
-      <button type="submit" class="knopf knopf--voll" data-i18n="best.senden">Bestellung per E-Mail senden</button>
       <a class="best-anruf" href="tel:+496924705637" data-i18n="best.anruf">Lieber anrufen: 069 24705637</a>
-    </div>
-
+    </fieldset>
 <div class="best-fertig" data-fertig hidden tabindex="-1">
       <h3 data-i18n="best.fertig.h">Fast geschafft</h3>
-      <p data-i18n="best.fertig.t">Schick jetzt die E-Mail ab, die sich geöffnet hat. Erst dann ist die Bestellung bei uns.</p>
-      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
+      <p data-i18n="best.fertig.t">Schick jetzt die E-⁠Mail ab, die sich geöffnet hat. Erst dann ist die Bestellung bei uns.</p>
+      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-⁠Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
       <button type="button" class="knopf" data-kopieren aria-live="polite" data-i18n="best.kopieren">Text kopieren</button>
       <textarea class="best-fertig__text" data-kopiertext rows="8" readonly hidden aria-label="Text kopieren" data-i18n-attr="aria-label:best.kopieren"></textarea>
+    </div>
+    <div class="best-fuss">
+      <p class="best-summe"><span data-i18n="best.summe">Summe</span> <output data-summe>0,00&nbsp;€</output></p>
+      <button type="submit" class="knopf knopf--voll" data-i18n="best.senden">Bestellung per E-⁠Mail senden</button>
     </div>
   </form>
 </dialog>
@@ -304,26 +312,29 @@
       <h2 id="res-h" class="bestellung__h" data-i18n="res.h">Tisch reservieren</h2>
       <button type="button" class="zu" data-dialog-zu aria-label="Schließen" data-i18n-attr="aria-label:nav.close"><span aria-hidden="true"></span></button>
     </div>
-    <p class="bestellung__intro" data-i18n="res.intro">Wir haben sieben Tische im Skyline Plaza. Schick uns deinen Wunsch, wir bestätigen per E-Mail.</p>
+    <div class="best-theke best-theke--tee" aria-hidden="true">
+      <div class="best-tee"><span class="best-tee__glas" data-glas><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span><span class="best-tee__glas" data-glas hidden><img src="../assets/img/karte/cay.webp" width="592" height="640" alt="" loading="lazy" decoding="async"></span></div>
+    </div>
+    <p class="bestellung__intro" data-i18n="res.intro">Wir haben sieben Tische im Skyline Plaza. Schick uns deinen Wunsch, wir bestätigen per E-⁠Mail.</p>
     <div class="best-felder">
       <label class="feld"><span data-i18n="best.tag">Tag</span><select name="tag" data-tag required></select></label>
       <label class="feld"><span data-i18n="best.zeit">Uhrzeit</span><select name="zeit" data-zeit required></select></label>
-      <label class="feld"><span data-i18n="res.personen">Personen</span><select name="personen"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label class="feld"><span data-i18n="res.personen">Personen</span><select name="personen" data-personen><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
       <label class="feld"><span data-i18n="best.name">Name</span><input name="name" autocomplete="name" required></label>
       <label class="feld feld--breit"><span data-i18n="best.tel">Telefon für Rückfragen</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
       <label class="feld feld--breit"><span data-i18n="best.notiz">Anmerkung</span><textarea name="notiz" rows="2"></textarea></label>
     </div>
     <p class="best-fehler" data-fehler role="alert"></p>
-    <div class="best-fuss">
-      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-Mail senden</button>
-      <a class="best-anruf" href="tel:+496924705637" data-i18n="best.anruf">Lieber anrufen: 069 24705637</a>
-    </div>
+    <a class="best-anruf" href="tel:+496924705637" data-i18n="best.anruf">Lieber anrufen: 069 24705637</a>
 <div class="best-fertig" data-fertig hidden tabindex="-1">
       <h3 data-i18n="best.fertig.h">Fast geschafft</h3>
-      <p data-i18n="res.fertig.t">Schick jetzt die E-Mail ab, die sich geöffnet hat. Danach bestätigen wir dir den Tisch.</p>
-      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
+      <p data-i18n="res.fertig.t">Schick jetzt die E-⁠Mail ab, die sich geöffnet hat. Danach bestätigen wir dir den Tisch.</p>
+      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-⁠Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
       <button type="button" class="knopf" data-kopieren aria-live="polite" data-i18n="best.kopieren">Text kopieren</button>
       <textarea class="best-fertig__text" data-kopiertext rows="8" readonly hidden aria-label="Text kopieren" data-i18n-attr="aria-label:best.kopieren"></textarea>
+    </div>
+    <div class="best-fuss">
+      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-⁠Mail senden</button>
     </div>
   </form>
 </dialog>
@@ -350,27 +361,27 @@
     </fieldset>
     <label class="feld fr-notiz"><span data-i18n="fr.notiz">Ein paar Worte zu dir und deinen Plänen</span><textarea name="notiz" rows="3"></textarea></label>
     <p class="best-fehler" data-fehler role="alert"></p>
-    <div class="best-fuss">
-      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-Mail senden</button>
-    </div>
 <div class="best-fertig" data-fertig hidden tabindex="-1">
       <h3 data-i18n="best.fertig.h">Fast geschafft</h3>
-      <p data-i18n="fr.fertig.t">Schick jetzt die E-Mail ab, die sich geöffnet hat. Danach melden wir uns.</p>
-      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
+      <p data-i18n="fr.fertig.t">Schick jetzt die E-⁠Mail ab, die sich geöffnet hat. Danach melden wir uns.</p>
+      <p class="best-fertig__hilfe" data-i18n="best.hilfe">Kein E-⁠Mail-Programm aufgegangen? Kopier den Text und schick ihn an info@goeren-gmbh.de oder ruf an: 069 24705637.</p>
       <button type="button" class="knopf" data-kopieren aria-live="polite" data-i18n="best.kopieren">Text kopieren</button>
       <textarea class="best-fertig__text" data-kopiertext rows="8" readonly hidden aria-label="Text kopieren" data-i18n-attr="aria-label:best.kopieren"></textarea>
+    </div>
+    <div class="best-fuss">
+      <button type="submit" class="knopf knopf--voll" data-i18n="res.senden">Anfrage per E-⁠Mail senden</button>
     </div>
   </form>
 </dialog>
 <div class="vorhang" aria-hidden="true" data-vorhang><div class="vorhang__tuch"><span class="vorhang__kopf"></span></div></div>
 
-<script src="../assets/vendor/gsap.min.js?v=e34e7506" defer></script>
-<script src="../assets/vendor/ScrollTrigger.min.js?v=e34e7506" defer></script>
-<script src="../assets/vendor/lenis.min.js?v=e34e7506" defer></script>
-<script src="../assets/scenes/stage.js?v=e34e7506" defer></script>
-<script src="../assets/js/daten.js?v=e34e7506" defer></script>
-<script src="../assets/js/app.js?v=e34e7506" defer></script>
-<script src="../assets/js/buehne.js?v=e34e7506" defer></script>
-<script src="../assets/js/szenen.js?v=e34e7506" defer></script>
+<script src="../assets/vendor/gsap.min.js?v=8d522487" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js?v=8d522487" defer></script>
+<script src="../assets/vendor/lenis.min.js?v=8d522487" defer></script>
+<script src="../assets/scenes/stage.js?v=8d522487" defer></script>
+<script src="../assets/js/daten.js?v=8d522487" defer></script>
+<script src="../assets/js/app.js?v=8d522487" defer></script>
+<script src="../assets/js/buehne.js?v=8d522487" defer></script>
+<script src="../assets/js/szenen.js?v=8d522487" defer></script>
 </body>
 </html>

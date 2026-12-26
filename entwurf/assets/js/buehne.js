@@ -1,7 +1,8 @@
-/* Helvacı Yakub Efendi · Entwurf 4 · Die Sortenbühne im Startbild (und auf jeder Sortenseite)
-   Sorte, Größe und Eis wählen: Der Becher wechselt (grünes Logo klein, braunes Logo groß), der Preis stimmt.
-   Dazu steigt Dampf aus der warmen Helva, und bei Pistazie, Lotus und Mix schweben Zutaten aus den Fotos in mehreren Tiefen.
-   Ohne Skript: ein Becher, ein Preis, alles lesbar. Bei „weniger Bewegung“: kein Wechsel von selbst, kein Schweben. */
+/* Helvacı Yakub Efendi · Entwurf 4 · Das Startbild (Theke mit sechs Bechern) und der Kopf jeder Sortenseite
+   Sorte, Größe und Eis wählen: Wand und Preis ziehen mit (grünes Logo klein, braunes Logo groß). Auf dem Handy zählt der Becher,
+   der beim Wischen in der Mitte steht. Dazu steigt Dampf aus der warmen Helva, und bei Pistazie, Lotus und Mix schweben Zutaten
+   aus den Fotos in mehreren Tiefen. Nichts wechselt von selbst, deshalb braucht es auch keinen Pause-Knopf.
+   Ohne Skript: alle Becher stehen da, ein Preis, alles lesbar. Bei „weniger Bewegung“: kein Dampf, kein Schweben. */
 (() => {
   'use strict';
   const root = document.querySelector('[data-buehne]');
@@ -15,22 +16,26 @@
   const css = document.querySelector('link[href*="site.css"]');
   const ROOT = css ? css.getAttribute('href').replace(/assets\/css\/site\.css.*$/, '') : '';
   const SORTE = Object.fromEntries(D.sorten.map((s) => [s.slug, s]));
-  const seite = root.hasAttribute('data-seite');
+  const seite = root.hasAttribute('data-seite'); // Sortenseite: ein Becher, zwei Größen
+  const wand = $('.buehne__wand') || root;
   const gs = () => window.gsap && !reduce.matches;
   if (window.gsap) root.classList.add('is-gsap');
 
   const state = { sorte: root.dataset.sorte, groesse: root.dataset.groesse || 'gross', eis: root.dataset.eis || 'mit' };
-  const reihe = seite ? [state.sorte] : $$('input[name="b-sorte"]').map((i) => i.value);
+  const plaetze = $$('[data-platz]');
   const bilder = $$('.becher__bild');
   const preisOuts = $$('[data-preis]');
+  const bahn = $('[data-leiste]');
+  const wischbar = () => Boolean(bahn) && bahn.scrollWidth > bahn.clientWidth + 8 && getComputedStyle(bahn).overflowX === 'auto';
 
-  const bild = () => bilder.find((b) => (!b.dataset.sorte || b.dataset.sorte === state.sorte) && (!b.dataset.groesse || b.dataset.groesse === state.groesse))
-    || bilder[0];
+  const platz = () => plaetze.find((p) => p.dataset.platz === state.sorte) || plaetze[0];
+  // Startseite: die Größe, die gerade auf dem Brett steht. Nach einem Tipp auf „Klein“ ist das noch „gross“, bis die kleinen Becher da sind.
+  const bild = () => (seite ? bilder.find((b) => b.dataset.groesse === state.groesse) || bilder[0] : platz().querySelector(`[data-groesse="${root.dataset.groesse || state.groesse}"]`));
   const preis = () => SORTE[state.sorte][state.eis][state.groesse === 'klein' ? 0 : 1];
 
   /* -------------------------------------------------------------- Becher nachladen
-     Mit der Seite kommt nur der Becher, der zu sehen ist. Die anderen holt die Bühne, sobald die Seite steht,
-     oder sofort, wenn jemand vorher wählt. So teilt sich das erste Bild die Leitung mit niemandem. */
+     Mit der Seite kommt nur der Becher, der zu sehen ist. Den Rest holt die Bühne, sobald die Seite steht, oder sofort,
+     wenn jemand vorher wählt. So teilt sich das erste Bild die Leitung mit niemandem. */
   const holen = (img) => {
     if (!img) return Promise.resolve();
     if (img.dataset.src) {
@@ -38,6 +43,7 @@
       img.src = img.dataset.src;
       img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
     }
+    img.loading = 'eager';
     if (img.complete && img.naturalWidth) return Promise.resolve();
     return new Promise((res) => {
       img.addEventListener('load', res, { once: true });
@@ -45,13 +51,12 @@
       setTimeout(res, 3000); // nie auf ein Bild warten, das nicht kommt
     });
   };
-  const vorladen = () => {
-    // alle Sorten in der gewählten Größe, in der Reihenfolge des Wechsels, danach die andere Größe der jetzigen Sorte;
-    // immer zwei zugleich. Wer Daten spart, lädt nur, was er auswählt.
+  const vorladen = (beide) => {
+    // Alle Sorten in der gewählten Größe, immer zwei zugleich. Die andere Größe nur vom gewählten Becher, von allen erst, wenn jemand nach
+    // dem Schalter greift: Die meisten tippen nie auf „Klein“, das spart ihnen rund 300 KB. Wer Daten spart, lädt nur, was er auswählt.
     if (navigator.connection && navigator.connection.saveData) return;
-    const i = reihe.indexOf(state.sorte); const folge = reihe.slice(i + 1).concat(reihe.slice(0, i + 1));
-    const rang = (b) => (b.dataset.groesse === state.groesse ? 0 : 100) + Math.max(0, folge.indexOf(b.dataset.sorte));
-    const liste = bilder.filter((b) => b.dataset.src && (b.dataset.groesse === state.groesse || b.dataset.sorte === state.sorte)).sort((a, b) => rang(a) - rang(b));
+    const rang = (b) => (b.dataset.groesse === state.groesse ? 0 : 1);
+    const liste = (seite ? bilder : $$('.platz__bild')).filter((b) => beide === true || seite || !rang(b) || b.closest('[data-platz]') === platz()).sort((a, b) => rang(a) - rang(b));
     const weiter = () => { const img = liste.shift(); if (img) holen(img).then(weiter); };
     weiter(); weiter();
   };
@@ -78,39 +83,14 @@
   };
 
   /* -------------------------------------------------------------- Titel passt sich der Breite an
-     Zwei Durchgänge genügen nicht immer: Fraunces zeichnet kleinere Grade breiter, deshalb wird nachgemessen. */
+     Die Breite des Worts in em messen, die Größe rechnet das CSS daraus. Handy: „Warm“ allein, sonst beide Wörter in einer Zeile.
+     Auf den Sortenseiten erledigt das app.js (data-passend). */
   const titel = $('.buehne__titel');
-  const deskMq = matchMedia('(min-width: 1024px)');
-  const stapelMq = matchMedia('(max-width: 767px), (orientation: portrait)'); // Sortenseite: Name, Becher und Text untereinander
   const fit = () => {
-    if (!titel) return;
-    const feld = $('[data-becherfeld]');
-    const zeilen = $$('.zeile', titel);
-    const gross = bilder.find((b) => b.dataset.groesse === 'gross'); const breit = gross ? gross.offsetWidth : 0;
-    let messen; let platz = titel.clientWidth;
-    if (seite) {
-      // Sortenseite: das längste Wort des Namens passt in die Spalte und endet vor dem Becher
-      messen = () => {
-        const z = zeilen[0]; const probe = document.createElement('span');
-        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0'; z.appendChild(probe);
-        let max = 0; for (const w of z.firstChild.textContent.trim().split(/\s+/)) { probe.textContent = w; max = Math.max(max, probe.offsetWidth); }
-        probe.remove(); return max;
-      };
-      if (feld && !stapelMq.matches) platz = Math.min(platz, feld.offsetLeft + feld.offsetWidth / 2 - breit * 0.52 - 24 - titel.offsetLeft);
-    } else if (deskMq.matches) {
-      // eine Reihe: Wort, Becher, Wort. Links und rechts vom Becher bleibt Luft (auf Worthöhe misst er 94 % seiner Bildbreite).
-      messen = () => zeilen.reduce((acc, z) => acc + z.scrollWidth, 0);
-      platz -= Math.max(Math.min(platz * 0.34, 560) + 48, breit * 0.94 + 56);
-    } else messen = () => Math.max(...zeilen.map((z) => z.scrollWidth));
-    let f = 1;
-    for (let i = 0; i < 4; i++) {
-      titel.style.setProperty('--fit', f.toFixed(3));
-      const ist = messen();
-      if (ist <= platz) break;
-      f *= (platz / ist) * 0.995;
-    }
-    // Startseite: Bei Mix verläuft die Farbgrenze genau durch die Mitte des Bechers
-    if (feld && !seite) root.style.setProperty('--schnitt', `${Math.round(feld.offsetLeft + feld.offsetWidth / 2)}px`);
+    if (!titel || seite) return;
+    const [eins, zwei] = $$('.zeile', titel);
+    const em = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width / parseFloat(getComputedStyle(el).fontSize); };
+    for (let i = 0; i < 2; i++) titel.style.setProperty('--em', (wischbar() ? em(eins) : em(eins) + em(zwei) + 0.2).toFixed(3));
   };
 
   /* -------------------------------------------------------------- Dampf */
@@ -184,7 +164,7 @@
       return cache[kind];
     };
     const mitte = () => {
-      const f = $('[data-becherfeld]'); if (!f) return { x: W * 0.7, y: H * 0.42 };
+      const f = seite ? $('[data-becherfeld]') : bild(); if (!f) return { x: W * 0.7, y: H * 0.42 };
       const c = zCanvas.getBoundingClientRect(); const r = f.getBoundingClientRect();
       return { x: r.left - c.left + r.width / 2, y: r.top - c.top + r.height * 0.45, rx: r.width, ry: r.height };
     };
@@ -193,7 +173,7 @@
     let sperre = [];
     const sperren = () => {
       const c = zCanvas.getBoundingClientRect();
-      sperre = [...root.querySelectorAll('.zeile, .buehne__text, .buehne__wahl, .buehne__sorten, .rund--ring')].map((el) => {
+      sperre = [...root.querySelectorAll('.zeile, .status, .buehne__text, .buehne__wahl')].map((el) => {
         const r = el.getBoundingClientRect(); return { l: r.left - c.left - 14, r: r.right - c.left + 14, t: r.top - c.top - 10, b: r.bottom - c.top + 10 };
       });
     };
@@ -271,19 +251,28 @@
      Die Bühne hält so lange die alte Farbe. Ohne GSAP oder bei „weniger Bewegung“ wechselt die Farbe sofort. */
   const flut = $('[data-flut]');
   let flutTw = null;
-  const flutFertig = () => { if (flutTw) flutTw.progress(1); return getComputedStyle(root).backgroundColor; };
+  const flutFertig = () => { if (flutTw) flutTw.progress(1); return getComputedStyle(wand).backgroundColor; };
+  /* Wo der gewählte Becher steht, wenn alles zur Ruhe gekommen ist: auf dem Handy in der Mitte, sonst auf seinem Platz in der Reihe */
+  const becherMitte = (b) => {
+    const h = bild().offsetHeight || b.height * 0.6; const y = Math.round(b.height - h * 0.45);
+    if (wischbar()) return { x: Math.round(b.width / 2), y };
+    const p = platz(); const r = bahn.getBoundingClientRect(); return { x: Math.round(r.left - b.left + p.offsetLeft + p.offsetWidth / 2), y };
+  };
   const malen = (altFarbe) => {
     const mix = state.sorte === 'mix'; // zwei Farben: die Flut trägt beide, danach übernimmt .buehne__halb die rechte Hälfte
-    if (!flut || !gs()) { root.classList.toggle('hat-halb', mix); kopfFarbe(); return; }
-    const b = root.getBoundingClientRect(); const c = ($('[data-becherfeld]') || root).getBoundingClientRect();
-    const x = Math.round(c.left - b.left + c.width / 2); const y = Math.round(c.top - b.top + c.height * 0.55);
+    if (!flut || !gs()) {
+      if (!seite) root.style.setProperty('--schnitt', `${becherMitte(wand.getBoundingClientRect()).x}px`);
+      root.classList.toggle('hat-halb', mix); kopfFarbe(); return;
+    }
+    const b = wand.getBoundingClientRect(); const { x, y } = becherMitte(b);
     const r = Math.ceil(Math.hypot(Math.max(x, b.width - x), Math.max(y, b.height - y))) + 4;
-    root.style.backgroundColor = altFarbe;
+    root.style.setProperty('--schnitt', `${x}px`); // Mix: die Farbgrenze läuft genau durch den Becher
+    wand.style.backgroundColor = altFarbe;
     flut.style.backgroundColor = SORTE[state.sorte].grund;
     flut.classList.toggle('is-mix', mix);
     flutTw = gsap.fromTo(flut, { clipPath: `circle(0px at ${x}px ${y}px)` }, {
       clipPath: `circle(${r}px at ${x}px ${y}px)`, duration: 1, ease: 'power3.inOut',
-      onComplete: () => { root.classList.toggle('hat-halb', mix); root.style.backgroundColor = ''; flut.style.backgroundColor = ''; flut.classList.remove('is-mix'); gsap.set(flut, { clearProps: 'clipPath' }); flutTw = null; },
+      onComplete: () => { root.classList.toggle('hat-halb', mix); wand.style.backgroundColor = ''; flut.style.backgroundColor = ''; flut.classList.remove('is-mix'); gsap.set(flut, { clearProps: 'clipPath' }); flutTw = null; },
     });
     gsap.delayedCall(0.42, kopfFarbe); // die Kopfleiste färbt sich, wenn die Flut oben ankommt
   };
@@ -302,76 +291,78 @@
       if (gs()) rein(neu);
     });
   };
-  // Handy: die Sorten stehen in einer Reihe zum Wischen, die gewählte rückt in die Mitte
-  const leiste = $('[data-leiste]');
-  const zeigeChip = () => {
-    const chip = leiste && leiste.scrollWidth > leiste.clientWidth + 2 && leiste.querySelector('.chip:has(input:checked)');
-    if (chip) leiste.scrollTo({ left: chip.offsetLeft - (leiste.clientWidth - chip.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
-  };
   const weg = (el, vars) => gsap.to(el, { ...vars, onComplete: () => { el.classList.remove('is-aktiv'); gsap.set(el, { clearProps: 'transform,opacity,filter' }); } });
-  const wechsel = (slug, vonHand) => {
+
+  /* -------------------------------------------------------------- Die Reihe auf der Theke
+     Handy: Der Becher, der beim Wischen der Mitte am nächsten ist, wird gewählt. Rollt die Reihe nach einem Tipp von selbst los,
+     zählen die Becher unterwegs nicht mit. */
+  let unterwegs = '';
+  const zurMitte = (weich) => {
+    if (!wischbar()) return;
+    const p = platz(); const left = p.offsetLeft - (bahn.clientWidth - p.offsetWidth) / 2;
+    if (Math.abs(bahn.scrollLeft - left) < 2) return;
+    unterwegs = state.sorte;
+    bahn.scrollTo({ left, behavior: weich && !reduce.matches ? 'smooth' : 'instant' });
+  };
+  if (bahn) {
+    let warte = 0;
+    const mitteVon = (p) => Math.abs(p.offsetLeft + p.offsetWidth / 2 - bahn.scrollLeft - bahn.clientWidth / 2);
+    bahn.addEventListener('scroll', () => {
+      if (warte) return;
+      warte = requestAnimationFrame(() => {
+        warte = 0; if (!wischbar()) return;
+        const p = plaetze.reduce((a, b) => (mitteVon(b) < mitteVon(a) ? b : a));
+        if (unterwegs) { if (p.dataset.platz === unterwegs && mitteVon(p) < 8) unterwegs = ''; return; }
+        wechsel(p.dataset.platz, true);
+      });
+    }, { passive: true });
+    for (const ereignis of ['touchstart', 'wheel', 'scrollend']) bahn.addEventListener(ereignis, () => { unterwegs = ''; }, { passive: true });
+  }
+
+  const wechsel = (slug, gewischt) => {
     if (!SORTE[slug] || slug === state.sorte) return;
     const altFarbe = flutFertig();
-    const alt = bild();
     state.sorte = slug; root.dataset.sorte = slug;
-    const neu = bild();
+    holen(bild());
     malen(altFarbe); zeigePreis(true);
     for (const r of $$('input[name="b-sorte"]')) r.checked = r.value === slug;
-    zeigeChip();
-    tausch(alt, neu,
-      (el) => weg(el, { scale: 1.3, y: -36, opacity: 0, filter: 'blur(18px)', duration: 0.55, ease: 'power2.in' }),
-      (el) => gsap.fromTo(el, { scale: 0.78, y: 46, rotate: -8, opacity: 0, filter: 'blur(16px)' },
-        { scale: 1, y: 0, rotate: 0, opacity: 1, filter: 'blur(0px)', duration: 1.05, ease: 'expo.out', delay: 0.22, clearProps: 'filter,transform' }));
+    if (!gewischt) zurMitte(true);
     if (Zutaten) Zutaten.wechsel(slug, clock);
-    if (vonHand) stopAuto(true);
   };
   const groesse = (g) => {
     if (g === state.groesse) return;
-    const alt = bild(); state.groesse = g; root.dataset.groesse = g; const neu = bild();
+    const alt = bild(); state.groesse = g;
     zeigePreis(true); vorladen();
-    tausch(alt, neu,
-      (el) => weg(el, { opacity: 0, scale: 0.94, duration: 0.25, ease: 'power1.in' }),
-      (el) => gsap.fromTo(el, { opacity: 0, scale: g === 'gross' ? 0.86 : 1.12 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)', delay: 0.1, clearProps: 'transform' }));
+    if (seite) {
+      root.dataset.groesse = g;
+      tausch(alt, bild(),
+        (el) => weg(el, { opacity: 0, scale: 0.94, duration: 0.25, ease: 'power1.in' }),
+        (el) => gsap.fromTo(el, { opacity: 0, scale: g === 'gross' ? 0.86 : 1.12 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)', delay: 0.1, clearProps: 'transform' }));
+      return;
+    }
+    // Umgeschaltet wird, sobald die Becher im Blick in der neuen Größe da sind. So steht das Brett nie leer.
+    const imBlick = plaetze.filter((p) => { const r = p.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth; });
+    Promise.all(imBlick.map((p) => holen(p.querySelector(`[data-groesse="${g}"]`)))).then(() => {
+      if (state.groesse !== g || root.dataset.groesse === g) return; // inzwischen zurückgetippt
+      root.dataset.groesse = g;
+      if (!gs()) return;
+      // alle sechs wachsen oder schrumpfen auf dem Brett, der gewählte zuerst
+      const i = plaetze.indexOf(platz());
+      plaetze.forEach((p, n) => {
+        const el = p.querySelector(`[data-groesse="${g}"]`); gsap.killTweensOf(el);
+        gsap.fromTo(el, { scale: g === 'gross' ? 0.83 : 1.2, transformOrigin: '50% 100%' }, { scale: 1, duration: 0.7, ease: 'back.out(2)', delay: Math.abs(n - i) * 0.05, clearProps: 'transform' });
+      });
+    });
   };
+  const schalter = $('input[name="b-groesse"]')?.closest('fieldset');
+  if (schalter && !seite) for (const ereignis of ['pointerover', 'focusin']) schalter.addEventListener(ereignis, () => vorladen(true), { once: true });
 
   root.addEventListener('change', (e) => {
     const t = e.target;
-    if (t.name === 'b-sorte') wechsel(t.value, true);
-    else if (t.name === 'b-groesse') { groesse(t.value); stopAuto(true); }
-    else if (t.name === 'b-eis') { state.eis = t.value; root.dataset.eis = t.value; zeigePreis(true); stopAuto(true); }
+    if (t.name === 'b-sorte') wechsel(t.value);
+    else if (t.name === 'b-groesse') groesse(t.value);
+    else if (t.name === 'b-eis') { state.eis = t.value; root.dataset.eis = t.value; zeigePreis(true); }
   });
-
-  /* -------------------------------------------------------------- Wechsel von selbst, mit Pause */
-  const pauseBtn = $('[data-pause]');
-  let timer = 0; let userPause = false; let hover = false; let sichtbar = true;
-  const laeuft = () => !seite && reihe.length > 1 && !reduce.matches && !userPause && !hover && sichtbar && !document.hidden;
-  const next = (d = 1) => { const i = reihe.indexOf(state.sorte); wechsel(reihe[(i + d + reihe.length) % reihe.length], false); };
-  // Der Ring um den Pause-Knopf läuft in der Zeit bis zur nächsten Sorte einmal herum
-  const DAUER = 6500;
-  if (pauseBtn) pauseBtn.style.setProperty('--dauer', `${DAUER}ms`);
-  const plan = () => {
-    clearTimeout(timer);
-    const an = laeuft();
-    if (pauseBtn) { pauseBtn.classList.remove('is-laeuft'); if (an) { void pauseBtn.offsetWidth; pauseBtn.classList.add('is-laeuft'); } }
-    if (an) timer = setTimeout(() => { next(1); plan(); }, DAUER);
-  };
-  const setPauseBtn = () => {
-    if (!pauseBtn) return;
-    const paused = userPause || reduce.matches;
-    pauseBtn.setAttribute('aria-pressed', String(paused));
-    pauseBtn.setAttribute('aria-label', HY.t(paused ? 'hero.play' : 'hero.pause'));
-    pauseBtn.dataset.i18nAttr = `aria-label:${paused ? 'hero.play' : 'hero.pause'}`;
-  };
-  function stopAuto(dauerhaft) { if (dauerhaft) userPause = true; setPauseBtn(); plan(); }
-  if (pauseBtn) pauseBtn.addEventListener('click', () => { userPause = !userPause; setPauseBtn(); plan(); });
-  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; plan(); } });
-  root.addEventListener('pointerleave', () => { hover = false; plan(); });
-  root.addEventListener('focusin', () => { hover = true; plan(); });
-  root.addEventListener('focusout', () => { hover = false; plan(); });
-  document.addEventListener('visibilitychange', plan);
-  // Wer die Sorten mit dem Finger verschiebt, sucht selbst aus: dann soll der Wechsel nicht dazwischenfunken
-  if (leiste) leiste.addEventListener('scroll', () => { if (leiste.dataset.finger) stopAuto(true); }, { passive: true });
-  if (leiste) for (const [ereignis, an] of [['touchstart', '1'], ['touchend', ''], ['touchcancel', '']]) leiste.addEventListener(ereignis, () => { leiste.dataset.finger = an; }, { passive: true });
 
   /* -------------------------------------------------------------- Zeiger: der Becher und die Zutaten folgen leicht */
   let mx = 0; let my = 0; let tmx = 0; let tmy = 0;
@@ -383,7 +374,7 @@
   });
 
   /* -------------------------------------------------------------- Eine Schleife für Dampf und Zutaten */
-  let raf = 0; let last = 0;
+  let raf = 0; let last = 0; let sichtbar = true;
   const loop = (t) => {
     const now = t / 1000; const dt = Math.min(0.05, last ? now - last : 0.016); last = now; clock = now;
     mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
@@ -393,22 +384,22 @@
   };
   const start = () => { if (!raf && sichtbar && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  new IntersectionObserver((es) => { sichtbar = es[0].isIntersecting; if (sichtbar) start(); else stop(); plan(); }, { threshold: 0.02 }).observe(root);
+  new IntersectionObserver((es) => { sichtbar = es[0].isIntersecting; if (sichtbar) start(); else stop(); }, { threshold: 0.02 }).observe(root);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  const ro = new ResizeObserver(() => { Dampf && Dampf.resize(); Zutaten && Zutaten.resize(); fit(); });
+  const ro = new ResizeObserver(() => { Dampf && Dampf.resize(); Zutaten && Zutaten.resize(); fit(); zurMitte(false); });
   ro.observe(root);
 
   /* -------------------------------------------------------------- Start */
   window.HY_BUEHNE = { wahl: () => ({ ...state }) };
   kopfFarbe();
   zeigePreis(false);
-  setPauseBtn();
-  HY.on(() => { zeigePreis(false); setPauseBtn(); requestAnimationFrame(fit); });
+  HY.on(() => { zeigePreis(false); requestAnimationFrame(fit); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   fit();
   const go = () => {
-    if (Zutaten) Zutaten.wechsel(state.sorte, performance.now() / 1000);
-    start(); plan();
+    // Die Zutaten fliegen erst los, wenn Wort und Becher an ihrem Platz stehen: Sie weichen dem Wort aus und brauchen seine Lage
+    if (Zutaten) setTimeout(() => Zutaten.wechsel(state.sorte, performance.now() / 1000), reduce.matches ? 0 : 900);
+    start();
     (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(vorladen, { timeout: 2000 });
   };
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });

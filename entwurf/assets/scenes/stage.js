@@ -113,7 +113,8 @@
   // Fonts and the scenes' pictures decide every height a trigger measures; refresh once they are in.
   Stage.ready = () => {
     const imgs = [...document.querySelectorAll('.scene img')].map((i) => (i.complete ? null : i.decode().catch(() => {}))).filter(Boolean);
-    return Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]).then(() => { if (live) ScrollTrigger.refresh(); });
+    // refresh(true) wartet, bis niemand mehr scrollt: Mitten in der Bewegung würde das Nachmessen den Daumen anhalten.
+    return Promise.all([document.fonts ? document.fonts.ready : null, ...imgs]).then(() => { if (live) ScrollTrigger.refresh(true); });
   };
 
   // Every <section class="scene" data-scene="<id>" data-options='{"hold":3}'> on the page, started by

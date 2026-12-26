@@ -1,5 +1,8 @@
-/* Helvacı Yakub Efendi Frankfurt · Entwurf 4 · „Loud and flat“ (Taste Skill, Seed 303478303)
-   Flache, kräftige Flächen, schwere weiche Schrift, freigestellte Becher. Jede Sorte färbt das Startbild.
+/* Helvacı Yakub Efendi Frankfurt · Entwurf 4 · „Die Theke“
+   Jeder Abschnitt ist ein Fach der Theke: eine flache, kräftige Farbwand, davor ein dickes Brett, und darauf steht das
+   Produkt freigestellt und groß. Keine Fotokästen mit runden Ecken. Rund sind nur Knöpfe, Schilder, Becher und Kreise.
+
+   Diese Datei wird gebaut: python3 build.py fügt src/css/*.css der Reihe nach zusammen. Änderungen dort machen.
    Ausnahmen von den Hausregeln stehen als taste-skill-ignore direkt an der Stelle. */
 
 /* ------------------------------------------------------------------ Schriften */
@@ -30,6 +33,13 @@
   --f-lotus: #8B3A17;
   --f-weisse-schokolade: #F1DEB2;
   --f-schokolade: #3F2318;
+  /* Wände der anderen Fächer */
+  --f-minze: #CFE3D6;
+  --f-mokka: #4A2118;
+  /* Das Brett: Oberseite, auf der alles steht, und Vorderkante */
+  --brett-oben: #35594A;
+  --brett-vorn: var(--wald);
+  --brett: clamp(24px, 2.4vw, 38px);
   /* Rollen */
   --ground: var(--creme);
   --accent: var(--gold);
@@ -55,28 +65,31 @@
   /* Fokusrahmen: Tinte auf hellen, Gold auf dunklen Flächen, im Startbild die Schriftfarbe der Sorte */
   --fokus: var(--ink);
 }
-.satz, .fenster, .geschichte, .fuss, .vollmenue, .regal__reihe { --fokus: var(--gold); }
-.buehne, .kopf, .fakten { --fokus: var(--tinte); }
-.stufe, .sk__karte--creme { --fokus: var(--creme); }
-.stufe--5 { --fokus: var(--ink); }
+.satz, .fenster, .geschichte, .fuss, .vollmenue, .brett, .dock { --fokus: var(--gold); }
+.buehne, .kopf, .fakten, .schicht, .tafel, .regal { --fokus: var(--tinte); }
 
 /* ------------------------------------------------------------------ Basis */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: var(--kopf-h); -webkit-tap-highlight-color: transparent;
   scrollbar-color: #7C9485 var(--creme); accent-color: var(--wald); }
 html:not(.is-smooth) { scroll-behavior: smooth; }
+/* Ein Sprung endet genau am Anfang des Abschnitts: Der Kopf ist dann eingefahren. Am Handy bleibt er ohnehin oben am Startbild. */
+main > section[id], .balken[id] { scroll-margin-top: calc(-1 * var(--kopf-h)); }
+main [tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 1023px) { html { scroll-padding-top: 0; } main > section[id], .balken[id] { scroll-margin-top: 0; } }
 body { margin: 0; background: var(--creme); color: var(--ink); font: 400 var(--step-body)/1.5 var(--font-text);
   font-kerning: normal; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 img, svg, canvas, video { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, h4, p, figure, dl, dd, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
 a { color: inherit; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 /* Handy: kein Warten auf einen Doppeltipp, und langes Drücken markiert keine Knopftexte */
 a, button, summary, label, select { touch-action: manipulation; }
-button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user-select: none; }
+button, summary, .knopf, .platz, .segment label { -webkit-user-select: none; user-select: none; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; border-radius: 4px; }
 ::selection { background: var(--gold); color: var(--ink); }
 .sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -100,18 +113,6 @@ button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user
 .knopf--voll { width: 100%; min-height: 56px; font-size: var(--step-lead); font-family: var(--font-display); font-weight: 800; }
 .knopf--hohl { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); } /* taste-skill-ignore: Rand eines Knopfes, kein Linienornament */
 @media (hover: hover) and (pointer: fine) { .knopf--hohl:hover { background: var(--ink); color: var(--creme); } }
-.rund { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 999px;
-  background: var(--knopf-ton, color-mix(in srgb, currentColor 14%, transparent)); color: inherit; transition: transform var(--t-press) var(--ease), background-color .2s; }
-.rund svg { width: 22px; height: 22px; }
-@media (hover: hover) and (pointer: fine) { .rund:hover { background: color-mix(in srgb, currentColor 24%, transparent); } }
-.rund:active { transform: scale(0.94); }
-.rund[aria-pressed="false"] .i-play, .rund[aria-pressed="true"] .i-pause { display: none; }
-.rund--ring { position: relative; flex: none; }
-.rund .ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; pointer-events: none; }
-.ring circle { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.rund--ring.is-laeuft .ring circle { animation: ring var(--dauer, 6.5s) linear forwards; }
-@keyframes ring { to { stroke-dashoffset: 0; } }
-
 /* Segmente (Klein/Groß, Mit/Ohne Eis) */
 .segment { display: inline-flex; margin: 0; padding: 3px; border: 0; border-radius: 999px; background: color-mix(in srgb, currentColor 13%, transparent); }
 .segment label { position: relative; display: block; }
@@ -121,30 +122,32 @@ button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user
 .segment input:focus-visible + span { outline: 3px solid var(--fokus); outline-offset: 2px; }
 .segment label:active span { transform: scale(0.97); }
 
-/* Chips (Sorten im Startbild) */
-.chip { position: relative; display: inline-flex; align-items: center; gap: 0.55em; min-height: 46px; padding: 0.45em 1em 0.45em 0.5em;
-  border-radius: 999px; background: color-mix(in srgb, currentColor 13%, transparent); font-weight: 600; line-height: 1.1; white-space: nowrap;
-  text-decoration: none; transition: background-color .3s var(--ease), color .3s, transform var(--t-press) var(--ease); }
-.chip::before { content: ''; width: 1.6em; height: 1.6em; border-radius: 999px; background: var(--c, transparent); flex: none; }
-.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.chip:has(input:checked) { background: var(--tinte); color: var(--grund); }
-.chip:has(input:focus-visible) { outline: 3px solid var(--fokus); outline-offset: 2px; }
-.chip:active { transform: scale(0.97); }
-.chip--mix::before { background: linear-gradient(90deg, var(--f-original) 50%, var(--f-pistazie) 50%); } /* taste-skill-ignore: harte Kante, zwei Farben für zwei Sorten */
-
 /* Status „jetzt geöffnet“ */
 .status { font-size: var(--step-small); font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .status:empty { display: none; }
 .status::before { content: ''; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.45em; border-radius: 999px; background: currentColor; vertical-align: 0.05em; }
 .status[data-offen="true"]::before { background: #3FA34D; }
+.brett .status[data-offen="true"]::before { background: #7FD08A; }
 .status a { color: inherit; }
 
-/* ------------------------------------------------------------------ Kopf */
+/* ------------------------------------------------------------------ Das Brett
+   Oben die helle Fläche, auf der die Produkte stehen, darunter die dunkle Vorderkante für Name, Preis und Text. */
+.brett { position: relative; background: var(--brett-vorn); color: var(--creme); }
+.brett::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--brett); background: var(--brett-oben); }
+
+/* ------------------------------------------------------------------ Kopf
+   Computer: schwebt über dem Startbild, geht beim Lesen nach unten aus dem Weg und kommt beim Hochscrollen in der Farbe des
+   Abschnitts zurück. Handy und Tablet: scrollt mit dem Startbild weg, danach übernimmt die Leiste unten. */
 .kopf { --tinte: var(--kopf-tinte, var(--ink)); --grund: var(--kopf-grund, var(--creme));
   position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; gap: clamp(12px, 1.6vw, 28px);
-  height: var(--kopf-h); padding: 0 var(--rand); color: var(--tinte); transition: background-color .35s var(--ease), color .35s, transform .45s var(--ease); }
+  height: var(--kopf-h); padding: 0 var(--rand); color: var(--tinte); transition: background-color .35s var(--ease), color .35s, translate .45s var(--ease); }
+/* Oben liegt der Kopf durchsichtig über dem Startbild und fängt nur Tipper auf seine eigenen Knöpfe ab. Der Rest geht durch, zum Beispiel auf
+   die Nummer in der Öffnungszeit oder auf „Alle Sorten“. */
+.kopf:not(.is-gerollt, .is-fest) { pointer-events: none; }
+.kopf > * { pointer-events: auto; }
 .kopf.is-gerollt { background: var(--kopf-flaeche, var(--grund)); }
 .kopf.is-fest { background: var(--kf, var(--wald)); color: var(--ks, var(--creme)); --tinte: var(--ks, var(--creme)); --grund: var(--kf, var(--wald)); }
+.kopf.is-runter:not(:focus-within) { translate: 0 -100%; }
 .kopf__marke { width: clamp(84px, 7vw, 112px); flex: none; }
 .kopf__nav { display: flex; gap: clamp(16px, 2vw, 32px); margin-left: auto; }
 .kopf__nav a { position: relative; font-weight: 600; text-decoration: none; padding: 10px 0; }
@@ -152,273 +155,408 @@ button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user
 .kopf__nav a:focus-visible::after { scale: 1 1; }
 @media (hover: hover) and (pointer: fine) { .kopf__nav a:hover::after { scale: 1 1; } }
 .sprache { display: inline-flex; gap: 2px; }
-.sprache button { min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: var(--step-small); letter-spacing: 0.02em; opacity: 0.78; transition: opacity .2s, background-color .2s; } /* 0.78: auch auf Gold (Band, Franchise) noch 5 : 1 */
+.sprache button { min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; font-size: var(--step-small); letter-spacing: 0.02em; opacity: 0.78; transition: opacity .2s, background-color .2s; } /* 0.78: auch auf Gold noch 5 : 1 */
 .sprache button[aria-pressed="true"] { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
 @media (hover: hover) and (pointer: fine) { .sprache button:hover { opacity: 1; } }
 .sprache button:active { opacity: 1; background: color-mix(in srgb, currentColor 22%, transparent); }
 .knopf--kopf { background: var(--tinte); color: var(--grund); min-height: 46px; }
-.knopf__zahl { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 0.35em; border-radius: 999px; background: var(--grund); color: var(--tinte); font-size: 0.8em; font-variant-numeric: tabular-nums; }
+.knopf__zahl { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 0.35em; border-radius: 999px; background: var(--grund); color: var(--tinte); font: 600 0.8em/1 var(--font-text); font-variant-numeric: tabular-nums; }
 .knopf__zahl:empty { display: none; }
 .knopf__becher { display: none; width: 20px; height: 20px; }
 @media (hover: hover) and (pointer: fine) { .kopf .knopf--kopf:hover { background: var(--tinte); transform: translateY(-1px); } }
 .kopf__menu { display: none; align-items: center; gap: 10px; min-height: 46px; padding: 0 4px 0 12px; border: 0; background: transparent; font-weight: 600; }
-.kopf__striche { position: relative; width: 26px; height: 12px; }
+.kopf__striche { position: relative; flex: none; width: 26px; height: 12px; }
 .kopf__striche::before, .kopf__striche::after { content: ''; position: absolute; left: 0; right: 0; height: 2.5px; border-radius: 2px; background: currentColor; }
 .kopf__striche::before { top: 0; } .kopf__striche::after { bottom: 0; }
 
-/* ------------------------------------------------------------------ Startbild: Sortenbühne */
-/* Desktop wie Vorlage 06: „Warm“ links, der Becher in der Mitte, „auf Eis.“ rechts, auf einer Linie. */
-.buehne { --tinte: var(--ink); --grund: var(--f-pistazie);
-  position: relative; z-index: 1; display: grid; min-height: max(100svh, 640px);
-  grid-template-columns: [a] auto [mitte] minmax(0, 1fr) [b] auto; column-gap: clamp(16px, 2.6vw, 44px);
-  grid-template-rows: [kopf] var(--kopf-h) [reihe] minmax(260px, 1fr) [text] auto [unten] auto;
-  padding: 0 var(--rand) var(--rand); background: var(--grund); color: var(--tinte); overflow: clip;
-  transition: background-color .9s var(--ease-io), color .6s var(--ease-io); }
-/* Mit GSAP übernimmt die Farbflut den Wechsel; die Schrift folgt, wenn die Flut sie erreicht */
-.buehne.is-gsap { transition: color .45s var(--ease-io) .3s; }
-.buehne__flut { position: absolute; inset: 0; z-index: 0; pointer-events: none; clip-path: circle(0px at 50% 50%); }
+/* Leiste unten: nur Handy und Tablet, erst nach dem Startbild */
+.dock { display: none; }
+@media (max-width: 1023px) {
+  .kopf, .kopf:is(.is-gerollt, .is-fest) { position: absolute; pointer-events: none; }
+  .kopf.is-gerollt, .kopf.is-fest { background: transparent; }
+  .kopf.is-runter { translate: none; }
+  .kopf__nav { display: none; }
+  .kopf__menu { display: inline-flex; }
+  .kopf__sprache { margin-left: auto; }
+  .js .dock { --fokus: var(--gold); position: fixed; z-index: 55; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 2px; padding: 5px;
+    border-radius: 999px; background: var(--wald-tief); color: var(--creme); box-shadow: 0 14px 34px -10px rgb(6 18 13 / 0.6); translate: -50% 0; transition: translate .5s var(--ease), visibility 0s; }
+  .js .dock:not(.is-da), .js .dock.is-runter:not(:focus-within) { visibility: hidden; translate: -50% calc(100% + 48px); transition: translate .4s var(--ease-io), visibility 0s .4s; }
+  .dock button { display: inline-flex; align-items: center; gap: 11px; min-height: 50px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font-weight: 600; white-space: nowrap; transition: transform var(--t-press) var(--ease), background-color .2s; }
+  .dock button:active { transform: scale(0.96); background: color-mix(in srgb, var(--creme) 14%, transparent); }
+  .dock .kopf__striche { width: 20px; height: 10px; }
+  .dock .dock__bestellen { gap: 8px; background: var(--gold); color: var(--ink); font: 800 1.125rem/1.1 var(--font-display); }
+  .dock .dock__bestellen:active { background: #E6C687; }
+  .dock .knopf__zahl { background: var(--ink); color: var(--gold); font-size: 0.875rem; }
+}
+@media (max-width: 767px) {
+  .kopf { gap: 8px; }
+  .kopf__marke { width: 76px; }
+  .kopf__sprache { display: none; }
+  .kopf:not(.hat-bestellung) .knopf--kopf { display: none; }
+  .knopf--kopf { gap: 7px; min-width: 46px; margin-left: auto; padding: 0 14px; }
+  .knopf__becher { display: block; }
+  .knopf__wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .kopf__menu { margin-left: auto; }
+  .kopf.hat-bestellung .kopf__menu { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .kopf, .js .dock, .js .dock:not(.is-da), .js .dock.is-runter:not(:focus-within) { transition-duration: .01ms; } }
+
+/* ------------------------------------------------------------------ Startbild: Farben der Sorten (auch auf den Sortenseiten) */
+.buehne { --tinte: var(--ink); --grund: var(--f-pistazie); position: relative; z-index: 1; color: var(--tinte); overflow: clip; }
 .buehne[data-sorte="original"] { --grund: var(--f-original); }
 .buehne[data-sorte="pistazie"] { --grund: var(--f-pistazie); }
 .buehne[data-sorte="lotus"] { --grund: var(--f-lotus); --tinte: var(--creme); }
 .buehne[data-sorte="weisse-schokolade"] { --grund: var(--f-weisse-schokolade); }
 .buehne[data-sorte="schokolade"] { --grund: var(--f-schokolade); --tinte: var(--creme); }
 .buehne[data-sorte="mix"] { --grund: var(--f-original); }
+.buehne__flut { position: absolute; inset: 0; pointer-events: none; clip-path: circle(0px at 50% 50%); }
 /* Mix: links Original, rechts Pistazie, wie im Becher. Im Startbild malt die Flut beide Hälften, danach hält diese Fläche sie. */
 .buehne__halb, .buehne__flut.is-mix::after { content: ''; position: absolute; inset: 0 0 0 var(--schnitt, 50%); background: var(--f-pistazie); }
 .buehne:not(.buehne--sorte, .hat-halb) .buehne__halb { visibility: hidden; }
-.buehne__zutaten { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-.buehne__titel { grid-column: a / -1; grid-row: reihe; z-index: 3; display: grid; grid-template-columns: subgrid; align-items: center;
-  font: 900 calc(var(--step-display) * var(--fit, 1)) / 0.84 var(--font-display); letter-spacing: -0.045em; }
-.zeile { display: block; white-space: nowrap; padding-block: 0.06em 0.12em; }
-.zeile--1 { grid-column: 1; grid-row: 1; }
-.zeile--2 { grid-column: 3; grid-row: 1; justify-self: end; }
-.buehne__becher { grid-column: mitte; grid-row: reihe; z-index: 2; position: relative; align-self: center; justify-self: center;
-  width: 100%; height: 100%; max-height: min(64svh, 44vw); }
-.buehne__dampf { position: absolute; left: -15%; top: -60%; width: 130%; height: 160%; pointer-events: none; }
-.becher { position: relative; width: 100%; height: 100%; rotate: -4deg; translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 6px); transition: translate .6s var(--ease); }
-.becher__bild { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 100%; translate: -50% 0; opacity: 0; transform-origin: 50% 80%;
-  transition: opacity .45s var(--ease); }
-.is-gsap .becher__bild { transition: none; }
-.becher__bild[data-groesse="klein"] { height: 84%; }
-/* Der Becher steht leicht gedreht, dadurch liegt der Schnitt im Mix neben der Bildmitte. So trifft er die Farbgrenze dahinter. */
-.becher__bild[data-sorte="mix"][data-groesse="gross"] { translate: -47.4% 0; }
-.becher__bild[data-sorte="mix"][data-groesse="klein"] { translate: -48.6% 0; }
-.becher__bild.is-aktiv { opacity: 1; }
-@keyframes schweben { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(1.2deg); } }
-.js .becher { animation: schweben 6.5s ease-in-out infinite; }
-.buehne__text { grid-column: a / b; grid-row: text; z-index: 4; align-self: end; padding-top: clamp(8px, 2svh, 24px); }
+.buehne__zutaten { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .buehne__satz { max-width: 36ch; font-size: var(--step-lead); line-height: 1.3; font-weight: 500; text-wrap: pretty; }
-.buehne__aktion { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: clamp(16px, 2.4svh, 28px); }
-.buehne__aktion .knopf { background: var(--tinte); color: var(--grund); }
-@media (hover: hover) and (pointer: fine) { .buehne__aktion .knopf:hover { background: var(--tinte); transform: translateY(-2px); } }
-.buehne__zurueck { font-weight: 600; }
-.buehne__wahl { grid-column: mitte / -1; grid-row: text; z-index: 4; justify-self: end; align-self: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 12px; }
-.buehne__wahl fieldset, .buehne__sorten { margin: 0; padding: 0; border: 0; min-width: 0; }
-.buehne__reihe { grid-column: a / -1; grid-row: unten; z-index: 4; display: flex; align-items: flex-start; gap: 12px; padding-top: clamp(14px, 2.4svh, 28px); }
-.buehne__sorten { flex: 1 1 auto; }
-.buehne__leiste { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
-.waehler__preis { font: 900 var(--step-lead)/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
-.waehler__preis output { display: inline-block; }
-.buehne .segment, .buehne .chip { font-size: var(--step-small); }
-.knopf__preis { display: none; margin-left: 0.6em; padding-left: 0.6em; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.buehne__wahl fieldset { margin: 0; border: 0; min-width: 0; }
+.buehne .segment { font-size: var(--step-small); }
+.knopf__preis { margin-left: 0.35em; padding-left: 0.6em; font-variant-numeric: tabular-nums; opacity: 0.85; }
 
-/* Sortenseite: Name links oben, Becher rechts */
-.buehne--sorte { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: [kopf] var(--kopf-h) [reihe] minmax(220px, 1fr) [text] auto [unten] auto; }
-.buehne--sorte .buehne__titel { grid-column: 1 / span 7; grid-row: reihe; display: block; align-self: center; }
-.buehne--sorte .zeile--1 { white-space: normal; text-wrap: balance; }
-.buehne--sorte .buehne__becher { grid-column: 7 / -1; grid-row: reihe / unten; align-self: end; max-height: min(72svh, 44vw); margin-bottom: 1svh; }
-.buehne--sorte .buehne__text { grid-column: 1 / span 6; }
-.buehne--sorte .buehne__wahl { grid-column: 7 / -1; grid-row: unten; justify-self: end; padding-top: 20px; }
+/* ------------------------------------------------------------------ Die Theke im Startbild
+   Hinten die Farbwand mit dem Riesenwort, davor das Brett mit sechs Bechern, vorn die Auswahl.
+   Ebenen: Wand 0, „Warm“ 1, Brett 2, Becher 3, Dampf 4, Auswahl 5. */
+.buehne--theke { --name: 50px; --vorn: 80px; --unten: clamp(22px, 3.4svh, 38px); --klein: 0.47; --fuss: 0.42;
+  /* Höhe der Wand zwischen Kopf und Brett. Drei Viertel davon bekommt der Becher, der Rest bleibt für das Wort dahinter. */
+  --wandh: calc(100svh - var(--kopf-h) - var(--brett) - var(--name) - var(--vorn) - var(--unten));
+  --h: min(28vw, calc(var(--wandh) * 0.74)); --w: calc(var(--h) * 1.029); --c: calc(var(--w) * 0.47);
+  --neben-logo: calc(clamp(84px, 7vw, 112px) + clamp(18px, 2vw, 34px));
+  display: grid; min-height: 100svh; column-gap: clamp(20px, 3vw, 56px);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: [kopf] var(--kopf-h) [wand] minmax(calc(var(--h) * 0.9), 1fr) [brett] var(--brett) [name] var(--name) [front] auto [ende];
+  padding: 0 var(--rand) var(--unten); background: var(--brett-vorn); }
+.buehne__wand { grid-area: kopf / 1 / brett / -1; z-index: 0; position: relative; margin-inline: calc(var(--rand) * -1); background: var(--grund); transition: background-color .9s var(--ease-io); }
+.is-gsap .buehne__wand { transition: none; }
+.buehne--theke { transition: color .45s var(--ease-io) .3s; }
+.buehne__theke { grid-area: brett / 1 / ende / -1; z-index: 2; margin-inline: calc(var(--rand) * -1); margin-bottom: calc(var(--unten) * -1); }
 
-/* ------------------------------------------------------------------ Satz: aus dem Kessel */
+/* Der Titel liegt über Kopf- und Wandzeile, sonst würde er auf niedrigen Bildschirmen die Wand höher drücken */
+.buehne--theke .buehne__titel { grid-area: kopf / 1 / brett / -1; align-self: end; justify-self: center; display: flex; gap: 0.2em; margin-bottom: calc(var(--h) * 0.83);
+  font: 900 min(calc((100vw - 2 * var(--rand) - 16px) / var(--em, 5.9)), calc((var(--wandh) - var(--h) * 0.83) / 0.76)) / 0.74 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; }
+.zeile { display: block; z-index: 1; }
+
+.reihe { grid-area: kopf / 1 / front / -1; z-index: 3; min-width: 0; margin: 0 calc(var(--rand) * -1); padding: 0; border: 0; pointer-events: none; }
+.reihe__bahn { position: relative; display: flex; justify-content: center; height: 100%; }
+.platz { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: var(--c); cursor: pointer; pointer-events: auto; transition: translate .7s var(--ease); }
+.platz input { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--name); margin: 0; opacity: 0; cursor: pointer; }
+.platz__becher { position: relative; flex: none; width: var(--w); height: var(--h); margin-bottom: calc(var(--brett) * var(--fuss)); scale: var(--klein); transform-origin: 50% 100%; transition: scale .7s var(--feder); pointer-events: none; }
+.platz:has(input:checked) .platz__becher { scale: 1; }
+/* Schatten auf dem Brett: weich, direkt unter dem Becher */
+.platz__becher::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 66%; height: 26px; translate: -50% 42%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(9px); }
+.platz__bild { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 100%; translate: -50% 0; }
+.platz__bild[data-groesse="klein"] { height: 83%; }
+.buehne--theke[data-groesse="gross"] .platz__bild[data-groesse="klein"], .buehne--theke[data-groesse="klein"] .platz__bild[data-groesse="gross"] { display: none; }
+/* Die sechs stehen dicht beieinander, der gewählte braucht mehr Platz: links rückt nach links, rechts nach rechts */
+.platz:has(~ .platz input:checked) { translate: calc((var(--w) - var(--c)) / -2) 0; }
+.platz:has(input:checked) ~ .platz { translate: calc((var(--w) - var(--c)) / 2) 0; }
+.platz__name { display: flex; align-items: center; justify-content: center; height: var(--name); padding: 6px 4px 0; font: 700 1rem/1.05 var(--font-display); color: #C9D8CC; text-align: center; text-wrap: balance; transition: color .3s; }
+.platz:has(input:checked) .platz__name { color: var(--creme); font-size: 1.375rem; white-space: nowrap; }
+.platz:has(input:focus-visible) .platz__name { outline: 3px solid var(--gold); outline-offset: -4px; border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) { .platz:hover .platz__name { color: var(--creme); } .platz:not(:has(input:checked)):hover .platz__becher { scale: calc(var(--klein) * 1.06); } }
+.platz:active .platz__becher { transition-duration: var(--t-press); }
+/* Liegt frei in seiner Fläche: Eine Leinwand hat eine eigene Größe und würde sonst die Zeilen auseinanderdrücken */
+.buehne--theke .buehne__dampf { grid-area: kopf / 1 / brett / -1; z-index: 4; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.buehne--theke .buehne__satz, .buehne--theke .buehne__wahl { grid-row: front; z-index: 5; align-self: center; color: var(--creme); padding-top: 14px; }
+.buehne--theke .buehne__satz { grid-column: 1; max-width: 40ch; font-size: clamp(1.0625rem, 1.25vw, 1.375rem); }
+.buehne--theke .buehne__wahl { --tinte: var(--creme); --grund: var(--wald); --fokus: var(--gold); grid-column: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.buehne--theke .buehne__aktion { display: contents; }
+.buehne--theke .buehne__aktion .knopf { --fokus: var(--gold); grid-area: front / 3; z-index: 5; align-self: center; justify-self: end; margin-top: 14px; background: var(--gold); color: var(--ink); font-size: clamp(1.25rem, 1.6vw, 1.75rem); }
+@media (hover: hover) and (pointer: fine) { .buehne--theke .buehne__aktion .knopf:hover { background: #E6C687; } }
+/* Die Öffnungszeit steht oben neben dem Logo, wie das Schild an der Tür */
+.buehne--theke .buehne__aktion .status, .buehne--theke .buehne__zurueck { grid-row: kopf; grid-column: 1 / -1; z-index: 5; align-self: center; justify-self: start; margin-left: var(--neben-logo); color: var(--tinte); }
+.buehne--theke .buehne__aktion .status { max-width: 25em; }
+.buehne--theke .status[data-offen="true"]::before { background: currentColor; }
+
+/* Handy und Tablet hochkant: durchwischen. Der Becher in der Mitte zählt, die Nachbarn schauen klein von der Seite herein. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .buehne--theke { --h: clamp(140px, calc(100svh - 476px), 70vw); --c: max(56vw, calc(var(--h) * 0.88)); --klein: 0.7; --name: 46px; --unten: 16px; --neben-logo: 84px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: [kopf] var(--kopf-h) [wand] minmax(calc(var(--h) * 0.96), 1fr) [brett] var(--brett) [name] var(--name) [front] auto [satz] auto [wahl] auto [aktion] auto [ende]; }
+  .buehne--theke .buehne__titel { grid-area: wand / 1 / satz / -1; align-self: stretch; justify-self: stretch; display: grid; grid-template-rows: subgrid; gap: 0; margin: 0; font-size: inherit; line-height: inherit; }
+  .buehne--theke .zeile--1 { grid-row: 1; justify-self: center; padding-top: 0.02em; font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, 2.85)), 26svh); line-height: 0.86; }
+  .buehne--theke .zeile--2 { grid-row: 4; z-index: 5; color: var(--creme); font-size: clamp(3rem, 14.6vw, 8rem); line-height: 1; letter-spacing: -0.035em; padding-top: 0.04em; }
+  .reihe__bahn { justify-content: flex-start; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: calc((100vw - var(--c)) / 2); pointer-events: auto; }
+  .reihe__bahn::-webkit-scrollbar { display: none; }
+  .platz { scroll-snap-align: center; scroll-snap-stop: always; }
+  .platz:has(~ .platz input:checked), .platz:has(input:checked) ~ .platz { translate: none; }
+  .platz__name { height: 36px; margin: 8px 0 2px; padding: 0 16px; border-radius: 999px; font: 800 1.125rem/1 var(--font-display); white-space: nowrap; transition: background-color .3s, color .3s; }
+  .platz:has(input:checked) .platz__name { background: var(--creme); color: var(--ink); font-size: 1.125rem; }
+  .buehne--theke .buehne__satz { grid-area: satz / 1; max-width: 46ch; padding-top: 6px; font-size: 1.0625rem; line-height: 1.36; }
+  .buehne--theke .buehne__wahl { grid-area: wahl / 1; flex-wrap: nowrap; justify-content: space-between; gap: 8px; padding-top: 12px; }
+  .buehne--theke .buehne__aktion .knopf { grid-area: aktion / 1; justify-self: stretch; margin-top: 12px; font-size: var(--step-lead); }
+  /* Zwischen Logo und Menü. Liegt etwas in der Bestellung, braucht deren Knopf den Platz. */
+  .buehne--theke .buehne__aktion .status { width: calc(100% - 84px - 104px); max-width: none; text-align: center; }
+  .kopf.hat-bestellung ~ main .buehne--theke .buehne__aktion .status { display: none; }
+}
+/* Hohe Handys: Der freie Platz bleibt über dem Wort, nicht zwischen Wort und Becher */
+@media (max-width: 767px) and (orientation: portrait) and (min-height: 736px) {
+  .buehne--theke:not(.buehne--sorte) .zeile--1 { align-self: end; margin-bottom: calc(var(--h) * 0.8); }
+}
+/* Tablet hochkant: gleiche Bühne, mehr Luft */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .buehne--theke { --h: clamp(220px, calc(100svh - 600px), 54vw); --c: 46vw; --name: 58px; }
+  .buehne--theke .buehne__satz { font-size: var(--step-lead); max-width: 40ch; padding-top: 12px; }
+  .buehne--theke .buehne__wahl { justify-content: flex-start; gap: 14px; padding-top: 22px; }
+  .buehne--theke .buehne__aktion .knopf { justify-self: start; margin-top: 22px; }
+  .platz__name { height: 44px; padding: 0 22px; font-size: 1.5rem !important; }
+  .buehne--theke .buehne__aktion .status { grid-area: aktion / 1; justify-self: end; width: auto; margin: 22px 0 0; text-align: right; color: var(--creme); }
+  .kopf.hat-bestellung ~ main .buehne--theke .buehne__aktion .status { display: block; }
+}
+/* Schmale Handys: beide Auswahlfelder passen in allen drei Sprachen nebeneinander, ganz schmal untereinander */
+@media (max-width: 380px) { .buehne--theke .buehne__aktion .status { font-size: 0.8125rem; } }
+@media (max-width: 430px) {
+  .buehne--theke .segment { font-size: 0.8125rem; } .buehne--theke .segment span { padding-inline: clamp(0.5em, 2.1vw, 0.95em); }
+}
+@media (max-width: 350px) {
+  .buehne--theke .buehne__wahl { flex-wrap: wrap; justify-content: flex-start; }
+  .buehne--theke .buehne__aktion .status { display: none; }
+}
+/* Kleinstes Handy: Auf Türkisch und Englisch stehen die Auswahlfelder untereinander, dafür wird der Becher etwas kleiner */
+@media (max-width: 350px) and (max-height: 620px) {
+  :root:is(:lang(tr), :lang(en)) .buehne--theke { --h: 114px; --name: 42px; }
+  :root:is(:lang(tr), :lang(en)) .buehne--theke .buehne__satz { padding-top: 2px; font-size: 1rem; line-height: 1.3; }
+  :root:is(:lang(tr), :lang(en)) .buehne--theke .buehne__wahl { gap: 6px; padding-top: 8px; }
+  :root:is(:lang(tr), :lang(en)) .buehne--theke .buehne__aktion .knopf { margin-top: 8px; }
+}
+/* Quer gehaltenes Handy: alle sechs nebeneinander, vorn nur Auswahl und Knopf */
+@media (max-height: 500px) and (orientation: landscape) {
+  .buehne--theke { --kopf-h: 56px; --name: 34px; --vorn: 64px; --unten: 14px; --c: calc(var(--w) * 0.62); min-height: max(100svh, 340px); grid-template-columns: minmax(0, 1fr) auto; }
+  .buehne--theke .buehne__satz { display: none; }
+  .buehne--theke .buehne__wahl { grid-column: 1; justify-content: flex-start; flex-wrap: nowrap; padding-top: 6px; }
+  .buehne--theke .buehne__aktion .knopf { grid-column: 2; min-height: 46px; margin-top: 6px; font-size: 1.125rem; }
+  .buehne--theke .buehne__aktion .status { max-width: 16em; font-size: 0.8125rem; line-height: 1.2; }
+  .platz__name { font-size: 0.8125rem; } .platz:has(input:checked) .platz__name { font-size: 1rem; }
+}
+/* Der Mittelwert der Größe folgt dem Finger: läuft im Browser selbst, ohne Skript. Ohne diese Technik springt sie weich um. */
+@supports (animation-timeline: view(inline)) {
+  @media (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    .platz__becher { animation: platz-naehe linear both; animation-timeline: view(inline); transition: none; }
+  }
+}
+@keyframes platz-naehe { 0%, 16% { scale: 0.7; } 50% { scale: 1; } 84%, 100% { scale: 0.7; } }
+
+/* ------------------------------------------------------------------ So kommt sie in den Becher
+   Ohne Szene (kein Skript, weniger Bewegung): Überschrift, der gefüllte Becher, darunter die fünf Schritte als Liste.
+   Mit Szene: Der Becher steht auf dem Brett und füllt sich, hinter ihm steigt je Schritt eine neue Farbe mit ihrem Wort hoch. */
+.schicht { --tinte: var(--ink); position: relative; z-index: 1; background: var(--f-minze); color: var(--ink); }
+.schicht__wand--1 { --wand: var(--f-minze); --wort: var(--ink); }
+.schicht__wand--2 { --wand: var(--f-original); --wort: var(--ink); }
+.schicht__wand--3 { --wand: var(--f-lotus); --wort: var(--creme); }
+.schicht__wand--4 { --wand: var(--creme-2); --wort: var(--ink); }
+.schicht__wand--5 { --wand: var(--gold); --wort: var(--ink); }
+.schicht__h { font: 900 var(--step-head)/0.98 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.schicht__p { margin-top: 0.7em; max-width: 40ch; }
+.stapel { position: relative; aspect-ratio: 1757 / 1706; }
+.lage { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(var(--b) * 100%); max-width: none; height: auto; }
+/* Die Helva und ihre Oberfläche: szenen.js lässt beide im Becher hochsteigen. Die Innenform schneidet ab, was über die Pappe ragte. */
+.masse, .innenform { position: absolute; inset: 0; }
+.innenform { clip-path: polygon(3% 15.7%, 2.4% 17.7%, 2.8% 21.5%, 4.4% 25%, 5.6% 33.7%, 8.5% 58.1%, 11.2% 86.8%, 12.7% 89.9%, 20% 94.1%, 29.3% 96.9%, 40.4% 98.5%, 52.9% 98.8%, 66.5% 97.6%, 74.3% 95.9%, 81.3% 93.4%, 87.8% 89.2%, 88.5% 81.5%, 93% 43.3%, 95.6% 25.3%, 96.9% 21.4%, 97.3% 17.3%, 95.2% 15.1%, 89.2% 12.2%, 76.9% 9.6%, 62% 8.2%, 45.1% 7.9%, 29.5% 8.7%, 17.5% 10.3%, 7.9% 12.8%); }
+.broesel { position: absolute; left: 50%; top: 0; width: 5.6%; height: auto; opacity: 0; }
+
+/* Ruhezustand */
+.schicht:not(.is-live) .schicht__buehne { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding: var(--abschnitt) var(--rand); align-items: center; }
+.schicht:not(.is-live) .schicht__waende, .schicht:not(.is-live) .schicht__brett, .schicht:not(.is-live) .schicht__wahl { display: none; }
+.schicht:not(.is-live) .schicht__kopf { grid-column: 1 / span 6; align-self: end; }
+.schicht:not(.is-live) .schicht__becher { grid-column: 8 / -1; grid-row: 1 / span 2; padding-top: 34%; }
+.schicht:not(.is-live) .schicht__tee { display: none; }
+.schicht:not(.is-live) .schicht__liste { grid-column: 1 / span 6; align-self: start; display: grid; gap: 22px; margin-top: clamp(28px, 3vw, 44px); }
+.schicht:not(.is-live) .schicht__wort { font: 900 var(--step-lead)/1.1 var(--font-display); }
+.schicht:not(.is-live) .schicht__text { margin-top: 4px; max-width: 52ch; }
+
+/* Szene */
+.schicht.is-live { --brett-h: clamp(190px, 27svh, 240px); --bb: min(36vw, 52svh); }
+.schicht.is-live .schicht__buehne { background: var(--f-minze); }
+.schicht.is-live .schicht__waende { position: absolute; inset: 0 0 calc(var(--brett-h) - 1px); overflow: clip; }
+.schicht.is-live .schicht__wand { position: absolute; inset: 0; background: var(--wand); color: var(--wort); }
+/* Oberkante der neuen Farbe: eine Welle wie bei einer Flüssigkeit, die im Glas steigt */
+.schicht.is-live .schicht__wand:not(.schicht__wand--1) { inset-block: 0 -60px; }
+.schicht.is-live .schicht__wand:not(.schicht__wand--1)::before { content: ''; position: absolute; left: -10%; right: -10%; bottom: calc(100% - 1px); height: clamp(26px, 4vw, 60px); background: inherit;
+  -webkit-mask: var(--welle) 0 100% / clamp(320px, 50vw, 760px) 100% repeat-x; mask: var(--welle) 0 100% / clamp(320px, 50vw, 760px) 100% repeat-x;
+  --welle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V34C60 34 90 6 150 6s90 40 160 40S420 18 470 18s80 16 130 16V60Z'/%3E%3C/svg%3E"); }
+/* Computer: Das Wort endet dort, wo der Becher anfängt, sonst liest man „Toppi“ statt „Topping“ */
+.schicht__gross { position: absolute; left: calc(var(--rand) - 0.03em); bottom: calc(60px + var(--bb) * 0.52); font: 900 min(calc((56vw - var(--rand)) / var(--em, var(--em-q, 4))), 25vw, 41svh) / 0.74 var(--font-display); letter-spacing: -0.045em; white-space: nowrap; }
+.schicht__wand--1 .schicht__gross { bottom: calc(var(--bb) * 0.52); }
+.schicht.is-live .schicht__kopf { position: absolute; z-index: 6; left: var(--rand); top: clamp(24px, 4svh, 44px); right: var(--rand); color: var(--kopf-wort, var(--ink)); transition: color .4s; }
+.schicht.is-live .schicht__h { font-size: clamp(1.625rem, 2.6vw, 2.75rem); line-height: 1.02; }
+.schicht.is-live .schicht__p { display: none; }
+.schicht.is-live .schicht__becher { position: absolute; z-index: 3; left: 50%; bottom: calc(var(--brett-h) - var(--brett) * 0.62); width: var(--bb); translate: 4vw 0; }
+.schicht.is-live .stapel::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 66%; height: 30px; translate: -50% 42%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(10px); }
+.schicht__tee { position: absolute; left: 86%; bottom: -1%; width: 46%; max-width: none; height: auto; }
+.schicht.is-live .schicht__brett { position: absolute; z-index: 2; inset: auto 0 0; height: var(--brett-h); }
+.schicht.is-live .schicht__liste { position: absolute; z-index: 4; left: var(--rand); bottom: 0; width: min(44ch, 46vw); height: calc(var(--brett-h) - var(--brett)); color: var(--creme); }
+.schicht.is-live .schicht__stufe { position: absolute; inset: 0; display: flex; align-items: center; opacity: 0; visibility: hidden; translate: 0 10px; transition: opacity .35s var(--ease), translate .45s var(--ease), visibility 0s .35s; }
+.schicht.is-live .schicht__wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.schicht.is-live .schicht__text { font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.36; text-wrap: pretty; }
+.schicht[data-jetzt="1"] .schicht__stufe:nth-child(1), .schicht[data-jetzt="2"] .schicht__stufe:nth-child(2), .schicht[data-jetzt="3"] .schicht__stufe:nth-child(3),
+.schicht[data-jetzt="4"] .schicht__stufe:nth-child(4), .schicht[data-jetzt="5"] .schicht__stufe:nth-child(5) { opacity: 1; visibility: visible; translate: none; transition-delay: .12s, .12s, 0s; }
+.schicht[data-jetzt="3"] { --kopf-wort: var(--creme); }
+/* Die fünf Schritte als Sprungmarken auf dem Brett */
+.schicht__wahl { --fokus: var(--gold); position: absolute; z-index: 5; right: calc(var(--rand) - 14px); bottom: 0; height: calc(var(--brett-h) - var(--brett)); display: flex; align-items: center; color: #B9CDBF; }
+.schicht__wahl button { min-height: 48px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font: 800 clamp(1.125rem, 1.5vw, 1.5rem)/1 var(--font-display); white-space: nowrap; transition: color .3s; }
+.schicht__wahl button[aria-current] { color: var(--gold); }
+@media (hover: hover) and (pointer: fine) { .schicht__wahl button:hover { color: var(--creme); } }
+.schicht__wahl button:active { color: var(--creme); }
+
+@media (max-width: 1023px) {
+  /* 240px: Auf dem Brett haben drei Zeilen Text, die Schritte und die Menü-Leiste Platz. Der Becher bekommt, was die Wand dann noch hergibt:
+     Höhe minus Überschrift (66px) minus Riesenwort (gut ein Drittel der Textbreite), geteilt durch Höhe zu Breite des Bechers. */
+  .schicht.is-live { --brett-h: clamp(240px, 32svh, 300px); --unten: calc(70px + env(safe-area-inset-bottom, 0px));
+    --bb: min(76vw, 44svh, calc((100svh - var(--brett-h) - 66px - (100vw - 2 * var(--rand)) * 0.35) / 0.87)); }
+  .schicht.is-live .schicht__h { font-size: min(1.625rem, 6.6vw); }
+  .schicht.is-live .schicht__becher { translate: -50% 0; }
+  .schicht__gross { left: 50%; translate: -50% 0; bottom: calc(60px + var(--bb) * 0.87); font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-h, 4))), 46vw, 24svh); }
+  .schicht__wand--1 .schicht__gross { bottom: calc(var(--bb) * 0.87); }
+  .schicht.is-live .schicht__liste { width: auto; right: var(--rand); bottom: calc(var(--unten) + 46px); height: calc(var(--brett-h) - var(--brett) - 46px - var(--unten)); }
+  .schicht__tee { left: 72%; width: 37%; }
+  .schicht.is-live .schicht__stufe { align-items: flex-start; padding-top: 14px; }
+  .schicht.is-live .schicht__text { font-size: 1.125rem; }
+  /* unter der Leiste mit den Schritten bleibt Platz für die Menü-Leiste */
+  .schicht__wahl { left: 0; right: 0; bottom: var(--unten); height: 46px; justify-content: space-between; padding-inline: calc(var(--rand) - 9px); }
+  .schicht__wahl button { padding: 0 9px; font-size: clamp(0.8125rem, 4.2vw, 1.375rem); }
+  :lang(tr) .schicht__wahl { padding-inline: calc(var(--rand) - 6px); }
+  :lang(tr) .schicht__wahl button { padding: 0 6px; font-size: clamp(0.75rem, 3.95vw, 1.25rem); }
+}
+@media (max-width: 343px) {
+  .schicht.is-live { --brett-h: 232px; }
+  .schicht.is-live .schicht__text { font-size: 1rem; line-height: 1.32; }
+}
+@media (max-width: 767px) {
+  .schicht:not(.is-live) .schicht__buehne { display: block; padding-block: 72px 80px; }
+  .schicht:not(.is-live) .schicht__becher { width: 78%; margin: 24px auto 0; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .schicht.is-live { --brett-h: 104px; --bb: min(36vw, 56svh); }
+  .schicht.is-live .schicht__becher { left: 62%; }
+  .schicht__gross, .schicht__wand--1 .schicht__gross { left: var(--rand); translate: none; font-size: min(calc((50vw - var(--rand)) / var(--em, var(--em-h, 4))), 20vw, 40svh); bottom: 34px; }
+  .schicht__wand:not(.schicht__wand--1) .schicht__gross { bottom: 94px; }
+  .schicht.is-live .schicht__liste { right: 50%; bottom: 0; height: calc(var(--brett-h) - var(--brett)); }
+  .schicht.is-live .schicht__stufe { align-items: center; padding: 0; }
+  .schicht.is-live .schicht__text { font-size: 0.9375rem; line-height: 1.3; }
+  .schicht__wahl { left: auto; right: var(--rand); bottom: 14px; padding: 0; }
+  .schicht__wahl button, :lang(tr) .schicht__wahl button { font-size: 0.9375rem; padding: 0 7px; }
+}
+
+/* ------------------------------------------------------------------ Aus dem Kessel: der Satz und der Blick in den Becher */
 .satz { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center;
-  padding: var(--abschnitt) var(--rand); background: var(--wald); color: var(--creme); }
+  padding: var(--abschnitt) var(--rand); background: var(--wald); color: var(--creme); overflow: clip; }
 .satz__links { grid-column: 1 / span 7; }
 .satz__h { color: var(--gold); }
-.satz__text { margin-top: clamp(28px, 3vw, 44px); font: 800 clamp(1.75rem, 3.05vw, 2.75rem)/1.1 var(--font-display); letter-spacing: -0.02em; }
-.satz__zeile { display: block; }
-.satz__zeile:nth-child(2) { padding-left: 2.2em; color: var(--gold); }
-.satz__zeile:nth-child(3) { padding-left: 4.4em; }
-/* ungefüllt #7F8B7E auf Wald: 3,47:1, reicht für große fette Schrift; gefüllt Creme 10,8:1, Gold 6,3:1 */
+.satz__text { margin-top: clamp(24px, 2.6vw, 40px); font: 900 clamp(2rem, 4.5vw, 4.5rem)/1.04 var(--font-display); letter-spacing: -0.03em; }
+.satz__zeile { display: block; text-wrap: balance; }
+.satz__zeile:nth-child(2) { padding-left: 1.4em; color: var(--gold); }
+.satz__zeile:nth-child(3) { padding-left: 2.8em; }
+/* ungefüllt #7F8B7E auf Wald: 3,47 : 1, reicht für große fette Schrift; gefüllt Creme 10,8 : 1, Gold 6,3 : 1 */
 .satz__wort { white-space: nowrap; color: color-mix(in srgb, currentColor calc(var(--f, 1) * 100%), #7F8B7E); }
-.satz__notiz { margin-top: clamp(32px, 4vw, 56px); max-width: 44ch; }
-.satz__bilder { grid-column: 8 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
-.satz__bild { overflow: hidden; border-radius: var(--radius); }
-.satz__bild:nth-child(2) { margin-top: 22%; }
-.satz__bild img, .satz__bild .film { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.satz__bild--film { position: relative; }
-
-/* ------------------------------------------------------------------ Sechs Sorten: Kartenbahn */
-.sorten { position: relative; background: var(--creme); color: var(--ink); }
-.sorten__buehne { display: flex; align-items: center; padding: var(--abschnitt) 0; }
-.bahn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); padding: 0 var(--rand); width: 100%; }
-.bahn__kopf { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-bottom: clamp(24px, 4vw, 56px); }
-.bahn__kopf .kopfzeile { grid-column: 1 / span 6; }
-.bahn__satz { grid-column: 8 / span 5; font-size: var(--step-lead); line-height: 1.35; }
-.sk { min-width: 0; }
-.sk__karte { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(20px, 2vw, 32px); border-radius: var(--radius);
-  background: var(--sk); color: var(--ink); isolation: isolate; }
-.sk__karte--creme { color: var(--creme); }
-.sk__karte--mix { background: var(--f-original); }
-.sk__karte--mix::before { content: ''; position: absolute; inset: 0 0 0 50%; z-index: -1; border-radius: 0 var(--radius) var(--radius) 0; background: var(--f-pistazie); }
-.sk:nth-child(3) .sk__karte { rotate: -1.6deg; }
-.sk:nth-child(6) .sk__karte { rotate: 1.3deg; }
-.sk__bild { width: 76%; margin: 0 auto clamp(12px, 2vw, 24px); aspect-ratio: 1; }
-.sk__oben { width: 100%; height: 100%; object-fit: contain; }
-.sk__name { font: 900 var(--step-head)/0.94 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
-.sk__name a { text-decoration: none; }
-.sk__name a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); z-index: 0; }
-@media (hover: hover) and (pointer: fine) { .sk__name a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; } }
-.sk__sub { margin-top: 6px; font-weight: 600; }
-.bon { margin-top: auto; padding-top: clamp(16px, 2vw, 28px); font-variant-numeric: tabular-nums; position: relative; z-index: 1; pointer-events: none; }
-.bon div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
-.bon dd { font-weight: 700; }
-.sk__al { position: relative; z-index: 1; margin-top: 10px; font-size: var(--step-small); opacity: 0.85; }
-.sk__add { position: relative; z-index: 2; align-self: flex-start; margin-top: 16px; min-height: 44px; padding: 0.55em 1.1em; border: 0; border-radius: 999px;
-  background: currentColor; font-weight: 600; transition: transform var(--t-press) var(--ease); }
-.sk__add span { color: var(--sk); }
-.sk__karte--mix .sk__add span { color: var(--f-original); }
-.sk__add:active { transform: scale(0.96); }
-.sk__karte:active:not(:has(.sk__add:active)) { scale: 0.985; }
-.sk__karte { transition: scale var(--t-press) var(--ease); }
-
-/* Bahn als Szene: die Karten ziehen beim Scrollen nach links */
-.sorten.is-live .sorten__buehne { padding: var(--kopf-h) 0 var(--rand); height: 100svh; }
-.sorten.is-live .bahn-fenster { flex: 1 1 auto; min-width: 0; overflow: clip; padding-block: calc(3svh + 14px); }
-.sorten.is-live .bahn { display: flex; width: max-content; height: min(calc(100svh - var(--kopf-h) - var(--rand) - 6svh - 28px), 760px); align-items: stretch; gap: clamp(20px, 2.4vw, 40px); padding-inline: var(--rand); }
-.sorten.is-live .bahn__kopf { display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(8px, 4svh, 48px); align-items: flex-start; width: min(34vw, 520px); flex: none; margin: 0; padding-bottom: 8px; }
-.sorten.is-live .bahn__satz { margin-top: 20px; }
-.sorten.is-live .sk { flex: none; width: clamp(320px, 27vw, 440px); }
-.sorten.is-live .sk:nth-child(even) { margin-top: 3svh; margin-bottom: -3svh; }
-/* In der Bahn sind die Namen etwas kleiner: dann bleibt auch neben „Weiße Schokolade“ Platz für eine volle Draufsicht */
-.sorten.is-live .sk__name { font-size: clamp(1.75rem, min(1rem + 2.2vw, 5.2svh), 3.25rem); }
-.sorten.is-live .sk__bild { flex: 1 1 0; min-height: 0; width: 100%; aspect-ratio: auto; display: grid; place-items: center; grid-template-rows: minmax(0, 1fr); }
-.sorten.is-live .sk__oben { width: auto; max-width: 78%; height: 100%; min-height: 0; max-height: 100%; aspect-ratio: 1; }
-@media (max-height: 760px) { .sorten.is-live .sk__al { display: none; } .sorten.is-live .bon div { padding-block: 3px; } }
-
-/* ------------------------------------------------------------------ Ablauf: Akkordeon */
-.ablauf { position: relative; z-index: 2; padding: var(--abschnitt) var(--rand) calc(var(--abschnitt) * 0.8); background: var(--creme); color: var(--ink); }
-.ablauf__kopf { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-bottom: 64px; }
-.ablauf__kopf .kopfzeile { grid-column: 1 / span 5; }
-.ablauf__satz { grid-column: 7 / span 5; font-size: var(--step-lead); line-height: 1.35; }
-.akkordeon { display: flex; height: clamp(440px, 36vw, 560px); border-radius: var(--radius); overflow: hidden; }
-.stufe { position: relative; display: flex; flex: 1 1 0; min-width: 0; background: var(--ton); color: var(--creme); transition: flex-grow .45s var(--ease); }
-.stufe--1 { --ton: #10241B; } .stufe--2 { --ton: #1D3A2E; } .stufe--3 { --ton: #2E5141; } .stufe--4 { --ton: #4D735F; } .stufe--5 { --ton: #A9C3B2; color: var(--ink); }
-.stufe.is-offen { flex-grow: 7.4; }
-.stufe__name { position: absolute; inset: 0; z-index: 1; }
-.stufe__knopf { width: 100%; height: 100%; padding: 22px; border: 0; background: transparent; text-align: left; display: flex; align-items: flex-end;
-  font: 900 var(--step-lead)/1 var(--font-display); }
-.stufe__knopf span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
-.stufe.is-offen .stufe__name { position: static; inset: auto; }
-.stufe.is-offen .stufe__knopf { position: absolute; inset: 0 auto auto 0; width: auto; height: auto; padding: 28px; font-size: var(--step-head); cursor: default; align-items: flex-start; }
-.stufe.is-offen .stufe__knopf span { writing-mode: horizontal-tb; rotate: 0deg; }
-.stufe__inhalt { display: none; width: 100%; padding: 28px; gap: 28px; }
-.stufe.is-offen .stufe__inhalt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: 0; gap: 0; }
-.stufe__text { grid-column: 1; max-width: 34ch; font-size: var(--step-body); line-height: 1.5; padding: 120px 28px 28px; }
-.film { width: 100%; height: 100%; object-fit: cover; background: var(--wald-tief); }
-.film__knopf { position: absolute; right: 14px; bottom: 14px; color: var(--creme); --knopf-ton: rgb(16 36 27 / 0.6); }
-/* Die Schrittfotos sind klein (336 und 480 px breit). Als Karte im Hochformat werden sie kaum vergrößert und bleiben scharf. */
-.stufe__bild { grid-column: 2; align-self: center; height: calc(clamp(440px, 36vw, 560px) - 40px); aspect-ratio: 4 / 5; margin: 20px; border-radius: calc(var(--radius) - 12px); overflow: hidden; }
-.stufe__bild img { width: 100%; height: 100%; object-fit: cover; }
-.no-js .stufe__inhalt, .stufe__inhalt[hidden] { display: none; }
-
-/* ------------------------------------------------------------------ Tropfkante: Maraş-Eis schmilzt über die Kante */
-.tropfen { position: absolute; left: 0; right: 0; top: 100%; z-index: 3; width: 100%; height: clamp(56px, 9vw, 150px); fill: var(--tropfen, var(--creme)); pointer-events: none; overflow: visible; margin-top: -1px; }
-.tropfen__tropf { transform-box: fill-box; transform-origin: 50% 0; }
-
-/* ------------------------------------------------------------------ Mehr als Helva: Bild öffnet sich */
-.fenster { position: relative; z-index: 1; background: var(--wald); color: var(--creme); }
-.fenster__buehne { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; padding: calc(var(--abschnitt) + 4vw) var(--rand) var(--abschnitt); }
-.fenster__text { grid-column: 1 / span 5; position: relative; z-index: 2; }
-.fenster__satz { margin-top: 24px; max-width: 34ch; font-size: var(--step-lead); line-height: 1.35; }
-.fenster__bild { grid-column: 7 / -1; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius) var(--radius); overflow: hidden; }
-.fenster__bild img, .fenster__bild picture { width: 100%; height: 100%; object-fit: cover; }
-.fenster.is-live .fenster__buehne { display: block; padding: 0; height: 100svh; }
-.fenster.is-live .fenster__text { position: absolute; left: var(--rand); top: 50%; translate: 0 -50%; width: min(38vw, 560px); }
-.fenster.is-live .fenster__bild { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; border-radius: 0; clip-path: circle(var(--r, 16%) at var(--cx, 74%) var(--cy, 50%)); }
-
-/* ------------------------------------------------------------------ Theke: zwei Bretter, jedes Stück öffnet seine Zeile in der Karte
-   Drei Rasterzeilen je Brett: das Produkt, der Name, der Preis. Über Name und Preis liegt das Brett in zwei flachen Tönen,
-   oben die Fläche, auf der die Produkte stehen, darunter die Kante mit der Beschriftung. */
-.theke { position: relative; z-index: 1; padding: var(--abschnitt) 0; background: var(--creme-2); color: var(--ink); overflow: clip; }
-.theke__h { max-width: 18ch; padding-inline: var(--rand); }
-.regal { margin-top: clamp(36px, 4.5vw, 80px); }
-.regal__reihe { --brett: clamp(22px, 2.4vw, 36px); display: grid; grid-template: auto auto auto / repeat(6, minmax(0, 1fr)); padding-inline: var(--rand); }
-.regal__reihe::before { content: ''; grid-area: 2 / 1 / span 2 / -1; margin-inline: calc(var(--rand) * -1); background: var(--wald); box-shadow: inset 0 var(--brett) 0 #35594A; } /* taste-skill-ignore: Oberseite des Bretts, kein Schatten */
-.stueck { grid-row: 1 / span 3; grid-column: calc(var(--i) + 1); display: grid; grid-template-rows: subgrid; }
-.stueck__link { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; justify-items: center; color: var(--creme); text-align: center; text-decoration: none; }
-.stueck__platz { position: relative; z-index: 1; display: grid; place-items: end center; width: 100%; margin-bottom: calc(var(--brett) * -0.62); isolation: isolate; }
-.stueck__platz::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: calc(var(--b) * 0.8); height: 14px; translate: -50% 20%; border-radius: 50%; background: rgb(8 24 17 / 0.55); filter: blur(7px); }
-.stueck__bild { width: var(--b); height: auto; transition: translate .5s var(--feder), scale var(--t-press) var(--ease); }
-.stueck__name { align-self: end; margin-top: calc(var(--brett) + 16px); padding: 0 8px; background: var(--wald); font: 800 clamp(1.125rem, 1.45vw, 1.5rem)/1.1 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
-.stueck__preis { padding: 6px 8px 22px; background: var(--wald); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--gold); }
-.stueck__link:active .stueck__bild { scale: 0.96; }
-@media (hover: hover) and (pointer: fine) {
-  .stueck__link:hover .stueck__bild { translate: 0 -10px; }
-  .stueck__link:hover .stueck__name { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.16em; }
+.satz__notiz { margin-top: clamp(28px, 3.4vw, 52px); max-width: 44ch; }
+/* Der Film, gesehen durch die Öffnung eines Bechers: weißer Papierrand, innen ein weicher Schatten vom Rand auf die Helva */
+.blick { position: relative; grid-column: 8 / -1; justify-self: center; width: min(100%, 460px); aspect-ratio: 1; border-radius: 50%; background: #FBF8F1; box-shadow: 0 34px 60px -26px rgb(5 16 11 / 0.75); }
+.blick__film { position: absolute; inset: 4.6%; width: 90.8%; height: 90.8%; border-radius: 50%; object-fit: cover; object-position: 50% 42%; background: var(--wald-tief); }
+.blick::after { content: ''; position: absolute; inset: 4.6%; border-radius: 50%; box-shadow: inset 0 14px 26px -6px rgb(5 16 11 / 0.5), inset 0 0 0 1px rgb(5 16 11 / 0.12); pointer-events: none; }
+.blick__knopf { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: transparent; }
+.no-js .blick__knopf { display: none; }
+@media (max-width: 1023px) {
+  .satz__links { grid-column: 1 / span 7; } .satz__text { font-size: clamp(2rem, 4.4vw, 3.5rem); }
 }
-/* Auftritt: die Stücke werden nacheinander auf das Brett gestellt (app.js nimmt „wartet“ weg, sobald das Brett zu sehen ist) */
-.regal.wartet { opacity: 1; translate: none; }
-.regal .stueck__platz { transition: opacity .3s linear calc(var(--i) * 70ms), translate .8s var(--feder) calc(var(--i) * 70ms); }
-.regal.wartet .stueck__platz { opacity: 0; translate: 0 -56px; transition: none; }
+@media (max-width: 767px) {
+  .satz { display: block; padding-block: 84px 92px; }
+  .satz__zeile { display: inline; }
+  .satz__zeile:nth-child(2), .satz__zeile:nth-child(3) { padding-left: 0; }
+  .satz__text { font-size: clamp(2.125rem, 10vw, 3rem); text-wrap: pretty; }
+  .blick { width: min(86vw, 400px); margin: 44px auto 0; }
+}
 
-/* ------------------------------------------------------------------ Karte */
-.karte { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding: var(--abschnitt) var(--rand); background: var(--creme); color: var(--ink); }
-.karte__spalte { grid-column: 1 / span 7; container-type: inline-size; }
-.riesenwort { font: 900 var(--step-display)/0.8 var(--font-display); letter-spacing: -0.05em; margin: 0 0 28px -0.04em; }
-.balken { margin-top: 8px; border-radius: 28px; background: var(--creme-2); }
-.balken__kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 14px 22px 14px 26px; cursor: pointer; list-style: none;
-  font: 800 var(--step-lead)/1.15 var(--font-display); border-radius: 28px; transition: background-color .2s; }
-.balken__kopf::-webkit-details-marker { display: none; }
-@media (hover: hover) and (pointer: fine) { .balken__kopf:hover { background: color-mix(in srgb, var(--ink) 5%, var(--creme-2)); } }
-.balken__kopf:active { background: color-mix(in srgb, var(--ink) 9%, var(--creme-2)); }
-.balken__plus { position: relative; flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--ink); }
-.balken__plus::before, .balken__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2.5px; translate: -50% -50%; background: var(--creme); border-radius: 2px; transition: rotate .3s var(--ease); }
-.balken__plus::after { rotate: 90deg; }
-.balken[open] .balken__plus::after { rotate: 0deg; }
-.balken__inhalt { padding: 4px 26px 26px; }
-.balken:not([open]) .balken__inhalt { display: none; }
-.gruppe { margin: 22px 0 6px; font: 800 var(--step-body)/1.3 var(--font-display); color: var(--wald); }
-.posten { --bild: 76px; --luecke: 16px; }
-.posten > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 9px 0; }
-/* Mit Bild: dritte Spalte links für den Freigesteller, die Texte bleiben untereinander auf einer Kante */
-.posten--bilder > li { display: grid; grid-template-columns: var(--bild) minmax(0, 1fr) auto; align-items: center; gap: 2px var(--luecke); }
-.posten--bilder > li > .posten__name { grid-area: 1 / 2; }
-.posten--bilder > li > .posten__preis { grid-area: 1 / 3; }
-.posten--bilder > li > .posten__var { grid-column: 2 / -1; padding-left: 0; }
-.posten__bild, .gruppe__bild { width: 76px; height: 60px; object-fit: contain; }
-.posten__bild { grid-area: 1 / 1; }
-.gruppe--bild { display: flex; align-items: center; gap: 16px; }
-.gruppe--bild + .posten, .posten--bilder + .posten--zusatz, .gruppe--bild + .posten + .posten--zusatz { padding-left: calc(var(--bild) + var(--luecke)); }
-/* Sprung von der Theke: die gemeinte Zeile leuchtet kurz auf */
-.posten > li { position: relative; isolation: isolate; scroll-margin-top: calc(var(--kopf-h) + 40px); }
-.posten > li::before { content: ''; position: absolute; inset: 0 -12px; z-index: -1; border-radius: 16px; background: var(--gold); opacity: 0; transition: opacity 1.2s var(--ease); }
-.posten > li.is-gemeint::before { opacity: 0.55; transition-duration: .2s; }
-.posten__name { flex: 1 1 60%; font-weight: 600; }
-.posten__sub { display: block; font-weight: 400; color: var(--ink-weich); font-size: var(--step-small); }
-.posten__preis { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.posten__var { flex: 1 0 100%; padding-left: 16px; }
-.posten__var li { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; color: var(--ink-weich); }
-.preise { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.preise th, .preise td { padding: 10px 0; text-align: right; vertical-align: top; }
-.preise thead th { font-size: var(--step-small); font-weight: 600; color: var(--ink-weich); }
-.preise tbody th { text-align: left; font-weight: 600; }
-.preise td { font-weight: 700; padding-left: 16px; }
-.preise tbody th, .preise tbody td { padding-bottom: 0; }
-.preise .preise__ohne > * { padding-top: 3px; padding-bottom: 10px; font-weight: 400; color: var(--ink-weich); font-size: var(--step-small); }
-.hinweis { margin-top: 14px; color: var(--ink-weich); }
-.hinweis--gross { color: var(--ink); font-size: var(--step-lead); line-height: 1.35; }
-.feier__aktion { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.karte__legende { margin-top: 24px; font-size: var(--step-small); color: var(--ink-weich); max-width: 70ch; }
-.karte__bilder { grid-column: 9 / -1; position: sticky; top: calc(var(--kopf-h) + 24px); align-self: start; height: calc(100svh - var(--kopf-h) - 48px); max-height: 820px; border-radius: var(--radius); overflow: hidden; background: var(--creme-2); }
-.karte__bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.04; transition: opacity .6s var(--ease), scale 1.2s var(--ease); }
-.karte__bild.is-aktiv { opacity: 1; scale: 1; }
-/* Produkte aus der QR-Karte sind freigestellt und stehen ganz auf der Fläche */
-.karte__bild--frei { object-fit: contain; padding: 9%; background: var(--creme-2); }
+/* ------------------------------------------------------------------ Sechs Sorten: Farbtafeln von Kante zu Kante
+   Auf jedem Brett steht die Draufsicht wie ein Rad. Ohne Szene lassen sich die Tafeln von Hand zur Seite wischen. */
+.sorten { --brett-h: clamp(210px, 30svh, 270px); --rad: min(30vw, 45svh); position: relative; z-index: 1; background: var(--wald); color: var(--creme); }
+.sorten__buehne { overflow: clip; }
+.bahn-fenster { height: 100svh; min-height: 560px; }
+.sorten:not(.is-live) .bahn-fenster { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.sorten.is-live .bahn-fenster { min-height: 0; }
+.bahn { display: flex; width: max-content; height: 100%; will-change: transform; }
+.tafel + .tafel { margin-left: -1px; } /* sonst blitzt zwischen zwei Tafeln eine Haarlinie durch */
+.tafel { position: relative; flex: none; width: clamp(476px, 42vw, 760px); height: 100%; background: var(--sk); color: var(--tinte); overflow: clip; scroll-snap-align: start; }
+.tafel--ink { --tinte: var(--ink); } .tafel--creme { --tinte: var(--creme); }
+.tafel--mix { background: linear-gradient(90deg, var(--f-original) 50%, var(--f-pistazie) 50%); } /* taste-skill-ignore: harte Kante, zwei Farben wie im Becher */
+.tafel__inhalt { height: 100%; }
+.tafel__name { position: relative; z-index: 1; max-width: 100%; padding: clamp(26px, 4.4svh, 52px) clamp(20px, 2vw, 34px) 0; font: 900 min(clamp(2.75rem, 5.4vw, 6.25rem), 8.2svh)/0.86 var(--font-display); letter-spacing: -0.045em; hyphens: none; }
+.tafel__name a { text-decoration: none; }
+.tafel__name a::after { content: ''; position: absolute; inset: 0 0 -70svh; }
+@media (hover: hover) and (pointer: fine) { .tafel__name a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; } }
+.tafel__sub { position: relative; padding: 12px clamp(20px, 2vw, 34px) 0; max-width: 30ch; font-size: var(--step-lead); line-height: 1.25; font-weight: 500; }
+.tafel__rad { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--brett-h) - var(--brett) * 0.5); width: var(--rad); margin-left: calc(var(--rad) / -2); aspect-ratio: 1; pointer-events: none; }
+.tafel__rad::before { content: ''; position: absolute; inset: 2%; border-radius: 50%; box-shadow: 0 18px 30px rgb(6 20 14 / 0.36); }
+.tafel__oben { position: relative; width: 100%; height: 100%; }
+.tafel__brett { position: absolute; inset: auto 0 0; height: var(--brett-h); padding: calc(var(--brett) + 16px) clamp(20px, 2vw, 34px) 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: end; gap: 10px 20px; }
+.tafel__schatten { position: absolute; left: 50%; top: calc(var(--brett) * 0.32); width: calc(var(--rad) * 0.42); height: 18px; margin-left: calc(var(--rad) * -0.21); border-radius: 50%; background: rgb(6 20 14 / 0.55); filter: blur(7px); }
+.tafel__preise { width: 100%; max-width: 330px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tafel__preise th, .tafel__preise td { padding: 5px 0; text-align: right; }
+.tafel__preise thead th { font-size: var(--step-small); font-weight: 600; color: #B9CDBF; }
+.tafel__preise tbody th { text-align: left; font-weight: 600; }
+.tafel__preise td { padding-left: 16px; font: 800 1.25rem/1.2 var(--font-display); }
+.tafel__preise tr:last-child td { font: 500 1rem/1.2 var(--font-text); color: #DDE5DB; }
+.tafel__preise tr:last-child th { font-weight: 400; color: #DDE5DB; }
+.tafel__al { grid-column: 1; font-size: var(--step-small); color: #B9CDBF; }
+.tafel__add { grid-column: 2; grid-row: 1 / span 2; background: var(--gold); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .tafel__add:hover { background: #E6C687; } }
+.tafel__add:active { background: #E6C687; }
+/* Erste Tafel: die Ansage */
+.tafel--kopf { --tinte: var(--creme); width: clamp(360px, 36vw, 640px); background: var(--f-mokka); }
+/* Ein Wort je Zeile, das längere bestimmt die Größe: „flavours“ passt genauso in die Tafel wie „Sorten“ */
+.tafel__h { width: min-content; padding: clamp(26px, 4.4svh, 52px) 0 0 var(--rand); font: 900 min(calc((clamp(360px, 36vw, 640px) - var(--rand) - clamp(20px, 2vw, 34px)) / var(--em, var(--em-q, 3))), 8.4vw, 13svh, 9.5rem)/0.8 var(--font-display); letter-spacing: -0.05em; color: var(--gold); }
+.tafel__groessen { position: absolute; z-index: 1; left: var(--rand); right: clamp(20px, 2vw, 34px); bottom: calc(var(--brett-h) - var(--brett) * 0.6); display: flex; align-items: flex-end; justify-content: center; gap: 8%; }
+.groesse { position: relative; }
+.groesse--klein { width: min(31%, 17.4svh); } .groesse--gross { width: min(43%, 24svh); }
+.groesse::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 18px; translate: 0 34%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(8px); }
+.groesse__bild { position: relative; width: 100%; }
+.groesse__name { position: absolute; left: 50%; top: calc(100% + var(--brett) * 0.6 + 16px); translate: -50% 0; font: 800 clamp(1.25rem, 1.6vw, 1.625rem)/1 var(--font-display); color: var(--creme); }
+.tafel__satz { padding: 28px clamp(20px, 2vw, 34px) 0 var(--rand); max-width: 34ch; font-size: min(var(--step-lead), 2.9svh); line-height: 1.32; }
+
+:lang(tr) .tafel__h { margin-bottom: 14px; } /* Platz für die Häkchen von ç und ş */
+
+@media (max-width: 1180px) { .tafel__preise td { padding-left: 10px; } .tafel__add { padding-inline: 18px; } }
+@media (max-width: 1023px) {
+  .sorten { --rad: min(52vw, 40svh); }
+  .tafel { width: 60vw; } .tafel--kopf { width: 52vw; }
+  /* Preise und Knopf stehen untereinander */
+  .tafel__brett { grid-template-columns: minmax(0, 1fr); gap: 6px 16px; }
+  .tafel__preise { max-width: none; }
+  .tafel__al { align-self: center; }
+  .tafel__add { grid-column: 1; grid-row: auto; justify-self: stretch; min-height: 48px; }
+  .tafel__h { font-size: min(calc((52vw - var(--rand) - 24px) / var(--em, var(--em-h, 3))), 15vw); }
+}
+@media (max-width: 767px) {
+  .sorten { --brett-h: clamp(236px, 34svh, 276px); --rad: min(80vw, 42svh); }
+  .tafel { width: 88vw; } .tafel--kopf { width: 86vw; }
+  /* „Schokolade“ ist das längste Wort (4,9 em) und muss in die Tafel passen */
+  .tafel__name { font-size: clamp(2.6rem, calc((88vw - 34px) / 5.24), 5.25rem); padding: 28px 18px 0; } /* „Schokolade“ ist das breiteste Wort und behält rechts so viel Luft wie links */
+  .tafel__sub { padding: 10px 18px 0; font-size: 1.125rem; }
+  .tafel__h { font-size: min(calc((86vw - var(--rand) - 18px) / var(--em, var(--em-h, 3))), 26vw); padding: 28px 0 0 var(--rand); }
+  .tafel__satz { padding: 24px 18px 0 var(--rand); font-size: 1.1875rem; }
+  .tafel__brett { padding: calc(var(--brett) + 10px) 18px 0; }
+  .tafel__preise th, .tafel__preise td { padding: 3px 0; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .sorten { --brett-h: 146px; --rad: 44svh; }
+  .bahn-fenster { min-height: 0; }
+  .tafel { width: 66vw; } .tafel--kopf { width: 60vw; }
+  .tafel__name { max-width: 56%; padding-top: 18px; font-size: 2.5rem; } .tafel__sub { max-width: 50%; font-size: 1rem; }
+  .tafel__rad, .tafel__schatten { left: 74%; }
+  .tafel__brett { grid-template-columns: minmax(0, 1fr) auto; } .tafel__preise { max-width: 330px; }
+  .tafel__add { grid-column: 2; grid-row: 1 / span 2; justify-self: auto; }
+  .tafel__h { font-size: min(calc((60vw - var(--rand) - 20px) / var(--em, var(--em-h, 3))), 3.25rem); padding-top: 18px; } .tafel__satz { max-width: 56%; font-size: 0.9375rem; padding: 12px 0 0 var(--rand); }
+  .tafel__groessen { left: 58%; } .groesse--klein { width: 38%; } .groesse--gross { width: 53%; }
+  .tafel__preise th, .tafel__preise td { padding: 1px 0; } .tafel__brett { padding-top: calc(var(--brett) + 6px); gap: 4px 20px; }
+}
 
 /* ------------------------------------------------------------------ Ein Wort ist der Knopf */
-.band-rahmen { background: var(--creme); }
-.band { --wort: clamp(5rem, 23vw, 26rem); --satz: 2.2; --unter: 0; position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; min-height: max(60svh, calc(var(--wort) * (1.52 + var(--unter)))); padding: 28px var(--rand) calc(22px + var(--wort) * var(--unter));
+.band { --wort: clamp(5rem, 23vw, 26rem); --satz: 2.2; --unter: 0; --fokus: var(--ink); position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; min-height: max(60svh, calc(var(--wort) * (1.52 + var(--unter)))); padding: 28px var(--rand) calc(22px + var(--wort) * var(--unter));
   background: var(--gold); color: var(--ink); text-decoration: none; overflow: hidden; }
 /* Türkisch und Englisch sind kürzer: Der Satz bleibt links vom Becher, und „sipariş“ hat Unterlängen */
 :lang(tr) .band { --satz: 0.98; --unter: 0.2; }
@@ -438,56 +576,313 @@ button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user
   .band:hover .band__becher { rotate: -5deg; }
 }
 .band:focus-visible { --fokus: var(--gold); outline-offset: -6px; }
+@media (max-width: 767px) {
+  /* „bestellen“, „sipariş“ und „order“ sind verschieden lang (3,49 / 2,62 / 2,21 em) und füllen die Zeile trotzdem gleich aus */
+  .band { --wort: 25vw; min-height: max(38svh, calc(var(--wort) * (1.95 + var(--unter)) + 116px)); }
+  :lang(tr) .band { --wort: 33vw; }
+  :lang(en) .band { --wort: 38vw; }
+  .band__satz { max-width: 30ch; }
+  .band__pfeil { width: 32px; height: 32px; }
+  .band__becher { height: 1.3em; }
+}
+/* Das Riesenwort treibt beim Scrollen langsam gegen die Leserichtung, im Browser selbst, ohne Skript */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .band__wort { animation: treiben linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; } }
+}
+@keyframes treiben { from { transform: translateX(7%); } to { transform: translateX(-7%); } }
+@media (prefers-reduced-motion: reduce) { .band__becher { transition-duration: .01ms; } }
 
-/* ------------------------------------------------------------------ Geschichte */
-.geschichte { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center;
-  padding: var(--abschnitt) var(--rand); background: var(--wald); color: var(--creme); }
-.geschichte__bild { grid-column: 1 / span 5; overflow: hidden; border-radius: var(--radius); }
-.geschichte__bild img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.geschichte__text { grid-column: 7 / -1; max-width: 40rem; }
-.geschichte .kopfzeile { max-width: 14ch; margin-bottom: clamp(28px, 3vw, 44px); color: var(--gold); }
-.geschichte__text p { max-width: 58ch; line-height: 1.55; color: #E4DAC5; }
+/* ------------------------------------------------------------------ Mehr als Helva: Der Kreis öffnet sich */
+.fenster { position: relative; z-index: 1; background: var(--f-mokka); color: var(--creme); }
+.fenster__h { width: fit-content; font: 900 min(calc(51vw / var(--em, var(--em-q, 3.9))), 13vw)/0.84 var(--font-display); letter-spacing: -0.05em; color: var(--gold); white-space: pre; }
+.fenster__satz { max-width: 30ch; font: 800 clamp(1.5rem, 2.6vw, 2.75rem)/1.14 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+/* Ruhezustand: Überschrift, rundes Bild, Satz */
+.fenster:not(.is-live) .fenster__buehne { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; padding: var(--abschnitt) var(--rand); }
+.fenster:not(.is-live) .fenster__h { grid-column: 1 / span 7; }
+.fenster:not(.is-live) .fenster__bild { grid-column: 8 / -1; grid-row: 1 / span 2; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.fenster:not(.is-live) .fenster__satz { grid-column: 1 / span 6; margin-top: 28px; }
+.fenster__bild img, .fenster__bild picture { width: 100%; height: 100%; object-fit: cover; }
+/* Szene */
+.fenster.is-live .fenster__h { position: absolute; left: var(--rand); top: 50%; translate: 0 -54%; font-size: min(calc(51vw / var(--em, var(--em-q, 3.9))), 36svh); }
+.fenster.is-live .fenster__bild { position: absolute; inset: 0; clip-path: circle(var(--r, 21%) at var(--cx, 73%) var(--cy, 52%)); }
+.fenster.is-live .fenster__satz { position: absolute; left: var(--rand); bottom: clamp(28px, 6svh, 64px); opacity: 0; }
+/* Unten dunkelt das Foto ab, damit der Satz darauf sicher lesbar ist */
+.fenster__bild::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(20 8 6 / 0.86), rgb(20 8 6 / 0)); } /* taste-skill-ignore: Lesbarkeit auf dem Foto */
+.fenster:not(.is-live) .fenster__bild::after { content: none; }
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .fenster:not(.is-live) .fenster__buehne { display: block; padding-block: 84px; }
+  .fenster:not(.is-live) .fenster__bild { width: 86%; margin: 36px auto 0; }
+  .fenster.is-live .fenster__h { top: clamp(40px, 7svh, 64px); translate: none; font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-h, 3.9))), 17svh); }
+  .fenster__h { font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-h, 3.9))), 17svh); }
+  .fenster.is-live .fenster__satz { right: var(--rand); max-width: none; font-size: clamp(1.0625rem, 4.8vw, 1.5rem); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ------------------------------------------------------------------ Die Regale
+   Sechs Fächer übereinander wie in der Vitrine: Farbwand mit Riesenwort, davor die Produkte auf dem Brett, Name und Preis auf der
+   Vorderkante. Handy: Die Reihe lässt sich zur Seite wischen und zieht beim Scrollen von selbst ein Stück mit. */
+.regale { position: relative; z-index: 1; }
+.regal { --kante: 104px; --zug: 9vw; position: relative; padding-top: clamp(44px, 5.4vw, 92px); color: var(--tinte); overflow: clip; view-timeline: --regal block;
+  background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% var(--kante) no-repeat, linear-gradient(var(--brett-oben) 0 0) 0 calc(100% - var(--kante) + 1px) / 100% var(--brett) no-repeat, var(--wand); } /* taste-skill-ignore: Flächen, kein Verlauf */
+/* Das Brett darüber wirft einen weichen Schatten auf die Wand */
+.regal + .regal::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(18px, 2.2vw, 34px); background: linear-gradient(rgb(6 20 14 / 0.26), rgb(6 20 14 / 0)); } /* taste-skill-ignore: Schlagschatten des Bretts */
+.regal__h { padding-inline: var(--rand); margin: 0 0 -0.42em -0.03em; font: 900 min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-q, 6))), 21vw) / 0.82 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; width: fit-content; }
+.regal__reihe { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 64px var(--rand) 0; margin-top: -64px; }
+.stueck { display: grid; }
+.stueck__link { --fokus: var(--gold); display: grid; grid-template: 1fr var(--kante) / minmax(0, 1fr); justify-items: center; color: var(--creme); text-align: center; text-decoration: none; }
+.stueck__platz { position: relative; z-index: 1; grid-row: 1; display: grid; place-items: end center; width: 100%; margin-bottom: calc(var(--brett) * 0.38); isolation: isolate; }
+.stueck__platz::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: calc(var(--b) * 0.78); height: 18px; translate: -50% 26%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(8px); }
+.stueck__bild { width: var(--b); height: auto; transform-origin: 50% 100%; transition: translate .5s var(--feder), scale var(--t-press) var(--ease); }
+.stueck__platz, .stueck__name, .stueck__preis { grid-column: 1; }
+.stueck__name, .stueck__preis { grid-row: 2; }
+.stueck__name { align-self: start; padding: 16px 6px 0; font: 800 clamp(1.0625rem, 1.4vw, 1.5rem)/1.12 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.stueck__preis { align-self: end; padding: 0 6px 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--gold); }
+.stueck__link:active .stueck__bild { scale: 0.95; }
+@media (hover: hover) and (pointer: fine) {
+  .stueck__link:hover .stueck__bild { translate: 0 -12px; }
+  .stueck__link:hover .stueck__name { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.16em; }
+}
+/* Auftritt: Die Stücke werden nacheinander auf das Brett gestellt (app.js nimmt „wartet“ weg, sobald das Brett zu sehen ist) */
+.regal .stueck__platz { transition: opacity .3s linear calc(var(--i) * 60ms), translate .8s var(--feder) calc(var(--i) * 60ms); }
+.regal.wartet .stueck__platz { opacity: 0; translate: 0 -56px; transition: none; }
+
+@media (max-width: 1023px) {
+  .regal { --kante: 100px; --zug: 34vw; }
+  .regal__h { font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-h, 6))), 36vw); }
+  /* Das Wischfeld ragt links und rechts über den Bildschirm hinaus: So sieht man seine Kanten nicht, wenn es beim Scrollen mitzieht */
+  .regal__reihe { --vor: 42vw; --nach: 16vw; width: calc(100% + var(--vor) + var(--nach)); margin-left: calc(var(--vor) * -1); padding-inline: calc(var(--vor) + var(--rand)) calc(var(--nach) + var(--rand)); scroll-padding-inline: var(--vor) var(--nach);
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: clamp(150px, 41vw, 260px); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .regal__reihe::-webkit-scrollbar { display: none; }
+  .regal--flach .regal__reihe { grid-auto-columns: clamp(200px, 60vw, 360px); }
+}
+@media (max-width: 767px) { .regal { padding-top: 48px; } .regal__h { margin-bottom: -0.6em; } }
+/* Beim Scrollen laufen die Stücke nach links ein und kommen in der Bildmitte zur Ruhe, das Wort dahinter schiebt sich leicht dagegen. Hängt nur
+   am Scrollen und läuft im Browser selbst; wer weniger Bewegung will oder die Technik nicht hat, sieht die Reihe ruhig stehen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .regal__reihe { animation: zieht-ein linear both; animation-timeline: --regal; }
+    .regal__h { animation: wort-dagegen linear both; animation-timeline: --regal; }
+  }
+}
+@keyframes zieht-ein { 0% { translate: var(--zug) 0; } 26% { translate: calc(var(--zug) * 0.42) 0; } 50% { translate: calc(var(--zug) * 0.04) 0; } 100% { translate: calc(var(--zug) * -0.26) 0; } }
+/* Das Wort bleibt dabei immer ganz zu sehen: höchstens so weit, wie neben ihm Rand frei ist */
+@keyframes wort-dagegen { from { translate: calc(var(--rand) * -0.4) 0; } to { translate: calc(var(--rand) * 0.85) 0; } }
+
+/* ------------------------------------------------------------------ Das Schild zu einem Stück
+   Handy: kommt von unten herein. Computer: steht in der Mitte, links das Stück auf seinem Brett, rechts der Text. */
+.blatt { --fokus: var(--ink); width: min(980px, 100% - 64px); max-width: none; height: fit-content; max-height: min(720px, 100svh - 64px); margin: auto; padding: 0; border: 0; border-radius: var(--radius); background: var(--creme); color: var(--ink); overflow: hidden;
+  transition: translate .5s var(--ease), opacity .3s, display .5s allow-discrete, overlay .5s allow-discrete; }
+.blatt:not([open]) { display: none; opacity: 0; translate: 0 40px; }
+@starting-style { .blatt[open] { opacity: 0; translate: 0 40px; } }
+.blatt::backdrop { background: rgb(16 36 27 / 0.62); transition: background-color .4s, display .4s allow-discrete, overlay .4s allow-discrete; }
+@starting-style { .blatt[open]::backdrop { background: rgb(16 36 27 / 0); } }
+.blatt__rolle { display: grid; grid-template-columns: 1fr 1fr; max-height: inherit; overflow-y: auto; overscroll-behavior: contain; }
+.blatt__wand { position: relative; min-height: 460px; background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% 52px no-repeat, linear-gradient(var(--brett-oben) 0 0) 0 calc(100% - 52px) / 100% 36px no-repeat, var(--wand, var(--creme-2)); } /* taste-skill-ignore: Flächen, kein Verlauf */
+.blatt__wand::after { content: ''; position: absolute; left: 50%; bottom: 58px; width: 46%; height: 20px; translate: -50% 0; border-radius: 50%; background: rgb(6 20 14 / 0.55); filter: blur(9px); }
+.blatt__bild { position: absolute; z-index: 1; left: 8%; right: 8%; bottom: 66px; width: 84%; height: calc(100% - 66px - 34px); object-fit: contain; object-position: 50% 100%; }
+.blatt__feld { padding: clamp(28px, 3.2vw, 44px) clamp(24px, 3vw, 40px) 32px; align-self: center; }
+.blatt__h { padding-right: 48px; font: 900 clamp(2rem, 3.4vw, 3rem)/0.98 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; outline: 0; }
+.blatt__sub { margin-top: 10px; color: var(--ink-weich); }
+.blatt__info { margin-top: 14px; max-width: 46ch; }
+.blatt__sorten { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.blatt__sorten:empty { display: none; }
+.blatt__sorten button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--creme-2); font-weight: 600; transition: background-color .2s, color .2s, transform var(--t-press) var(--ease); }
+.blatt__sorten button[aria-pressed="true"] { background: var(--ink); color: var(--creme); }
+.blatt__sorten button:active { transform: scale(0.96); }
+.blatt__preise { margin-top: 20px; font-variant-numeric: tabular-nums; }
+.blatt__preise > div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 7px 0; }
+.blatt__preise dt { font-weight: 600; }
+.blatt__preise dd { font: 900 1.5rem/1.1 var(--font-display); white-space: nowrap; }
+.blatt__al { margin-top: 14px; font-size: var(--step-small); color: var(--ink-weich); }
+.blatt__al:empty, .blatt__sub:empty, .blatt__info:empty { display: none; }
+.blatt__aktion { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.zu.blatt__zu { position: absolute; z-index: 3; right: 16px; top: 16px; background: #FFFCF5; }
+@media (max-width: 767px) {
+  .blatt { width: 100%; max-height: 92svh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .blatt:not([open]) { opacity: 1; translate: 0 100%; }
+  @starting-style { .blatt[open] { opacity: 1; translate: 0 100%; } }
+  .blatt__rolle { grid-template-columns: minmax(0, 1fr); }
+  .blatt__wand { min-height: 0; height: clamp(200px, 36svh, 330px); background-size: 100% 14px, 100% 30px, auto; background-position: 0 100%, 0 calc(100% - 14px), 0 0; }
+  .blatt__wand::after { bottom: 18px; }
+  .blatt__bild { bottom: 24px; height: calc(100% - 24px - 26px); }
+  .blatt__feld { align-self: start; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .blatt__info, .blatt__sorten, .blatt__preise { margin-top: 14px; } .blatt__preise > div { padding: 5px 0; } .blatt__al { margin-top: 10px; } .blatt__aktion { margin-top: 18px; }
+  .blatt__h { padding-right: 0; font-size: clamp(2rem, 9.6vw, 2.75rem); }
+  .blatt__aktion .knopf { flex: 1 1 100%; white-space: normal; }
+}
+
+/* ------------------------------------------------------------------ Karte
+   Jede Kategorie ist ein Farbband von Kante zu Kante, an seinem Ende steht ein Stück daraus. Aufgeklappt kommt der Inhalt auf Creme.
+   Computer: rechts steht das Produkt der offenen Kategorie groß auf seinem Brett und bleibt beim Lesen stehen. */
+.karte { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--creme); color: var(--ink); }
+.karte__spalte { min-width: 0; }
+.riesenwort { padding: clamp(64px, 8vw, 150px) var(--rand) clamp(26px, 3vw, 52px); margin-left: -0.05em; font: 900 clamp(5.5rem, 17vw, 17rem)/0.76 var(--font-display); letter-spacing: -0.05em; }
+.balken { --band: var(--f-pistazie); --bandschrift: var(--ink); }
+.balken--desserts { --band: var(--f-weisse-schokolade); }
+.balken--herzhaft { --band: #DBB46B; }
+.balken--heiss { --band: var(--f-mokka); --bandschrift: var(--creme); }
+.balken--kalt { --band: var(--f-minze); }
+.balken--feier { --band: var(--f-lotus); --bandschrift: var(--creme); }
+.balken__kopf { --fokus: var(--bandschrift); position: relative; display: flex; align-items: center; gap: 16px; min-height: clamp(112px, 10.4vw, 172px); padding: 0 var(--rand); background: var(--band); color: var(--bandschrift); cursor: pointer; list-style: none;
+  font: 900 clamp(2rem, 4.2vw, 4.25rem)/0.94 var(--font-display); letter-spacing: -0.035em; }
+.balken__kopf::-webkit-details-marker { display: none; }
+.balken__kopf:focus-visible { outline-offset: -6px; }
+.balken__kopf > span:first-child { flex: 1 0 auto; max-width: 62%; text-wrap: balance; }
+:lang(tr) .balken__kopf { line-height: 1.14; } /* sonst sitzt der Punkt des İ unter dem S und macht ein Ş daraus */
+.balken__bild { position: relative; flex: 0 1 auto; min-width: 0; margin-left: auto; align-self: flex-end; width: auto; height: calc(clamp(112px, 10.4vw, 172px) * 0.86); max-width: 34%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: scale .6s var(--feder); }
+@media (hover: hover) and (pointer: fine) { .balken__kopf:hover .balken__bild { scale: 1.07; } }
+.balken__kopf:active .balken__bild { scale: 0.96; transition-duration: var(--t-press); }
+.balken__plus { position: relative; flex: none; width: 44px; height: 44px; border-radius: 999px; background: var(--bandschrift); }
+.balken__plus::before, .balken__plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 3px; translate: -50% -50%; background: var(--band); border-radius: 2px; transition: rotate .4s var(--ease); }
+.balken__plus::after { rotate: 90deg; }
+.balken[open] .balken__plus::after { rotate: 0deg; }
+.balken__inhalt { --bild: 88px; --luecke: 18px; padding: 22px var(--rand) 44px; }
+/* Aufklappen: Die Höhe gleitet, wo der Browser das kann */
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .balken { interpolate-size: allow-keywords; }
+    .balken::details-content { height: 0; overflow: clip; transition: height .55s var(--ease), content-visibility .55s allow-discrete; }
+    .balken[open]::details-content { height: auto; }
+  }
+}
+.gruppe { margin: 26px 0 6px; font: 800 1.375rem/1.2 var(--font-display); color: var(--ink); }
+.gruppe:first-child { margin-top: 0; }
+.posten > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0; }
+/* Mit Bild: dritte Spalte links für den Freigesteller, die Texte bleiben untereinander auf einer Kante */
+.posten--bilder > li { display: grid; grid-template-columns: var(--bild) minmax(0, 1fr) auto; align-items: center; gap: 2px var(--luecke); }
+.posten--bilder > li > .posten__name { grid-area: 1 / 2; }
+.posten--bilder > li > .posten__preis { grid-area: 1 / 3; }
+.posten--bilder > li > .posten__var { grid-column: 2 / -1; padding-left: 0; }
+.posten__bild, .gruppe__bild { width: var(--bild); height: 72px; object-fit: contain; }
+.posten__bild { grid-area: 1 / 1; }
+.gruppe--bild { display: flex; align-items: center; gap: var(--luecke); }
+.gruppe--bild + .posten, .posten--bilder + .posten--zusatz, .gruppe--bild + .posten + .posten--zusatz { padding-left: calc(var(--bild) + var(--luecke)); }
+/* Sprung vom Regal: die gemeinte Zeile leuchtet kurz auf */
+.posten > li { position: relative; isolation: isolate; scroll-margin-top: calc(var(--kopf-h) + 40px); }
+.posten > li::before { content: ''; position: absolute; inset: 0 -12px; z-index: -1; border-radius: 16px; background: var(--gold); opacity: 0; transition: opacity 1.2s var(--ease); }
+.posten > li.is-gemeint::before { opacity: 0.55; transition-duration: .2s; }
+.posten__name { flex: 1 1 60%; font-weight: 600; }
+.posten__sub { display: block; font-weight: 400; color: var(--ink-weich); font-size: var(--step-small); }
+.posten__preis { font: 800 1.1875rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.posten__var { flex: 1 0 100%; padding-left: 16px; }
+.posten__var li { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; color: var(--ink-weich); }
+.posten__var .posten__preis { color: var(--ink); }
+.preise { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.preise th, .preise td { padding: 12px 0 0; text-align: right; vertical-align: top; }
+.preise thead th { padding-top: 0; font-size: var(--step-small); font-weight: 600; color: var(--ink-weich); }
+.preise tbody th { text-align: left; font: 800 1.25rem/1.2 var(--font-display); }
+.preise td { padding-left: 16px; font: 800 1.25rem/1.2 var(--font-display); }
+.preise .al { font: 400 var(--step-small)/1.2 var(--font-text); }
+.preise .preise__ohne > * { padding-top: 2px; font: 400 var(--step-small)/1.5 var(--font-text); color: var(--ink-weich); }
+.hinweis { margin-top: 18px; max-width: 60ch; color: var(--ink-weich); }
+.hinweis--gross { margin-top: 0; color: var(--ink); font-size: var(--step-lead); line-height: 1.35; }
+.feier__aktion { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.karte__legende { padding: 26px var(--rand) clamp(64px, 7vw, 120px); font-size: var(--step-small); color: var(--ink-weich); max-width: 76ch; }
+/* Die Wand rechts */
+.karte__bilder { --kante: clamp(72px, 11svh, 116px); position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--wand, var(--f-pistazie)); transition: background-color .6s var(--ease); }
+.karte__bilder::after { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--kante) + var(--brett)); background: linear-gradient(var(--brett-oben) 0 0) 0 0 / 100% var(--brett) no-repeat, var(--brett-vorn); } /* taste-skill-ignore: zwei Flächen, kein Verlauf */
+.karte__bild { position: absolute; z-index: 1; left: 9%; right: 9%; bottom: calc(var(--kante) + var(--brett) * 0.4); width: 82%; height: 62svh; object-fit: contain; object-position: 50% 100%; opacity: 0; scale: 0.86; transform-origin: 50% 100%; filter: drop-shadow(0 12px 12px rgb(6 20 14 / 0.3)); transition: opacity .28s var(--ease), scale .6s var(--feder); }
+.karte__bild.is-aktiv { opacity: 1; scale: 1; }
+@media (max-width: 1023px) {
+  .karte { display: block; }
+  .karte__bilder { display: none; }
+  .riesenwort { font-size: clamp(6rem, 30vw, 15rem); }
+  .balken__kopf { font-size: clamp(1.625rem, 9.2vw, 4rem); gap: 10px; }
+}
+@media (max-width: 767px) {
+  .balken__inhalt { --bild: 72px; --luecke: 12px; padding-block: 18px 36px; }
+  .balken__plus { width: 40px; height: 40px; }
+  .posten__bild, .gruppe__bild { height: 60px; }
+}
+
+/* ------------------------------------------------------------------ Geschichte: das Foto füllt sein Fach von Kante zu Kante */
+.geschichte { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); background: var(--wald); color: var(--creme); }
+.geschichte__bild { position: relative; min-height: min(100svh, 62vw); overflow: clip; }
+.geschichte__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.geschichte__text { align-self: center; padding: var(--abschnitt) clamp(24px, 6vw, 110px); }
+.geschichte__h { margin-bottom: clamp(28px, 3vw, 48px); font: 900 clamp(3rem, 5.6vw, 6.25rem)/0.9 var(--font-display); letter-spacing: -0.04em; color: var(--gold); text-wrap: balance; }
+.geschichte__text p { max-width: 54ch; line-height: 1.55; color: #E4DAC5; }
 .geschichte__text p + p { margin-top: 1em; }
-.geschichte__lead { font-size: var(--step-lead); line-height: 1.38 !important; color: var(--creme) !important; }
-.geschichte__mehr { margin-top: clamp(24px, 3vw, 36px) !important; }
+.geschichte__text .geschichte__lead { font-size: var(--step-lead); line-height: 1.38; color: var(--creme); }
+.geschichte__text .geschichte__mehr { margin-top: clamp(24px, 3vw, 36px); }
 .geschichte__mehr a { font-weight: 600; color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 @media (hover: hover) and (pointer: fine) { .geschichte__mehr a:hover { color: var(--creme); } }
+@media (max-width: 767px) {
+  .geschichte { display: block; }
+  .geschichte__bild { min-height: 0; height: 122vw; max-height: 92svh; }
+  .geschichte__text { position: relative; padding: calc(var(--brett) + 40px) var(--rand) 88px; }
+  /* Auf dem Handy ist der Text die Vorderkante eines Bretts unter dem Foto */
+  .geschichte__text::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--brett); background: var(--brett-oben); }
+  .geschichte__h { font-size: clamp(2.875rem, 13.4vw, 4.5rem); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .geschichte__bild img { animation: ruhe linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; } }
+}
+@keyframes ruhe { from { scale: 1.16; } to { scale: 1; } }
 
-/* ------------------------------------------------------------------ Besuch */
-.besuch { position: relative; z-index: 2; background: var(--creme); color: var(--ink); padding-top: clamp(48px, 6vw, 96px); }
-.besuch__zeile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; min-height: clamp(84px, 10.4vw, 150px); padding: clamp(28px, 4vw, 56px) var(--rand) 16px;
-  font: 600 var(--step-head)/1 var(--font-display); letter-spacing: -0.025em; }
+/* ------------------------------------------------------------------ Besuch: Adresse, Zeiten und Telefon als große Zeilen */
+.besuch { position: relative; z-index: 3; background: var(--creme); color: var(--ink); }
+.besuch__zeile { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; min-height: clamp(96px, 10.4vw, 160px); padding: clamp(30px, 4vw, 60px) var(--rand) 18px;
+  font: 900 clamp(2.125rem, 1.2rem + 3.7vw, 4.75rem)/0.98 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
 .besuch__zeile:nth-child(even) { background: var(--creme-2); }
 .besuch__zeile a { text-decoration: none; }
-@media (hover: hover) and (pointer: fine) { .besuch__zeile a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; } }
 .besuch__klein { font: 600 var(--step-lead)/1.25 var(--font-text); letter-spacing: 0; color: var(--ink-weich); }
 .besuch__ziel { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; }
 .besuch__mehr { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .besuch__mehr svg { width: 0.8em; height: 0.8em; transition: translate .35s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .besuch__ziel:hover .besuch__mehr svg { translate: 4px -4px; } }
-@media (hover: hover) and (pointer: fine) { .besuch__zeile .besuch__ziel:hover { text-decoration: none; } }
-@media (hover: hover) and (pointer: fine) { .besuch__zeile .besuch__ziel:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 0.05em; } }
-.besuch__zeile .status { color: var(--ink); }
-.besuch__zeile--zeiten { column-gap: 1.1em; }
+@media (hover: hover) and (pointer: fine) {
+  .besuch__ziel:hover .besuch__mehr svg { translate: 4px -4px; }
+  .besuch__ziel:hover > span:first-child { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
+}
+.besuch__zeile .status { padding-left: 1.05em; text-indent: -1.05em; color: var(--ink); }
+.besuch__zeile--zeiten { column-gap: 1.1em; justify-content: flex-start; }
 /* Der Punkt steht in der Lücke vor der Zeit und zählt nicht zur Breite. Beginnt eine Zeit eine neue Zeile,
    blendet app.js ihn aus (is-zeilenanfang), sonst stünde er am Zeilenanfang. */
 .besuch__tage { position: relative; white-space: nowrap; }
 .besuch__tage + .besuch__tage::before { content: '·'; position: absolute; right: 100%; width: 1.1em; text-align: center; }
 .besuch__tage.is-zeilenanfang::before { visibility: hidden; }
-.besuch__zeile--zeiten { justify-content: flex-start; }
 .besuch__zeile--zeiten .status { margin-left: auto; font: 600 var(--step-lead)/1.25 var(--font-text); }
-.besuch__zeile--gruss { align-items: center; justify-content: flex-start; padding-bottom: clamp(56px, 6vw, 96px); }
+/* Zum Schluss die Begrüßung: das Wort groß, daneben steht der Çay schon bereit */
+.besuch__zeile--gruss { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 14px clamp(24px, 3vw, 56px); padding: clamp(40px, 5vw, 80px) var(--rand) 0; }
+.besuch__merhaba { padding-bottom: clamp(36px, 4.6vw, 80px); font-size: clamp(4.5rem, 14vw, 16rem); line-height: 0.76; letter-spacing: -0.05em; }
+.besuch__platz { display: grid; justify-items: start; gap: 14px; padding-bottom: clamp(36px, 4.6vw, 80px); }
 .besuch__zeile--gruss .knopf { letter-spacing: 0; }
-.besuch__zeile--gruss .besuch__klein { margin-left: auto; }
+.besuch__glas { width: clamp(130px, 16vw, 280px); height: auto; margin: 0 clamp(0px, 3vw, 64px) -2px 0; }
+@media (max-width: 1023px) {
+  .besuch__zeile--gruss { grid-template-columns: minmax(0, 1fr) auto; gap: 18px 12px; }
+  .besuch__merhaba { grid-column: 1 / -1; padding: 0; font-size: 22.4vw; }
+  .besuch__platz { padding-bottom: 28px; }
+}
+@media (max-width: 767px) {
+  .besuch__zeile--zeiten { flex-direction: column; gap: 4px; }
+  .besuch__klein, .besuch__ziel > .besuch__klein { flex-basis: 100%; }
+  .besuch__zeile--zeiten .status { margin-left: 0; }
+  .besuch__tage { display: block; }
+  .besuch__tage + .besuch__tage::before { content: none; }
+  .besuch__glas { width: 27vw; margin: 0; }
+  .besuch__platz .knopf { padding-inline: 1.1em; }
+}
 
-/* ------------------------------------------------------------------ Franchise
-   Goldfeld wie das Bestell-Band, die Frage groß, darunter das Feld für die Antwort in derselben Schrift und Größe.
+/* ------------------------------------------------------------------ Tropfkante: Maraş-Eis schmilzt über die Kante in den nächsten Abschnitt */
+.tropfen { position: absolute; left: 0; right: 0; top: 100%; z-index: 3; width: 100%; height: clamp(110px, 13.9vw, 260px); margin-top: -1px; fill: var(--tropfen, var(--creme)); pointer-events: none; overflow: visible; view-timeline: --tropf block; }
+.tropfen--besuch { --tropfen: var(--creme-2); }
+.tropfen__tropf { transform-box: fill-box; transform-origin: 50% 0; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tropfen__tropf { animation: tropft linear both; animation-timeline: --tropf; animation-range: entry 0% cover 62%; }
+    .tropfen__tropf:nth-of-type(3n) { animation-range: entry 20% cover 78%; }
+    .tropfen__tropf:nth-of-type(3n + 1) { animation-range: entry 0% cover 48%; }
+  }
+}
+@keyframes tropft { from { transform: scaleY(0.16); } to { transform: scaleY(1); } }
+
+/* ------------------------------------------------------------------ Franchise: auf der Theke ist noch ein Platz frei
+   Goldene Wand. Die Becher stehen auf der Oberseite des Fußes, am leeren Platz steht das Schild mit der Stadt aus dem Feld.
    Gold ist hier Grund, also braucht der Fokusrahmen Tinte statt Gold. */
-.franchise { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center;
-  padding: calc(var(--abschnitt) + 4vw) var(--rand) var(--abschnitt); background: var(--gold); color: var(--ink); }
-.franchise__text { grid-column: 1 / span 6; min-width: 0; }
+.franchise { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding: calc(clamp(110px, 13.9vw, 260px) + clamp(28px, 3vw, 56px)) var(--rand) 0; background: var(--gold); color: var(--ink); }
+.franchise__h { grid-column: 1 / -1; font-size: clamp(2.75rem, 8.7vw, 11rem); line-height: 0.88; letter-spacing: -0.045em; }
+:lang(en) .franchise__h { line-height: 1; } /* „gets“ über „pot?“: Unterlänge und Fragezeichen brauchen Abstand */
+.franchise__text { grid-column: 1 / span 5; min-width: 0; padding-block: clamp(30px, 4vw, 64px) clamp(64px, 7vw, 120px); }
 .franchise__vor { max-width: 32ch; font: 600 var(--step-lead)/1.3 var(--font-text); }
-.franchise__h { max-width: 14ch; margin-top: clamp(14px, 1.6vw, 24px); }
 .franchise__start { display: grid; justify-items: start; gap: clamp(20px, 2.2vw, 32px); margin-top: clamp(24px, 3vw, 44px); }
 .franchise__stadt { width: 100%; max-width: 15ch; min-height: 1.3em; padding: 0 0 0.1em; border: 0; border-bottom: 5px solid var(--ink); border-radius: 0; background: transparent;
   font: 900 var(--step-head)/1.15 var(--font-display); letter-spacing: -0.03em; color: var(--ink); caret-color: var(--wald); }
@@ -499,122 +894,261 @@ button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user
 .franchise__mail { margin-top: 10px; font-weight: 600; }
 .franchise__mail a { text-decoration-thickness: 2px; text-underline-offset: 0.22em; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .franchise__mail a:hover { color: var(--wald); } }
-.franchise__bild { position: relative; grid-column: 8 / -1; overflow: hidden; border-radius: var(--radius); }
-.franchise__bild img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-/* Schild oben links auf dem dunklen Hintergrund des Fotos, damit es den Becher nicht verdeckt */
-.franchise__schild { position: absolute; left: clamp(12px, 1.4vw, 20px); top: clamp(12px, 1.4vw, 20px); display: grid; max-width: calc(100% - 2 * clamp(12px, 1.4vw, 20px));
-  padding: 10px 18px 12px; border-radius: 18px; background: var(--creme); color: var(--ink); }
-.franchise__marke { font: 600 var(--step-small)/1.2 var(--font-text); }
-.franchise__ort { overflow: hidden; font: 900 var(--step-lead)/1.15 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; text-overflow: ellipsis; }
+.franchise__theke { grid-column: 6 / -1; align-self: end; margin: 0 calc(var(--rand) * -1) calc(var(--brett) * -0.56) 0; overflow-x: clip; pointer-events: none; }
+.franchise__reihe { display: flex; align-items: flex-end; justify-content: flex-end; gap: 0.8vw; }
+.franchise__becher { position: relative; flex: none; width: 23vw; }
+.franchise__becher:last-child { margin-right: -8.5vw; }
+.franchise__becher:first-child { display: none; } /* die dritte Sorte steht nur auf dem Tablet hochkant */
+.franchise__becher img { position: relative; width: 100%; }
+.franchise__becher::before, .franchise__frei::before { content: ''; position: absolute; left: 15%; right: 15%; bottom: 0; height: 22px; translate: 0 38%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(8px); }
+/* Der leere Platz: ein Schild auf einem Fuß, wie es auf der Theke steht */
+.franchise__frei { position: relative; flex: none; display: grid; justify-items: center; width: clamp(150px, 17vw, 290px); padding-bottom: 5px; }
+.franchise__frei::before { left: 32%; right: 32%; height: 16px; }
+.franchise__frei::after { content: ''; width: 7px; height: clamp(46px, 6vw, 104px); background: var(--ink); border-radius: 0 0 4px 4px; }
+.franchise__schild { display: grid; width: 100%; padding: 14px 16px 17px; border-radius: 16px; background: var(--creme); color: var(--ink); text-align: center; box-shadow: 0 16px 26px -14px rgb(6 20 14 / 0.5); }
+.franchise__marke { font: 600 var(--step-small)/1.25 var(--font-text); }
+.franchise__ort { overflow: hidden; margin-top: 3px; font: 900 clamp(1.375rem, 2.2vw, 2.375rem)/1.15 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; text-overflow: ellipsis; }
 .franchise__ort.is-neu { animation: schild-neu .5s var(--ease) both; }
 @keyframes schild-neu { from { opacity: 0; translate: 0 0.45em; } }
 .no-js .franchise__start { display: none; } /* ohne Skript führt das Feld nirgendwohin, der Mail-Link schon */
 .fr-flaeche .segment { flex-wrap: wrap; }
 .fr-notiz { margin-top: 24px; }
+@media (max-width: 1023px) {
+  .franchise { display: block; }
+  .franchise__text { padding-bottom: 56px; }
+  .franchise__theke { margin-inline: calc(var(--rand) * -1); padding-top: 10px; }
+  .franchise__reihe { justify-content: center; gap: 2vw; }
+  .franchise__becher, .franchise__becher:last-child { width: 30vw; margin: 0; }
+  .franchise__becher:first-child { display: block; }
+  .franchise__frei { width: clamp(180px, 25vw, 250px); }
+  .franchise__ort { font-size: clamp(1.375rem, 3.2vw, 2rem); }
+  .franchise__h { max-width: 12ch; font-size: clamp(2.75rem, 12.6vw, 7rem); line-height: 0.92; letter-spacing: -0.04em; }
+}
+@media (max-width: 767px) {
+  .franchise__becher, .franchise__becher:last-child { width: 43vw; }
+  .franchise__becher:first-child { display: none; }
+  .franchise__frei { width: max(42vw, 162px); } /* „Deine Stadt“ passt auch bei 320 px ganz aufs Schild */
+  .franchise__knopf { width: 100%; }
+}
+@media (max-width: 359px) { .franchise__knopf { padding-inline: 14px; font-size: 1.125rem; } }
 
-/* ------------------------------------------------------------------ Fuß */
-.fuss { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; background: var(--wald); color: var(--creme); }
-.fuss__bild { position: relative; overflow: hidden; }
-.fuss__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
-.fuss__feld { display: flex; flex-direction: column; padding: clamp(120px, 12vw, 180px) var(--rand) var(--rand) clamp(24px, 6vw, 96px); }
-.fuss__marke { width: clamp(110px, 10vw, 150px); color: var(--gold); }
-.fuss__menu { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: clamp(32px, 4vw, 64px); }
-.fuss__menu a { font: 900 clamp(1.75rem, 2.6vw, 2.75rem)/1.05 var(--font-display); letter-spacing: -0.02em; text-decoration: none; transition: translate .3s var(--ease), color .3s; }
-@media (hover: hover) and (pointer: fine) { .fuss__menu:hover a { color: #9DB1A5; } }
-.fuss__menu a:focus-visible { color: var(--creme); translate: 12px 0; }
-@media (hover: hover) and (pointer: fine) { .fuss__menu a:hover { color: var(--creme); translate: 12px 0; } }
-.fuss__infos { display: flex; flex-wrap: wrap; gap: 32px 56px; margin-top: auto; padding-top: 64px; font-size: var(--step-small); line-height: 1.6; }
-.fuss__h { font: 800 var(--step-small)/1.4 var(--font-text); color: var(--gold); margin-bottom: 6px; }
-.fuss__infos a { text-decoration: none; }
+/* ------------------------------------------------------------------ Fuß: die Vorderseite der letzten Theke */
+.fuss { z-index: 1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 48px clamp(24px, 4vw, 72px); padding: calc(var(--brett) + clamp(56px, 6vw, 110px)) var(--rand) 28px; }
+.fuss__marke { width: clamp(200px, 24vw, 400px); color: var(--gold); }
+.fuss__menu { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; align-content: start; gap: 10px clamp(28px, 4vw, 72px); }
+.fuss__menu a { display: flex; align-items: center; min-height: 44px; font: 900 clamp(1.625rem, 2.5vw, 2.75rem)/1.05 var(--font-display); letter-spacing: -0.02em; text-decoration: none; transition: translate .3s var(--ease), color .3s; }
+.fuss__menu a:focus-visible { color: var(--creme); translate: 8px 0; }
+@media (hover: hover) and (pointer: fine) { .fuss__menu:hover a { color: #9DB1A5; } .fuss__menu a:hover { color: var(--creme); translate: 8px 0; } }
+.fuss__infos { display: grid; align-content: start; gap: 26px; line-height: 1.7; }
+.fuss__h { font: 800 1.25rem/1.3 var(--font-display); color: var(--gold); margin-bottom: 4px; }
+.fuss__infos a { display: inline-block; padding: 4px 0; text-decoration: none; }
 @media (hover: hover) and (pointer: fine) { .fuss__infos a:hover { text-decoration: underline; } }
-.fuss__sprache { align-self: flex-end; }
-.fuss__recht { margin-top: 32px; font-size: var(--step-small); color: #B9C4BC; }
+.fuss__sprache { margin-left: -10px; }
+.fuss__recht { grid-column: 1 / -1; padding-top: 24px; font-size: var(--step-small); color: #B9C4BC; }
+.fuss__recht a { display: inline-block; padding: 6px 0; }
+@media (max-width: 1023px) {
+  .fuss { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  .fuss__marke { grid-column: 1 / -1; justify-self: center; width: min(62vw, 340px); }
+}
+@media (max-width: 767px) {
+  .fuss { display: block; }
+  .fuss__marke { display: block; margin-inline: auto; }
+  .fuss__menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; margin-top: 52px; }
+  .fuss__menu a { font-size: min(6.9vw, 2.25rem); }
+  .fuss__infos { margin-top: 44px; }
+  .fuss__recht { padding-top: 36px; }
+}
 
-/* ------------------------------------------------------------------ Vollbild-Menü */
-.vollmenue { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wald); color: var(--creme);
-  display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; clip-path: inset(0 0 0 0); transition: clip-path .7s var(--ease), display .7s allow-discrete, overlay .7s allow-discrete; }
-.vollmenue:not([open]) { display: none; clip-path: inset(0 0 100% 0 round 0 0 50% 50%); }
-@starting-style { .vollmenue[open] { clip-path: inset(0 0 100% 0 round 0 0 50% 50%); } }
+/* ------------------------------------------------------------------ Vollbild-Menü: sechs Farbstreifen, jeder Streifen ein Ziel */
+.vollmenue { --fokus: var(--gold); position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wald); color: var(--creme);
+  display: grid; grid-template-columns: 7fr 5fr; overflow: hidden; clip-path: inset(0 0 0 0); transition: clip-path .6s var(--ease), display .6s allow-discrete, overlay .6s allow-discrete; }
+.vollmenue:not([open]) { display: none; clip-path: inset(0 0 100% 0); }
+@starting-style { .vollmenue[open] { clip-path: inset(0 0 100% 0); } }
 .vollmenue::backdrop { background: transparent; }
-.vollmenue__feld { display: flex; flex-direction: column; padding: 0 var(--rand) var(--rand); overflow: auto; }
-.vollmenue__oben { display: flex; align-items: center; justify-content: space-between; height: var(--kopf-h); }
-.vollmenue__marke { width: clamp(84px, 7vw, 112px); color: var(--gold); }
-.vollmenue__zu { min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--creme) 14%, transparent); font-weight: 600; }
-.vollmenue__nav { display: flex; flex-direction: column; gap: clamp(4px, 1svh, 12px); margin-top: auto; margin-bottom: auto; padding-block: 32px; }
-.vollmenue__nav a { font: 900 var(--step-head)/1.02 var(--font-display); letter-spacing: -0.03em; text-decoration: none; width: fit-content; transition: color .3s, translate .4s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .vollmenue__nav:hover a { color: #8FA597; } }
-.vollmenue__nav a:focus-visible { color: var(--gold); translate: 14px 0; }
-@media (hover: hover) and (pointer: fine) { .vollmenue__nav a:hover { color: var(--gold); translate: 14px 0; } }
-.vollmenue__fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.vollmenue__feld { display: flex; flex-direction: column; min-height: 100%; overflow: auto; overscroll-behavior: contain; }
+.vollmenue__oben { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--kopf-h); padding: 0 var(--rand); }
+.vollmenue__marke { width: clamp(76px, 7vw, 112px); color: var(--gold); }
+.vollmenue__zu { min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--creme) 14%, transparent); font-weight: 600; transition: transform var(--t-press) var(--ease); }
+.vollmenue__zu:active { transform: scale(0.96); }
+.vollmenue__nav { flex: 1 1 auto; display: grid; grid-auto-rows: minmax(58px, 1fr); }
+.vollmenue__nav a { --fokus: currentColor; display: flex; align-items: center; padding: 0 var(--rand); background: var(--f-pistazie); color: var(--ink); font: 900 clamp(2rem, min(9.6vw, 7.4svh), 5.25rem)/1 var(--font-display); letter-spacing: -0.035em; text-decoration: none; }
+.vollmenue__nav a:nth-child(2) { background: var(--f-original); }
+.vollmenue__nav a:nth-child(3) { background: var(--creme); }
+.vollmenue__nav a:nth-child(4) { background: var(--f-lotus); color: var(--creme); }
+.vollmenue__nav a:nth-child(5) { background: var(--f-minze); }
+.vollmenue__nav a:nth-child(6) { background: var(--gold); }
+.vollmenue__nav a:focus-visible { outline-offset: -6px; }
+.vollmenue__nav a span { transition: translate .45s var(--feder); }
+.vollmenue__nav a:active span { translate: 14px 0; }
+@media (hover: hover) and (pointer: fine) { .vollmenue__nav a:hover span { translate: 22px 0; } }
+.vollmenue__fuss { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 14px var(--rand) calc(16px + env(safe-area-inset-bottom, 0px)); }
+.vollmenue__sprache { margin-left: -10px; }
 .vollmenue__bilder { position: relative; overflow: hidden; }
-.vollmenue__bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity .6s var(--ease), scale 1.4s var(--ease); }
+.vollmenue__bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity .5s var(--ease), scale 1.2s var(--ease); }
 .vollmenue__bild.is-aktiv { opacity: 1; scale: 1; }
-.js .vollmenue[open] .vollmenue__nav a { animation: hoch .7s var(--ease) both; }
-.js .vollmenue[open] .vollmenue__nav a:nth-child(2) { animation-delay: 60ms; }
-.js .vollmenue[open] .vollmenue__nav a:nth-child(3) { animation-delay: 120ms; }
-.js .vollmenue[open] .vollmenue__nav a:nth-child(4) { animation-delay: 180ms; }
-.js .vollmenue[open] .vollmenue__nav a:nth-child(5) { animation-delay: 240ms; }
-.js .vollmenue[open] .vollmenue__nav a:nth-child(6) { animation-delay: 300ms; }
-@keyframes hoch { from { opacity: 0; translate: 0 40px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .vollmenue[open] .vollmenue__nav a { animation: streifen .6s var(--ease) both; }
+  .js .vollmenue[open] .vollmenue__nav a:nth-child(2) { animation-delay: 45ms; }
+  .js .vollmenue[open] .vollmenue__nav a:nth-child(3) { animation-delay: 90ms; }
+  .js .vollmenue[open] .vollmenue__nav a:nth-child(4) { animation-delay: 135ms; }
+  .js .vollmenue[open] .vollmenue__nav a:nth-child(5) { animation-delay: 180ms; }
+  .js .vollmenue[open] .vollmenue__nav a:nth-child(6) { animation-delay: 225ms; }
+}
+@keyframes streifen { from { translate: -100% 0; } }
+@media (max-width: 1023px) { .vollmenue { grid-template-columns: minmax(0, 1fr); } .vollmenue__bilder { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { .vollmenue__nav { grid-template-columns: 1fr 1fr; } }
 
-/* ------------------------------------------------------------------ Bestellung und Reservierung */
-.bestellung { width: min(560px, 100%); max-width: none; height: 100%; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-radius: var(--radius) 0 0 var(--radius);
+/* ------------------------------------------------------------------ Bestellung, Reservierung, Franchise-Anfrage
+   Die Theke im Kleinen: oben die Farbwand mit den Bechern auf dem Brett, unten das Brett als Kasse mit Summe und Knopf. */
+.bestellung { --innen: clamp(20px, 3vw, 36px); --brett: 14px; width: min(640px, 100%); max-width: none; height: 100%; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-radius: var(--radius) 0 0 var(--radius);
   background: var(--creme); color: var(--ink); overflow: hidden; translate: 0 0;
   transition: translate .55s var(--ease), display .55s allow-discrete, overlay .55s allow-discrete; }
+.bestellung--klein { width: min(540px, 100%); }
 .bestellung:not([open]) { display: none; translate: 100% 0; }
 @starting-style { .bestellung[open] { translate: 100% 0; } }
 .bestellung::backdrop { background: rgb(16 36 27 / 0.55); transition: background-color .4s, display .4s allow-discrete, overlay .4s allow-discrete; } /* flache Abdeckung, keine Unschärfe */
 @starting-style { .bestellung[open]::backdrop { background: rgb(16 36 27 / 0); } }
-.bestellung__form { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 24px clamp(20px, 3vw, 36px) 40px; }
-.bestellung__kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.bestellung__h { font: 900 var(--step-head)/1 var(--font-display); letter-spacing: -0.03em; }
+.bestellung__form { display: flex; flex-direction: column; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--innen); }
+.bestellung__form > * { flex: none; }
+.bestellung__kopf { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-inline: calc(var(--innen) * -1); padding: 20px var(--innen) 14px; background: var(--creme); }
+.bestellung__h { font: 900 clamp(2rem, 4vw, 2.75rem)/1 var(--font-display); letter-spacing: -0.035em; }
 .zu { position: relative; width: 48px; height: 48px; border: 0; border-radius: 999px; background: var(--creme-2); flex: none; transition: transform var(--t-press) var(--ease); }
 .zu span::before, .zu span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 2.5px; border-radius: 2px; background: var(--ink); translate: -50% -50%; rotate: 45deg; }
 .zu span::after { rotate: -45deg; }
 .zu:active { transform: scale(0.94); }
-.bestellung__intro { margin-top: 12px; color: var(--ink-weich); }
+.bestellung__intro { max-width: 48ch; color: var(--ink-weich); text-wrap: pretty; }
 .bestellung__intro + .best-felder { margin-top: 24px; }
-.bestellung fieldset { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
+.bestellung fieldset { margin: 32px 0 0; padding: 0; border: 0; min-width: 0; }
 .bestellung legend { padding: 0; margin-bottom: 12px; font: 800 var(--step-lead)/1.2 var(--font-display); }
-.bestellung .segment { color: var(--ink); --tinte: var(--ink); --grund: var(--creme); }
-.best-wahl__reihe { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bestellung .segment { color: var(--ink); --tinte: var(--ink); --grund: var(--creme); margin: 0; }
+
+/* Die Theke: von Kante zu Kante, Wand in der Farbe der gewählten Sorte */
+.bestellung .best-theke { --kante: 52px; margin: 0 calc(var(--innen) * -1); padding-top: 26px;
+  background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% var(--kante) no-repeat, linear-gradient(var(--brett-oben) 0 0) 0 calc(100% - var(--kante) + 1px) / 100% var(--brett) no-repeat, var(--wand); transition: background-color .5s var(--ease-io); } /* taste-skill-ignore: Flächen, kein Verlauf */
+.bestellung .best-theke.ist-mix { background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% var(--kante) no-repeat, linear-gradient(var(--brett-oben) 0 0) 0 calc(100% - var(--kante) + 1px) / 100% var(--brett) no-repeat, linear-gradient(90deg, var(--f-original) 50%, var(--f-pistazie) 50%); } /* taste-skill-ignore: Mix ist halb und halb, wie im Becher */
+.best-theke__reihe { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: calc(var(--innen) - 8px); }
+.best-theke__reihe::-webkit-scrollbar { display: none; }
+.best-platz { --fokus: var(--gold); position: relative; display: grid; grid-template-rows: 122px var(--kante); justify-items: center; cursor: pointer; }
+.best-platz input { position: absolute; left: 0; bottom: 0; width: 100%; height: var(--kante); margin: 0; opacity: 0; cursor: pointer; }
+.best-platz__becher { position: relative; display: grid; justify-items: center; align-items: end; width: 100%; margin-bottom: -5px; scale: 0.72; transform-origin: 50% 100%; transition: scale .5s var(--feder); }
+.best-platz:has(input:checked) .best-platz__becher { scale: 1; }
+.best-platz__becher::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: -5px; width: 72px; height: 13px; translate: -50% 0; border-radius: 50%; background: rgb(6 20 14 / 0.55); filter: blur(6px); }
+.best-platz__becher { isolation: isolate; }
+.best-platz__becher img { grid-area: 1 / 1; width: auto; max-width: none; height: 118px; }
+.best-platz__becher img[data-groesse="klein"] { height: 98px; }
+.best-theke[data-groesse="gross"] img[data-groesse="klein"], .best-theke[data-groesse="klein"] img[data-groesse="gross"] { display: none; }
+.best-platz__name { align-self: center; display: flex; align-items: center; justify-content: center; min-height: 34px; margin-top: 6px; padding: 3px 9px 4px; border-radius: 999px; font: 700 0.9rem/1 var(--font-display); color: var(--creme); text-align: center; transition: background-color .25s, color .25s; }
+.best-platz:has(input:checked) .best-platz__name { background: var(--gold); color: var(--ink); }
+.best-platz:has(input:focus-visible) .best-platz__name { outline: 3px solid var(--gold); outline-offset: 3px; }
+.best-platz:active .best-platz__becher { transition-duration: var(--t-press); }
+
+.best-wahl__reihe { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.best-wahl__reihe .knopf { flex: 1 0 auto; }
+.best-wahl__reihe .segment span { padding-inline: 0.9em; }
 .feld { display: grid; gap: 6px; font-weight: 600; font-size: var(--step-small); }
-.feld input, .feld select, .feld textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--creme-2); font-size: var(--step-body); font-weight: 400; }
-.feld textarea { min-height: 72px; resize: vertical; }
-.feld--sorte { flex: 1 1 100%; }
-.feld--sorte select { font-weight: 600; }
+/* Felder: heller als die Fläche und mit Rand, damit man sieht, wo man tippt */
+.feld input, .feld select, .feld textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 0; border-radius: 14px; background: #FFFCF5; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 52%, transparent); font-size: max(16px, var(--step-body)); font-weight: 400; } /* taste-skill-ignore: Rand eines Eingabefelds */
+.feld textarea { min-height: 76px; resize: vertical; }
 .best-felder { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .feld--breit { grid-column: 1 / -1; }
+
+/* Was drin ist: Farbfeld der Sorte mit ihrem Becher, klein oder groß wie bestellt */
 .best-liste { margin-top: 18px; display: grid; gap: 8px; }
-.best-zeile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 18px; background: var(--creme-2); }
-.best-zeile__farbe { width: 36px; height: 36px; border-radius: 999px; background: var(--c); }
-.best-zeile__farbe { position: relative; overflow: hidden; }
-.best-zeile__farbe--mix { background: var(--f-original); }
-.best-zeile__farbe--mix::after { content: ''; position: absolute; inset: 0 0 0 50%; background: var(--f-pistazie); }
-.best-zeile__name { font-weight: 600; line-height: 1.25; }
+.best-zeile { display: grid; grid-template: "farbe name knopf" 1fr "farbe al al" auto / 78px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; min-height: 88px; padding-right: 12px; border-radius: 20px; background: var(--creme-2); overflow: hidden; }
+.best-zeile__farbe { grid-area: farbe; align-self: stretch; display: grid; place-items: end center; background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% 8px no-repeat, var(--wand); } /* taste-skill-ignore: Fläche mit Brett */
+.best-zeile__farbe.ist-mix { background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% 8px no-repeat, linear-gradient(90deg, var(--f-original) 50%, var(--f-pistazie) 50%); } /* taste-skill-ignore: Mix ist halb und halb */
+.best-zeile__farbe img { width: auto; height: 62px; margin-bottom: 5px; }
+.best-zeile__farbe img[data-groesse="klein"] { height: 50px; }
+.best-zeile__name { padding-block: 10px 6px; font-weight: 600; line-height: 1.25; }
+.best-zeile .best-zeile__name { grid-area: name; }
+.best-zeile .stepper { grid-area: knopf; align-self: end; }
+.best-zeile__al { grid-area: al; padding: 0 4px 11px 0; font-size: 0.8125rem; line-height: 1.3; color: var(--ink-weich); }
+.best-zeile__name small b { margin-left: 0.3em; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .best-zeile__name small { display: block; font-weight: 400; color: var(--ink-weich); font-size: var(--step-small); }
 .stepper { display: inline-flex; align-items: center; gap: 4px; }
-.stepper button { width: 40px; height: 40px; border: 0; border-radius: 999px; background: var(--creme); font-size: 20px; line-height: 1; transition: transform var(--t-press) var(--ease); }
+.stepper button { width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--creme); font-size: 20px; line-height: 1; transition: transform var(--t-press) var(--ease); }
 .stepper button:active { transform: scale(0.92); }
 .stepper output { min-width: 2.2em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .best-al { margin-top: 12px; font-size: var(--step-small); color: var(--ink-weich); }
-.best-leer { margin-top: 12px; color: var(--ink-weich); }
+.best-leer { margin-top: 18px; color: var(--ink-weich); }
 .best-leer[hidden] { display: none; }
+
+/* Baklava: ein Teller steht hinter der ersten Zeile */
+.best-baklava__fach { position: relative; } /* das Brett Baklava steht auf der ersten Zeile */
+.best-baklava__bild { position: absolute; z-index: 1; right: 14px; bottom: calc(100% - 7px); width: 124px; pointer-events: none; }
+.best-baklava__bild img { width: 100%; height: auto; }
 .best-baklava ul { display: grid; gap: 8px; }
-.best-baklava li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 18px; background: var(--creme-2); }
-.best-fehler { margin-top: 10px; color: #A12B1B; font-weight: 600; }
+.best-baklava li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 4px 12px 4px 18px; border-radius: 20px; background: var(--creme-2); }
+
+.best-fehler { margin-top: 12px; color: #A12B1B; font-weight: 600; }
 .best-fehler:empty { display: none; }
-.best-fuss { position: sticky; bottom: -40px; margin: 28px -4px 0; padding: 18px 4px 12px; background: var(--creme); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.best-anruf { display: inline-block; margin-top: 14px; padding: 10px 0; font-weight: 600; }
+
+/* Die Kasse: das Brett unten, mit Summe und Knopf */
+.best-fuss { --fokus: var(--gold); position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: auto calc(var(--innen) * -1) 0; padding: calc(var(--brett) + 16px) var(--innen) calc(18px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(var(--brett-oben) 0 0) 0 0 / 100% var(--brett) no-repeat, var(--brett-vorn); color: var(--creme); } /* taste-skill-ignore: Fläche mit Oberkante */
+.bestellung__form > :has(+ .best-fuss), .bestellung__form > :has(+ .best-fertig) { margin-bottom: 28px; }
+.best-fuss .knopf { background: var(--gold); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .best-fuss .knopf:hover { background: #E6C687; } }
 .best-summe { display: flex; justify-content: space-between; align-items: baseline; font: 900 var(--step-lead)/1 var(--font-display); }
-.best-summe output { font-variant-numeric: tabular-nums; }
-.best-anruf { justify-self: center; font-weight: 600; padding: 8px; }
-.best-fertig { margin-top: 24px; padding: 24px; border-radius: var(--radius); background: var(--f-pistazie); }
+.best-summe output { font-size: 1.25em; font-variant-numeric: tabular-nums; }
+
+.best-fertig { margin-top: 4px; margin-bottom: 28px; padding: 24px; scroll-margin-block: 90px 180px; border-radius: 24px; background: var(--f-pistazie); }
+.best-fertig[hidden] { display: none; }
 .best-fertig h3 { font: 900 var(--step-lead)/1.1 var(--font-display); margin-bottom: 8px; }
 .best-fertig__hilfe { margin-top: 14px; }
 .best-fertig .knopf { margin-top: 14px; }
 .best-fertig__text { display: block; width: 100%; margin-top: 14px; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--creme); font-size: 1rem; line-height: 1.45; resize: vertical; }
 .best-fertig__text[hidden] { display: none; }
-.bestellung--klein { width: min(520px, 100%); }
+
+/* Reservierung: je Person ein Teeglas */
+.bestellung .best-theke--tee { --wand: var(--f-lotus); --kante: 22px; padding: 22px var(--innen) 0; margin-bottom: 20px; }
+.best-tee { display: flex; justify-content: center; align-items: flex-end; height: 138px; padding-bottom: calc(var(--kante) - 6px); }
+.best-tee__glas { position: relative; flex: 0 1 104px; min-width: 0; isolation: isolate; transition: translate .5s var(--feder), opacity .25s, flex-basis .4s var(--ease); }
+.best-tee__glas[hidden] { display: none; }
+@starting-style { .best-tee__glas { translate: 0 -46px; opacity: 0; } }
+.best-tee__glas img { width: 100%; height: auto; }
+.best-tee__glas::after { content: ''; position: absolute; z-index: -1; left: 12%; right: 12%; bottom: -4px; height: 11px; border-radius: 50%; background: rgb(6 20 14 / 0.55); filter: blur(5px); }
+
+@media (max-width: 767px) {
+  /* Handy: das Fenster kommt von unten hoch und lässt oben einen Streifen Seite stehen */
+  .bestellung { width: 100%; height: 94svh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .bestellung:not([open]) { translate: 0 100%; }
+  @starting-style { .bestellung[open] { translate: 0 100%; } }
+  .bestellung__kopf { padding: 16px var(--innen) 12px; }
+  .bestellung .best-theke { padding-top: 18px; }
+  .bestellung .best-theke--tee { padding-top: 14px; }
+  .best-tee { height: 112px; }
+  .best-tee__glas { flex-basis: 86px; }
+  .best-theke__reihe { grid-auto-columns: 104px; }
+  .bestellung fieldset.best-wahl { margin-top: 20px; }
+  /* „Bestellung per E-Mail senden“ passt auch auf 360 px in eine Zeile */
+  .knopf--voll { padding-inline: 16px; font-size: min(var(--step-lead), 5vw); }
+}
+@media (max-width: 479px) {
+  .best-felder { grid-template-columns: minmax(0, 1fr); }
+  .best-felder:has([data-tag]) { grid-template-columns: 1.3fr 1fr; }
+  .best-felder:has([data-tag]) > .feld:not(:has(select)) { grid-column: 1 / -1; }
+  .best-wahl__reihe { margin-top: 16px; gap: 8px; }
+  .best-wahl__reihe .segment { font-size: 0.9375rem; }
+  .best-wahl__reihe .segment span { padding-inline: 0.82em; }
+  .best-wahl__reihe .knopf { width: 100%; min-height: 50px; }
+  .best-zeile { grid-template-columns: 74px minmax(0, 1fr) auto; column-gap: 12px; padding-right: 10px; }
+  .best-zeile__name small b { display: block; margin-left: 0; }
+  .stepper { gap: 0; }
+  .fr-flaeche .segment span { padding-inline: 0.8em; }
+}
+/* Sehr schmale Handys und stark vergrößerte Anzeige */
+@media (max-width: 359px) {
+  .bestellung .segment span { padding-inline: 0.8em; }
+  .best-zeile { grid-template-columns: 52px minmax(0, 1fr) auto; column-gap: 8px; }
+  .best-zeile__farbe img { height: 46px; }
+  .best-zeile__farbe img[data-groesse="klein"] { height: 38px; }
+  .stepper output { min-width: 1.4em; }
+  .best-baklava__bild { width: 100px; right: 8px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .bestellung__kopf, .best-fuss { position: static; }
+}
 
 /* ------------------------------------------------------------------ Vorhang beim Seitenwechsel */
 .vorhang { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
@@ -623,38 +1157,122 @@ button, summary, .knopf, .chip, .segment label { -webkit-user-select: none; user
 html.is-kommend .vorhang__tuch { clip-path: inset(0 0 0 0); }
 html.is-kommend .vorhang__kopf { opacity: 1; }
 
-/* ------------------------------------------------------------------ Sortenseite */
-.fakten { position: relative; z-index: 2; padding: clamp(56px, 6vw, 96px) var(--rand) clamp(72px, 8vw, 128px); background: var(--grund); color: var(--tinte); --tropfen: var(--grund); }
-.fakten[data-sorte="original"] { --grund: var(--f-original); --tinte: var(--ink); }
-.fakten[data-sorte="pistazie"] { --grund: var(--f-pistazie); --tinte: var(--ink); }
-.fakten[data-sorte="lotus"] { --grund: var(--f-lotus); --tinte: var(--creme); }
-.fakten[data-sorte="weisse-schokolade"] { --grund: var(--f-weisse-schokolade); --tinte: var(--ink); }
-.fakten[data-sorte="schokolade"] { --grund: var(--f-schokolade); --tinte: var(--creme); }
-.fakten[data-sorte="mix"] { --grund: var(--f-pistazie); --tinte: var(--ink); }
-.fakten__liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(28px, 3vw, 48px); }
-.fakt { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: clamp(20px, 2vw, 32px); border-radius: var(--radius); background: var(--creme); color: var(--ink); min-height: clamp(160px, 15vw, 240px); }
-.fakt dd { font: 900 var(--step-head)/0.95 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.fakt dt { font-weight: 600; }
-.drin { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; padding: calc(var(--abschnitt) + 4vw) var(--rand) var(--abschnitt); background: var(--creme); }
-.drin__text { grid-column: 1 / span 6; }
-.drin__lead { margin: 24px 0 8px; font-size: var(--step-lead); line-height: 1.35; max-width: 34ch; }
-.drin__h { margin-top: 32px; font: 800 var(--step-lead)/1.2 var(--font-display); }
-.drin__text p:not(.drin__lead) { margin-top: 8px; max-width: 58ch; }
-.drin__bild { grid-column: 8 / -1; border-radius: var(--radius); overflow: hidden; }
-.drin__bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.weitere { padding: 0 var(--rand) var(--abschnitt); background: var(--creme); }
-.weitere__liste { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(24px, 3vw, 40px); }
-.weitere__link { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 18px 22px; border-radius: var(--radius); background: var(--sk); color: var(--ink); text-decoration: none; transition: transform .35s var(--ease); }
-.weitere__link.sk__karte--creme { color: var(--creme); }
-.weitere__link { position: relative; isolation: isolate; }
-.weitere__karte[data-sorte="mix"] .weitere__link { background: var(--f-original); }
-.weitere__karte[data-sorte="mix"] .weitere__link::before { content: ''; position: absolute; inset: 0 0 0 50%; z-index: -1; border-radius: 0 var(--radius) var(--radius) 0; background: var(--f-pistazie); }
-@media (hover: hover) and (pointer: fine) { .weitere__link:hover { transform: translateY(-6px) rotate(-1deg); } }
-.weitere__oben { width: 86%; margin: 0 auto 10px; aspect-ratio: 1; transition: rotate 1.2s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .weitere__link:hover .weitere__oben { rotate: 40deg; } }
-.weitere__link:active { scale: 0.985; }
-.weitere__name { font: 900 var(--step-lead)/1.05 var(--font-display); }
-.weitere__preis { font-size: var(--step-small); font-weight: 600; }
+/* ------------------------------------------------------------------ Sortenseite
+   Startbild: dieselbe Theke wie auf der Startseite (20-buehne.css), nur mit einem großen Becher und dem Namen der Sorte dahinter. */
+.buehne--sorte { --name: 0px; --h: min(35vw, calc(var(--wandh) * 0.74)); }
+.buehne--sorte .buehne__titel { position: relative; z-index: 1; margin-bottom: calc(var(--h) * 0.85); font-size: 1rem; }
+.buehne--sorte .zeile { font-size: min(calc((100vw - 2 * var(--rand) - 16px) / var(--em, var(--em-q, 5.9))), calc((var(--wandh) - var(--h) * 0.85) / 0.76)); letter-spacing: -0.045em; }
+.buehne__becher { grid-area: kopf / 1 / brett / -1; z-index: 3; position: relative; align-self: end; justify-self: center; width: var(--w); height: var(--h); margin-bottom: calc(var(--brett) * var(--fuss) * -1); translate: calc(var(--mx, 0) * 8px) 0; transition: translate .6s var(--ease); }
+.buehne__becher::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 66%; height: 30px; translate: -50% 42%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(10px); }
+.becher__bild { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; height: 100%; translate: -50% 0; opacity: 0; transform-origin: 50% 100%; transition: opacity .3s var(--ease); }
+.is-gsap .becher__bild { transition: none; }
+.becher__bild[data-groesse="klein"] { height: 83%; }
+.becher__bild.is-aktiv { opacity: 1; }
+/* Der Schnitt im Mix liegt neben der Bildmitte. So trifft er die Farbgrenze dahinter. */
+.becher__bild[data-sorte="mix"][data-groesse="gross"] { translate: -47.4% 0; }
+.becher__bild[data-sorte="mix"][data-groesse="klein"] { translate: -48.6% 0; }
+.buehne__zurueck { display: flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; text-underline-offset: 0.25em; }
+@media (max-width: 1023px) and (orientation: portrait) {
+  /* Der Name steht oben, der Becher bekommt die Höhe, die übrig bleibt, und schiebt sich ein Stück vor die Buchstaben */
+  .buehne--sorte { --frei: 14.5vw; grid-template-rows: [kopf] var(--kopf-h) [wand] minmax(clamp(200px, 60vw, 420px), 1fr) [brett] var(--brett) [name front satz] auto [wahl] auto [aktion] auto [ende]; }
+  .buehne--sorte[data-sorte="weisse-schokolade"] { --frei: 29vw; }
+  .buehne--sorte .buehne__titel { grid-area: wand / 1 / brett / -1; align-self: start; justify-self: center; display: block; margin: 0; line-height: 1; }
+  .buehne--sorte .zeile { width: min-content; white-space: normal; text-align: center; font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-h, 4))), 17svh); line-height: 0.84; }
+  .buehne--sorte .buehne__becher { grid-area: wand / 1; width: auto; height: min(100% - var(--frei) + var(--brett) * var(--fuss), 88vw); aspect-ratio: 1.03; }
+  .buehne--sorte .buehne__satz { padding-top: 10px; }
+  .buehne--theke .buehne__zurueck { justify-content: center; width: calc(100% - 84px - 104px); }
+  .kopf.hat-bestellung ~ main .buehne__zurueck { visibility: hidden; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .buehne--sorte { --frei: 14vw; } .buehne--sorte[data-sorte="weisse-schokolade"] { --frei: 28vw; }
+  .buehne--theke .buehne__zurueck { grid-area: aktion / 1; justify-self: end; width: auto; margin: 22px 0 0; color: var(--creme); }
+  .kopf.hat-bestellung ~ main .buehne__zurueck { visibility: visible; }
+}
+
+/* ------------------------------------------------------------------ Klein und groß nebeneinander auf dem Brett */
+.fakten { --fokus: var(--ink); --kante: clamp(196px, 15vw, 236px); position: relative; padding-top: clamp(44px, 5.4vw, 92px); background: var(--f-minze); color: var(--ink); overflow: clip; }
+.fakten::before { content: ''; position: absolute; inset: 0 0 auto; height: clamp(18px, 2.2vw, 34px); background: linear-gradient(rgb(6 20 14 / 0.26), rgb(6 20 14 / 0)); } /* taste-skill-ignore: Schlagschatten des Bretts */
+.fakten__h { width: fit-content; margin: 0 0 -0.24em -0.03em; padding-inline: var(--rand); font: 900 min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-q, 7))), 17vw) / 0.82 var(--font-display); letter-spacing: -0.05em; white-space: nowrap; }
+.fakten__reihe { position: relative; display: flex; justify-content: center; gap: clamp(20px, 9vw, 160px); padding: 0 var(--rand);
+  background: linear-gradient(var(--brett-vorn) 0 0) 0 100% / 100% var(--kante) no-repeat, linear-gradient(var(--brett-oben) 0 0) 0 calc(100% - var(--kante) + 1px) / 100% var(--brett) no-repeat; } /* taste-skill-ignore: zwei Flächen, kein Verlauf */
+.fakt { display: grid; grid-template-rows: 1fr var(--kante); width: clamp(150px, 27vw, 430px); color: var(--creme); }
+.fakt dt { display: contents; }
+.fakt__becher { position: relative; grid-area: 1 / 1; align-self: end; justify-self: center; width: 100%; margin-bottom: calc(var(--brett) * 0.4); isolation: isolate; }
+.fakt--klein .fakt__becher { width: 84%; }
+.fakt__becher::after { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 66%; height: 24px; translate: -50% 38%; border-radius: 50%; background: rgb(6 20 14 / 0.6); filter: blur(9px); }
+.fakt__becher img { width: 100%; }
+.fakt__name, .fakt dd { grid-column: 1; }
+.fakt__name { grid-row: 2; padding-top: 18px; font: 900 clamp(1.75rem, 3vw, 3rem)/1 var(--font-display); letter-spacing: -0.025em; }
+.fakt dd { grid-row: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; margin-top: clamp(66px, 5.4vw, 92px); color: #DDE5DB; }
+.fakt dd strong { font: 900 clamp(1.5rem, 2.2vw, 2.125rem)/1.1 var(--font-display); color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fakt dd + dd { margin-top: clamp(112px, 8.6vw, 142px); }
+.fakt dd + dd strong { font: 600 1.125rem/1.1 var(--font-text); color: #DDE5DB; }
+.fakten__al { padding: 0 var(--rand) 34px; background: var(--brett-vorn); color: #B9CDBF; text-align: center; text-wrap: balance; }
+
+/* ------------------------------------------------------------------ Was drin ist: Foto von Kante zu Kante */
+.drin { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); background: var(--creme); color: var(--ink); }
+.drin__bild { order: 2; position: relative; min-height: min(100svh, 56vw); overflow: clip; }
+.drin__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.drin__text { align-self: center; padding: var(--abschnitt) clamp(24px, 5vw, 96px) var(--abschnitt) var(--rand); }
+.drin__h { font: 900 clamp(3rem, 6.4vw, 7rem)/0.88 var(--font-display); letter-spacing: -0.04em; text-wrap: balance; }
+.drin__h3 { margin-top: clamp(26px, 2.8vw, 40px); font: 800 var(--step-lead)/1.2 var(--font-display); }
+.drin__text p { margin-top: 6px; max-width: 54ch; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .drin__bild img { animation: ruhe linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; } }
+}
+
+/* ------------------------------------------------------------------ Die anderen Sorten: Farbtafeln nebeneinander, auf dem Handy Streifen */
+.weitere { background: var(--creme); color: var(--ink); }
+.weitere__h { padding: 0 var(--rand) clamp(24px, 3vw, 48px); font: 900 clamp(2.5rem, 7vw, 8rem)/0.88 var(--font-display); letter-spacing: -0.045em; }
+.drin + .weitere { padding-top: clamp(56px, 7vw, 120px); }
+.weitere__liste { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.weitere__karte { --tinte: var(--ink); --fokus: var(--tinte); position: relative; height: clamp(380px, 36vw, 620px); background: var(--sk); color: var(--tinte); overflow: clip; }
+.weitere__karte--creme { --tinte: var(--creme); }
+.weitere__karte + .weitere__karte { margin-left: -1px; }
+.weitere__karte[data-sorte="mix"] { background: linear-gradient(90deg, var(--f-original) 50%, var(--f-pistazie) 50%); } /* taste-skill-ignore: harte Kante, zwei Farben wie im Becher */
+.weitere__link { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: clamp(18px, 1.8vw, 30px); text-decoration: none; }
+.weitere__link:focus-visible { outline-offset: -6px; }
+.weitere__name { font: 900 clamp(1.75rem, 2.7vw, 3.25rem)/0.92 var(--font-display); letter-spacing: -0.035em; }
+.weitere__preis { font-weight: 600; }
+.weitere__oben { position: absolute; left: 50%; bottom: 0; width: 112%; max-width: none; margin-left: -56%; translate: 0 38%; transition: rotate 1.4s var(--ease), translate .8s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .weitere__link:hover .weitere__oben { rotate: 50deg; translate: 0 30%; } }
+.weitere__link:active .weitere__oben { rotate: 14deg; }
+
+@media (max-width: 1023px) {
+  .weitere__liste { grid-template-columns: minmax(0, 1fr); }
+  .weitere__karte { height: clamp(112px, 17vw, 170px); }
+  .weitere__karte + .weitere__karte { margin: -1px 0 0; }
+  .weitere__link { justify-content: center; gap: 4px; padding: 0 var(--rand); }
+  .weitere__name { font-size: clamp(1.75rem, 7.7vw, 3.75rem); max-width: 60%; }
+  .weitere__oben { left: auto; right: 4vw; bottom: auto; top: 50%; width: clamp(170px, 46vw, 340px); margin: 0; translate: 0 -30%; }
+}
+@media (max-width: 767px) {
+  .fakten { --kante: 160px; padding-top: 48px; }
+  .fakten__h { font-size: min(calc((100vw - 2 * var(--rand)) / var(--em, var(--em-h, 7))), 36vw); margin-bottom: 4px; }
+  .fakten__reihe { gap: 0; padding-inline: 8px; justify-content: space-around; }
+  .fakt { width: 46%; }
+  .fakt__name { padding: 16px 4px 0; font-size: 1.625rem; }
+  .fakt dd { margin-top: 62px; padding-inline: 4px; font-size: var(--step-small); }
+  .fakt dd strong { font-size: 1.5rem; }
+  .fakt dd + dd { margin-top: 108px; }
+  .fakt dd + dd strong { font-size: 1rem; }
+  .fakten__al { padding-inline: 20px; font-size: 1rem; }
+  /* „with ice cream“ und der Preis passen nicht nebeneinander, dann stehen sie untereinander */
+  :lang(en) .fakten { --kante: 208px; }
+  :lang(en) .fakt dd { align-self: start; flex-direction: column; justify-content: flex-start; gap: 0; margin-top: 56px; font-size: 1rem; }
+  :lang(en) .fakt dd + dd { margin-top: 122px; }
+  .drin { display: block; }
+  .drin__bild { min-height: 0; height: 104vw; max-height: 80svh; }
+  .drin__text { padding: 48px var(--rand) 72px; }
+  .drin + .weitere { padding-top: 0; }
+}
+/* Sehr schmale Handys: „dondurmasız“ und der Preis stehen untereinander */
+@media (max-width: 359px) {
+  .fakten { --kante: 204px; }
+  .fakt dd, .fakt dd + dd { align-self: start; flex-direction: column; justify-content: flex-start; gap: 0; }
+  .fakt dd { margin-top: 56px; }
+  .fakt dd + dd { margin-top: 118px; }
+}
 
 /* ------------------------------------------------------------------ Impressum und Datenschutz */
 .recht { min-height: 80svh; padding: calc(var(--kopf-h) + clamp(40px, 7vw, 112px)) var(--rand) var(--abschnitt); background: var(--creme); color: var(--ink); }
@@ -665,310 +1283,42 @@ html.is-kommend .vorhang__kopf { opacity: 1; }
 .recht__inhalt p { line-height: 1.6; }
 .recht__inhalt p + p { margin-top: 0.4em; }
 
-/* ------------------------------------------------------------------ Auftritte (ohne Skript sichtbar) */
+/* ------------------------------------------------------------------ Auftritte beim Scrollen (ohne Skript steht alles da) */
 .auftritt { transition: opacity .9s var(--ease), translate .9s var(--ease); }
-.wartet { opacity: 0; translate: 0 28px; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .satz__bild img, .drin__bild img, .stufe__bild img, .fuss__bild img, .franchise__bild img { animation: ruhe both linear; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+.wartet:not(.regal) { opacity: 0; translate: 0 28px; }
+
+/* ------------------------------------------------------------------ Das Startbild baut sich auf
+   Das Wort steigt hinter dem Brett hoch, die Becher rollen von rechts auf die Theke, vorn kommt die Auswahl nach. Auf den Sortenseiten wird der
+   Becher von oben abgestellt. Alles ist ab dem ersten Bild gemalt und nur verschoben, deshalb kostet der Auftritt keine Ladezeit. */
+@media (prefers-reduced-motion: no-preference) {
+  .buehne--theke .zeile { animation: wort-auf 1.15s cubic-bezier(0.16, 1, 0.3, 1) .12s backwards; }
+  .buehne--theke .reihe { animation: rollt-an 1.25s var(--feder) backwards; }
+  .buehne__becher { animation: steht-ab .95s backwards; }
+  .buehne__becher::after { animation: schatten-da .95s backwards; }
+  .buehne--theke :is(.platz__name, .buehne__satz, .buehne__wahl, .buehne__aktion > *) { animation: vorn-auf .7s var(--ease) .45s backwards; }
+  .buehne--theke .buehne__wahl { animation-delay: .53s; } .buehne--theke .buehne__aktion > * { animation-delay: .61s; }
+  @media (max-width: 1023px) and (orientation: portrait) {
+    .buehne--theke .zeile--2 { animation: vorn-auf .7s var(--ease) .37s backwards; }
+    /* Die Reihe ist hier ein Wischfeld und würde ihre Becher an der Kante abschneiden. Deshalb rollen die Bilder darin, nicht das Feld. */
+    .buehne--theke .reihe { animation: none; }
+    .platz__bild, .platz__becher::after { animation: bild-rollt 1.25s var(--feder) backwards; }
+    .buehne--sorte { --tief: 60svh; }
   }
+  html.is-kommend .buehne--theke :is(.zeile, .reihe, .platz__bild, .buehne__becher, .platz__name, .buehne__satz, .buehne__wahl, .buehne__aktion > *), html.is-kommend :is(.buehne__becher, .platz__becher)::after { animation-play-state: paused; }
 }
-@keyframes rein { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
-@keyframes ruhe { from { scale: 1.12; } to { scale: 1; } }
-
-/* ------------------------------------------------------------------ Tablet */
-@media (max-width: 1023px) {
-  .kopf__nav { display: none; }
-  .kopf__menu { display: inline-flex; }
-  .kopf__sprache { margin-left: auto; }
-  /* Nach dem Startbild keine Leiste über dem Inhalt: nur der Menü-Knopf bleibt als Kapsel stehen,
-     in der Gegenfarbe des Abschnitts darunter */
-  .kopf.is-fest { background: transparent; pointer-events: none; }
-  .kopf.is-fest > :not(.kopf__menu, .knopf--kopf), .kopf.is-fest:not(.hat-bestellung) > .knopf--kopf { opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s; }
-  .kopf.is-fest .kopf__menu, .kopf.is-fest .knopf--kopf { pointer-events: auto; --tinte: var(--kf, var(--creme)); --grund: var(--ks, var(--wald));
-    background: var(--ks, var(--wald)); color: var(--kf, var(--creme)); transition: background-color .35s var(--ease), color .35s var(--ease), translate .4s var(--ease); }
-  .kopf.is-fest .kopf__menu { margin-left: auto; padding: 0 16px 0 18px; border-radius: 999px; }
-  .kopf.is-fest.hat-bestellung .knopf--kopf { margin-left: auto; }
-  .kopf.is-fest.hat-bestellung .kopf__menu { margin-left: 0; }
-  /* Wer nach unten liest, braucht die Kapsel nicht: sie macht Platz für Preise am rechten Rand und kommt beim Hochscrollen zurück */
-  .kopf.is-fest.is-runter:not(:focus-within) .kopf__menu, .kopf.is-fest.is-runter:not(:focus-within) .knopf--kopf { translate: 0 calc(var(--kopf-h) * -1); }
-  /* Theke: sechs Stücke je Brett bleiben groß, das Brett läuft zur Seite weiter */
-  .regal__reihe { grid-template-columns: repeat(6, clamp(150px, 43vw, 236px)); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--rand); scrollbar-width: none; padding-top: 20px; }
-  .regal__reihe::-webkit-scrollbar { display: none; }
-  .stueck { scroll-snap-align: start; }
-  .buehne:not(.buehne--sorte) { grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: [kopf] var(--kopf-h) [l1] auto [cup] minmax(240px, 1fr) [l2] auto [text] auto [unten] auto; }
-  .buehne:not(.buehne--sorte) .buehne__titel { grid-column: 1 / -1; grid-row: l1 / text; grid-template-columns: 1fr; grid-template-rows: subgrid; }
-  .buehne:not(.buehne--sorte) .zeile--1 { grid-column: 1; grid-row: 1; justify-self: start; }
-  .buehne:not(.buehne--sorte) .zeile--2 { grid-column: 1; grid-row: 3; justify-self: end; }
-  .buehne:not(.buehne--sorte) .buehne__becher { grid-column: 1 / -1; grid-row: cup; max-height: 46svh; }
-  .buehne:not(.buehne--sorte) .buehne__text { grid-column: 1; }
-  .buehne:not(.buehne--sorte) .buehne__wahl { grid-column: 2; }
-  .buehne__reihe { grid-column: 1 / -1; }
-  /* Die Sorten bleiben in einer Reihe und laufen zur Seite weiter, wenn sie nicht passen */
-  .buehne__leiste { flex-wrap: nowrap; gap: 6px; margin: -4px; padding: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .buehne__leiste::-webkit-scrollbar { display: none; }
-  .buehne__leiste .chip { flex: none; gap: 0.45em; padding: 0.45em 0.8em 0.45em 0.4em; }
-  .buehne--sorte .buehne__becher { max-height: min(56svh, 44vw); }
-  .satz__links { grid-column: 1 / -1; }
-  .satz__bilder { grid-column: 1 / -1; margin-top: 48px; }
-  .ablauf__kopf .kopfzeile { grid-column: 1 / -1; }
-  .geschichte__bild { grid-column: 1 / span 5; }
-  .geschichte__text { grid-column: 6 / -1; }
-  .franchise__text { grid-column: 1 / span 7; }
-  .franchise__bild { grid-column: 8 / -1; }
-  .ablauf__satz { grid-column: 1 / span 10; margin-top: 16px; }
-  .bahn { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .karte__spalte { grid-column: 1 / -1; }
-  .karte__bilder { display: none; }
-  .stufe__text { padding-top: 96px; }
-  .stufe__bild { height: auto; width: clamp(200px, 30vw, 300px); }
-  .fakten__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .weitere__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-/* ------------------------------------------------------------------ Handy */
-@media (max-width: 767px) {
-  :root { --radius: 24px; }
-  .kopf { gap: 8px; }
-  .kopf__marke { width: 76px; }
-  .kopf__sprache { display: none; }
-  .kopf:not(.hat-bestellung) .knopf--kopf { display: none; }
-  .knopf--kopf { gap: 7px; min-width: 46px; margin-left: auto; padding: 0 14px; }
-  .knopf__becher { display: block; }
-  .knopf__wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .kopf.hat-bestellung .kopf__menu { margin-left: 0; }
-  .buehne, .buehne:not(.buehne--sorte) { grid-template-columns: minmax(0, 1fr); column-gap: 0;
-    grid-template-rows: [kopf] var(--kopf-h) [l1] auto [cup] minmax(0, 1fr) [l2] auto [unten] auto [text] auto [wahl] auto; padding-bottom: 20px; min-height: 100svh; }
-  .buehne__titel, .buehne:not(.buehne--sorte) .buehne__titel { grid-column: 1; grid-row: l1 / unten; font-size: calc(clamp(4rem, 21vw, 7rem) * var(--fit, 1)); grid-template-columns: 1fr; grid-template-rows: subgrid; }
-  .buehne__becher, .buehne:not(.buehne--sorte) .buehne__becher { grid-column: 1; grid-row: cup; height: clamp(160px, 42svh - 96px, 320px); max-height: none; margin-block: 2px; }
-  .buehne__text, .buehne:not(.buehne--sorte) .buehne__text { grid-column: 1; grid-row: text; padding-top: 12px; }
-  .buehne__satz { font-size: var(--step-body); }
-  .buehne__aktion { margin-top: 14px; }
-  .buehne__aktion .knopf { flex: 1 1 100%; }
-  .knopf__preis { display: inline; }
-  .buehne__wahl .waehler__preis { display: none; }
-  .kopf__menu { margin-left: auto; }
-  .buehne__wahl, .buehne:not(.buehne--sorte) .buehne__wahl { grid-column: 1; grid-row: wahl; justify-self: stretch; justify-content: space-between; padding-top: 10px; }
-  /* Handy: die Sorten stehen gleich unter dem Becher in einer Reihe zum Wischen, bis an beide Bildschirmränder.
-     Der Pause-Knopf rückt in die Zeile mit der Öffnungszeit. */
-  .buehne__reihe { display: contents; }
-  .buehne__sorten { grid-column: 1; grid-row: unten; z-index: 4; padding-top: 12px; }
-  .buehne__leiste { gap: 8px; margin: 0 calc(var(--rand) * -1); padding: 4px var(--rand); }
-  .buehne__reihe > .rund--ring { grid-column: 1; grid-row: text; justify-self: end; align-self: end; z-index: 5; }
-  .buehne__aktion .status { display: flex; align-items: center; min-height: 48px; padding-right: 60px; }
-  .buehne__satz { font-size: 1.125rem; }
-  .buehne--sorte .buehne__titel { grid-column: 1; grid-row: l1; display: block; }
-  .buehne--sorte .buehne__becher { grid-column: 1; grid-row: cup; height: clamp(190px, 38svh, 360px); max-height: none; margin-bottom: 0; }
-  .buehne--sorte .buehne__text { grid-column: 1; grid-row: text; }
-  .buehne--sorte .buehne__wahl { grid-column: 1; grid-row: wahl; justify-self: stretch; padding-top: 16px; }
-
-  .satz { padding-block: 96px; }
-  .satz__text { font-size: 1.75rem; }
-  .satz__zeile { display: inline; }
-  .satz__zeile:nth-child(2), .satz__zeile:nth-child(3) { padding-left: 0; }
-  .satz__bild:nth-child(2) { margin-top: 30%; }
-  .sorten__buehne { padding-block: 88px 24px; }
-  .bahn { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .bahn__kopf { display: block; margin-bottom: 20px; }
-  .bahn__satz { margin-top: 14px; }
-  .sk__karte { padding: 14px 14px 16px; border-radius: 22px; }
-  .sk__bild { width: 88%; margin-bottom: 10px; }
-  .sk__name { font-size: var(--step-lead); }
-  .sk__sub { font-size: var(--step-small); }
-  .bon { padding-top: 10px; font-size: var(--step-small); }
-  .bon div:nth-child(n+3), .sk__al { display: none; }
-  .sk__add { width: 100%; justify-content: center; margin-top: 10px; font-size: var(--step-small); }
-  .sk:nth-child(3) .sk__karte, .sk:nth-child(6) .sk__karte { rotate: 0deg; }
-  .ablauf__kopf { display: block; margin-bottom: 32px; }
-  .ablauf__satz { margin-top: 16px; }
-  .akkordeon { flex-direction: column; height: auto; }
-  .stufe { flex-direction: column; flex: none; }
-  .stufe__name { position: static; }
-  .stufe__knopf { min-height: 64px; padding: 16px 20px; align-items: center; font-size: var(--step-lead); }
-  .stufe__knopf span, .stufe.is-offen .stufe__knopf span { writing-mode: horizontal-tb; rotate: 0deg; }
-  .stufe.is-offen .stufe__knopf { position: static; padding: 20px 20px 8px; font-size: var(--step-head); }
-  .stufe.is-offen .stufe__inhalt { grid-template-columns: 1fr; padding: 0 20px 20px; gap: 16px; }
-  .stufe__text { font-size: var(--step-body); }
-  .stufe__bild { grid-column: 1; width: auto; margin: 0; aspect-ratio: 4 / 3; }
-  .stufe__text { padding: 0; }
-  .fenster__buehne { display: block; padding: 96px var(--rand); }
-  .fenster__bild { margin-top: 40px; aspect-ratio: 4 / 5; }
-  .fenster.is-live .fenster__text { left: var(--rand); right: var(--rand); top: calc(var(--kopf-h) + 8px); translate: none; width: auto; }
-  .karte { display: block; }
-  .riesenwort { font-size: clamp(5rem, 24vw, 8rem); }
-  .balken__inhalt { padding: 4px 16px 20px; }
-  .posten { --bild: 60px; --luecke: 12px; }
-  .posten__bild, .gruppe__bild { width: 60px; height: 50px; }
-  .gruppe--bild { gap: 12px; }
-  .balken__kopf { padding-inline: 20px 14px; }
-  .band { --wort: clamp(4.5rem, 24vw, 8rem); min-height: max(38svh, calc(var(--wort) * (3.3 + var(--unter)))); }
-  .band__satz { max-width: 30ch; }
-  .band__pfeil { width: 32px; height: 32px; }
-  .band__becher { height: 1.3em; }
-  .geschichte { display: block; }
-  .franchise { display: flex; flex-direction: column; align-items: stretch; }
-  .franchise__bild { order: -1; margin-bottom: 40px; }
-  .franchise__bild img { aspect-ratio: 5 / 4; }
-  .franchise__knopf { width: 100%; }
-  .geschichte__bild { margin-bottom: 40px; }
-  .besuch__zeile { min-height: 84px; padding-top: 28px; font-size: var(--step-head); }
-  .besuch__zeile--zeiten { flex-direction: column; gap: 4px; }
-  .besuch__klein, .besuch__ziel > .besuch__klein { flex-basis: 100%; }
-  .besuch__zeile--gruss { row-gap: 16px; }
-  .besuch__zeile--gruss .besuch__klein, .besuch__zeile--zeiten .status { margin-left: 0; }
-  .besuch__tage { display: block; }
-  .besuch__tage + .besuch__tage::before { content: none; }
-  .fuss { grid-template-columns: 1fr; min-height: auto; }
-  .fuss__bild { height: 50svh; }
-  .fuss__feld { padding: 56px var(--rand) 28px; }
-  .fuss__menu a { font-size: var(--step-head); }
-  .vollmenue { grid-template-columns: 1fr; }
-  .vollmenue__bilder { display: none; }
-  .bestellung { width: 100%; border-radius: var(--radius) var(--radius) 0 0; margin: auto 0 0; height: 94svh; translate: 0 0; }
-  .bestellung:not([open]) { translate: 0 100%; }
-  @starting-style { .bestellung[open] { translate: 0 100%; } }
-  .best-felder { grid-template-columns: minmax(0, 1fr); }
-  /* „Bestellung per E-Mail senden“ passt auch auf 360 px in eine Zeile */
-  .knopf--voll { padding-inline: 16px; font-size: min(var(--step-lead), 5vw); }
-  .fakten__liste { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .fakt { min-height: 132px; }
-  .drin { display: block; }
-  .drin__bild { margin-top: 40px; }
-  .weitere__liste { grid-template-columns: 1fr; gap: 10px; }
-  .weitere__link { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 20px 8px 8px; border-radius: 999px; }
-  .weitere__karte[data-sorte="mix"] .weitere__link::before { border-radius: 0 999px 999px 0; }
-  .weitere__oben { width: 64px; margin: 0; }
-  .weitere__preis { justify-self: end; white-space: nowrap; }
-}
-
-/* Sehr schmale Handys und stark vergrößerte Anzeige (320 px): Preise, Bestellzeilen und der türkische Franchise-Knopf passen in ihre Spalte */
-@media (max-width: 359px) {
-  .bestellung .segment span { padding-inline: 0.8em; }
-  .best-zeile { gap: 8px; }
-  .best-zeile__farbe { width: 24px; height: 24px; }
-  .stepper output { min-width: 1.4em; }
-  .fakt { padding-inline: 16px; }
-  .fakt dd { font-size: 2rem; }
-  .franchise__knopf { padding-inline: 16px; }
-}
-
-/* ------------------------------------------------------------------ Startbild auf niedrigen Bildschirmen */
-/* Kurze Handys: der Bestellknopf kommt vor dem Satz, damit er im ersten Bild steht */
-@media (max-width: 767px) and (max-height: 620px) and (orientation: portrait) {
-  .buehne:not(.buehne--sorte) .buehne__text { display: flex; flex-direction: column; }
-  .buehne:not(.buehne--sorte) .buehne__aktion { order: -1; margin-top: 0; }
-  .buehne:not(.buehne--sorte) .buehne__satz { margin-top: 10px; }
-  .buehne:not(.buehne--sorte) .buehne__reihe > .rund--ring { align-self: start; margin-top: 80px; }
-  /* Der Name läuft über zwei Zeilen: Schrift und Becher etwas kleiner, damit der Knopf in allen drei Sprachen ganz im Bild steht */
-  .buehne--sorte[data-sorte="weisse-schokolade"] .buehne__titel { font-size: calc(clamp(3.5rem, 18.5vw, 7rem) * var(--fit, 1)); }
-  .buehne--sorte[data-sorte="weisse-schokolade"] .buehne__becher { height: clamp(150px, 34svh, 360px); }
-}
-/* Tablet hochkant: Sortenseiten untereinander wie auf dem Handy, nur größer. Bei Mix liegt der Schnitt genau auf der Farbgrenze. */
-@media (min-width: 768px) and (orientation: portrait) {
-  .buehne--sorte { grid-template-rows: [kopf] var(--kopf-h) [l1] auto [cup] minmax(260px, 1fr) [text] auto; }
-  .buehne--sorte .buehne__titel { grid-column: 1 / -1; grid-row: l1; font-size: calc(clamp(7rem, 17vw, 11rem) * var(--fit, 1)); }
-  .buehne--sorte .buehne__becher { grid-column: 1 / -1; grid-row: cup; align-self: center; max-height: min(52svh, 72vw); margin-bottom: 0; }
-  .buehne--sorte .buehne__text { grid-column: 1 / span 6; grid-row: text; }
-  .buehne--sorte .buehne__wahl { grid-column: 7 / -1; grid-row: text; }
-}
-/* Quer gehaltenes Handy: Wörter und Text links, der Becher rechts daneben */
-@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
-  .buehne:not(.buehne--sorte) { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); column-gap: 24px; min-height: 100svh;
-    grid-template-rows: [kopf] var(--kopf-h) [l1] auto [l2] auto [text] auto [unten] auto [wahl] auto; align-content: start; }
-  .buehne:not(.buehne--sorte) .buehne__titel { grid-column: 1; grid-row: l1 / text; font-size: calc(clamp(2.75rem, 15svh, 4.5rem) * var(--fit, 1)); }
-  .buehne:not(.buehne--sorte) .zeile--2 { grid-row: 2; justify-self: start; }
-  .buehne:not(.buehne--sorte) .buehne__becher { grid-column: 2; grid-row: l1 / unten; align-self: stretch; height: auto; max-height: none; margin: 0; }
-  .buehne:not(.buehne--sorte) .buehne__text { grid-column: 1; grid-row: text; padding-top: 8px; }
-  .buehne:not(.buehne--sorte) .buehne__satz { font-size: 1rem; }
-  .buehne:not(.buehne--sorte) .buehne__aktion { flex-wrap: nowrap; margin-top: 12px; }
-  .buehne:not(.buehne--sorte) .buehne__aktion .knopf { flex: none; min-height: 48px; font-size: 1.125rem; }
-  .buehne:not(.buehne--sorte) .knopf__preis { display: none; }
-  .buehne:not(.buehne--sorte) .buehne__aktion .status { min-height: 0; padding-right: 0; }
-  .buehne:not(.buehne--sorte) .buehne__reihe { display: flex; grid-column: 1 / -1; grid-row: unten; padding-top: 12px; }
-  .buehne:not(.buehne--sorte) .buehne__sorten { padding-top: 0; }
-  .buehne:not(.buehne--sorte) .buehne__leiste { margin: -4px; padding: 4px; }
-  .buehne:not(.buehne--sorte) .buehne__wahl, .buehne--sorte .buehne__wahl { grid-column: 1 / -1; grid-row: wahl; justify-self: start; padding-top: 14px; }
-  .buehne--sorte { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); column-gap: 24px; min-height: 100svh;
-    grid-template-rows: [kopf] var(--kopf-h) [l1] auto [text] auto [unten] auto [wahl] auto; align-content: start; }
-  .buehne--sorte .buehne__titel { grid-column: 1; grid-row: l1; font-size: calc(clamp(2.75rem, 15svh, 4.5rem) * var(--fit, 1)); }
-  .buehne--sorte .buehne__becher { grid-column: 2; grid-row: l1 / unten; align-self: stretch; height: auto; min-height: 60svh; max-height: none; margin: 0; }
-  .buehne--sorte .buehne__text { grid-column: 1; grid-row: text; }
-}
-/* Laptops mit wenig Höhe: Satz und Knöpfe rücken zusammen, der Becher bleibt groß */
-@media (min-width: 1024px) and (max-height: 800px) {
-  .buehne:not(.buehne--sorte) .buehne__text { padding-top: 0; }
-  .buehne:not(.buehne--sorte) .buehne__satz { max-width: 40ch; font-size: 1.125rem; }
-  .buehne:not(.buehne--sorte) .buehne__aktion { margin-top: 14px; }
-  .buehne:not(.buehne--sorte) .buehne__aktion .knopf { font-size: 1.25rem; }
-  .buehne:not(.buehne--sorte) .buehne__reihe { padding-top: 12px; }
-  .buehne:not(.buehne--sorte) .buehne__becher { max-height: min(70svh, 40vw); }
-}
-/* Erst ab 1280 px steht neben dem Satz genug Platz: Dort darf der Becher ein Stück in die Textzeile hinein. Auf dem iPad quer bleibt er darüber. */
-@media (min-width: 1280px) and (max-height: 800px) {
-  .buehne:not(.buehne--sorte) .buehne__becher { height: calc(100% + 36px); margin-bottom: -36px; }
-}
+@keyframes wort-auf { from { translate: 0 var(--tief, calc(var(--h) * 0.86 + 0.9em)); } }
+@keyframes rollt-an { from { translate: 88vw 0; } }
+@keyframes bild-rollt { from { transform: translateX(96vw); } }
+@keyframes vorn-auf { from { opacity: 0; translate: 0 20px; } }
+/* Fallen, aufsetzen, zweimal klein nachfedern */
+@keyframes steht-ab { 0% { translate: 0 -115%; animation-timing-function: cubic-bezier(0.55, 0.06, 0.88, 0.5); } 52% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); }
+  67% { translate: 0 -4.5%; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); } 81% { translate: 0 0; animation-timing-function: ease-out; } 90% { translate: 0 -0.9%; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
+@keyframes schatten-da { 0% { opacity: 0; scale: 1.5; } 52% { opacity: 1; scale: 1; } 67% { opacity: 0.75; scale: 1.06; } 81%, 100% { opacity: 1; scale: 1; } }
 
 /* ------------------------------------------------------------------ Weniger Bewegung */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
-  .js .becher { animation: none; }
-  .becher__bild, .karte__bild, .vollmenue__bild, .stufe, .buehne { transition-duration: .01ms !important; }
-  .vollmenue, .bestellung, .bestellung::backdrop { transition: none; }
-  .satz__wort { opacity: 1 !important; }
-  .stueck__bild, .stueck__platz, .band__becher, .kopf__menu, .knopf--kopf { transition-duration: .01ms !important; }
+  /* transition: none statt .01ms: Sonst meldet der Browser nach jeder Änderung noch einen Moment lang die alte Größe, und das Einpassen
+     der Riesenwörter (passend in app.js) misst daneben. */
+  *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
 }
-
-/* ------------------------------------------------------------------ Auftritt des Startbilds
-   Einmal beim Laden: Der Becher steigt mit einem kleinen Federn auf, die beiden Wörter weichen ihm zur Seite aus,
-   danach kommen Text, Wahl und Sorten. Nur translate, scale, rotate und opacity, alles läuft auf dem Compositor.
-   Der Becher bleibt dabei sichtbar, damit das größte Bild sofort zählt (LCP).
-   Kommt man über den Vorhang, wartet der Auftritt, bis der Vorhang sich hebt. Ohne Skript und bei
-   „weniger Bewegung“ steht alles sofort da. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .buehne__becher { animation: becher-auf 1.2s var(--feder) both; }
-  .js .buehne .zeile { animation: wort-auf 1s var(--ease) 0.1s both; }
-  .js .buehne .zeile--1 { --von: 24% 0; }
-  .js .buehne .zeile--2 { --von: -24% 0; }
-  .js .buehne--sorte .zeile--1 { --von: 0 28%; }
-  .js .buehne__text, .js .buehne__wahl, .js .buehne__sorten, .js .buehne__reihe > .rund--ring { animation: block-auf 0.8s var(--ease) both; }
-  .js .buehne__text { animation-delay: 0.34s; }
-  .js .buehne__wahl { animation-delay: 0.44s; }
-  .js .buehne__sorten, .js .buehne__reihe > .rund--ring { animation-delay: 0.52s; }
-  html.is-kommend .buehne__becher, html.is-kommend .buehne .zeile, html.is-kommend .buehne__text,
-  html.is-kommend .buehne__wahl, html.is-kommend .buehne__sorten, html.is-kommend .buehne__reihe > .rund--ring { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
-  /* gestapelt: die Wörter kommen von oben und unten auf den Becher zu */
-  .js .buehne:not(.buehne--sorte) .zeile--1 { --von: 0 40%; }
-  .js .buehne:not(.buehne--sorte) .zeile--2 { --von: 0 -40%; }
-}
-@keyframes becher-auf { from { translate: 0 22%; scale: 0.84; rotate: 7deg; } }
-@keyframes wort-auf { from { opacity: 0; translate: var(--von, 0 0); } }
-@keyframes block-auf { from { opacity: 0; translate: 0 22px; } }
-
-/* ------------------------------------------------------------------ Beim Scrollen (ohne Skript, im Browser selbst)
-   Verlässt man das Startbild, weichen „Warm“ und „auf Eis.“ auseinander und der Becher bleibt etwas zurück.
-   Das Riesenwort „bestellen“ treibt langsam gegen die Leserichtung. Läuft über animation-timeline auf dem
-   Compositor; Browser ohne diese Technik zeigen alles ruhig, „weniger Bewegung“ schaltet es ab.
-   Eigene Eigenschaft transform, damit sich nichts mit dem Auftritt (translate, scale, rotate) überschreibt. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    .buehne:not(.buehne--sorte) { view-timeline: --held block; }
-    .js .buehne:not(.buehne--sorte) .buehne__becher { animation: becher-auf 1.2s var(--feder) both, becher-weg linear both;
-      animation-timeline: auto, --held; animation-range: normal, exit 0% exit 100%; }
-    .js .buehne:not(.buehne--sorte) .zeile--1 { animation: wort-auf 1s var(--ease) 0.1s both, links-weg linear both;
-      animation-timeline: auto, --held; animation-range: normal, exit 0% exit 100%; }
-    .js .buehne:not(.buehne--sorte) .zeile--2 { animation: wort-auf 1s var(--ease) 0.1s both, rechts-weg linear both;
-      animation-timeline: auto, --held; animation-range: normal, exit 0% exit 100%; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .band__wort { animation: treiben linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-  }
-}
-@keyframes becher-weg { to { transform: translateY(16%) scale(1.1); } }
-@keyframes links-weg { to { transform: translateX(-22%); } }
-@keyframes rechts-weg { to { transform: translateX(22%); } }
-@keyframes treiben { from { transform: translateX(7%); } to { transform: translateX(-7%); } }
-/* Bei „weniger Bewegung“ wechselt die Bühne nie von selbst; der Pause-Knopf hätte nichts zu tun */
-@media (prefers-reduced-motion: reduce) { .rund--ring { display: none; } }

@@ -105,6 +105,23 @@
   const wanted = store.lang() || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'de');
   if (wanted !== 'de') applyLang(wanted, false);
 
+  /* Riesenwörter: Ihre Breite wird in em gemessen, die Schriftgröße rechnet das CSS daraus (--em). So füllt „Topping“ die Wand
+     genauso aus wie „Eis“, in jeder Sprache. Mehrere Runden, weil Fraunces kleinere Grade deutlich breiter zeichnet: erst alle messen,
+     dann alle setzen, das kostet je Runde nur ein Layout. */
+  const passend = () => {
+    let offen = $$('[data-passend]').map((el) => ({ el, em: 0 }));
+    for (let i = 0; i < 4 && offen.length; i++) {
+      for (const w of offen) { const r = document.createRange(); r.selectNodeContents(w.el); w.neu = r.getBoundingClientRect().width / parseFloat(getComputedStyle(w.el).fontSize); }
+      offen = offen.filter((w) => w.neu && Math.abs(w.neu - w.em) > 0.008);
+      for (const w of offen) { w.em = w.neu; w.el.style.setProperty('--em', w.em.toFixed(3)); }
+    }
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(passend);
+  addEventListener('load', passend, { once: true });
+  let breite = innerWidth; // Handy gedreht, Fenster schmaler: neu messen. Die Adressleiste ändert nur die Höhe, die zählt nicht.
+  addEventListener('resize', () => { if (innerWidth !== breite) { breite = innerWidth; requestAnimationFrame(passend); } });
+  HY.on(passend);
+
   /* ---------------------------------------------------------------- Öffnungszeiten (Europe/Berlin) */
   const HOURS = { 0: ['13:30', '19:00'], 1: ['10:00', '20:00'], 2: ['10:00', '20:00'], 3: ['10:00', '20:00'], 4: ['10:00', '20:00'], 5: ['10:00', '21:00'], 6: ['10:00', '21:00'] };
   // Abweichende Tage: ['auf', 'zu'] oder null für geschlossen. Ein Eintrag hier gilt vor allem anderen.
@@ -167,59 +184,80 @@
   const vorhang = $('[data-vorhang] .vorhang__tuch');
   const ZU = 'inset(0% 0% 100% 0% round 0 0 50% 50%)';
   const AUF = 'inset(0% 0% 0% 0% round 0 0 0% 0%)';
+  const vorhangZu = (dauer, fertig) => {
+    gsap.set('.vorhang__kopf', { opacity: 0 });
+    gsap.fromTo(vorhang, { clipPath: ZU }, { clipPath: AUF, duration: dauer, ease: 'expo.inOut', onComplete: fertig });
+    gsap.to('.vorhang__kopf', { opacity: 1, duration: 0.3, delay: dauer * 0.6 });
+  };
+  const vorhangAuf = (o) => {
+    gsap.fromTo(vorhang, { clipPath: AUF }, { clipPath: ZU, duration: 0.9, ease: 'expo.inOut', onComplete: () => { vorhang.style.clipPath = ''; }, ...o });
+    gsap.to('.vorhang__kopf', { opacity: 0, duration: 0.3 });
+  };
+  // Mit Ziel in der Adresse (…/index.html#feiern): Die Szenen sind eingerichtet, sobald das DOM steht (alle Skripte laufen mit defer
+  // davor). Dann einmal nachmessen und hinspringen. Wartet ein Vorhang, geht er erst danach auf, sonst sähe man den Sprung.
+  const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+  const mitZiel = location.hash.length > 1;
+  const domSteht = document.readyState === 'complete' ? null : new Promise((r) => addEventListener('DOMContentLoaded', r, { once: true }));
+  const ansZiel = () => { if (!mitZiel) return; if (window.ScrollTrigger) ScrollTrigger.refresh(); spring(); };
   if (html.classList.contains('is-kommend') && vorhang) {
     const lift = () => {
+      ansZiel();
       if (window.gsap) {
         // Klasse sofort weg: die Bühne beginnt ihren Auftritt, während sich der Vorhang hebt
-        gsap.fromTo(vorhang, { clipPath: AUF }, { clipPath: 'inset(0% 0% 100% 0% round 0 0 50% 50%)', duration: 0.9, ease: 'expo.inOut', delay: 0.05,
-          onStart: () => html.classList.remove('is-kommend'), onComplete: () => { vorhang.style.clipPath = ''; } });
-        gsap.to('.vorhang__kopf', { opacity: 0, duration: 0.3 });
+        vorhangAuf({ delay: 0.05, onStart: () => html.classList.remove('is-kommend') });
       } else html.classList.remove('is-kommend');
     };
-    const erstesBild = $('.becher__bild.is-aktiv, main img');
-    const warte = (ms) => new Promise((r) => setTimeout(r, ms));
-    Promise.race([Promise.all([document.fonts ? document.fonts.ready : null, erstesBild && erstesBild.decode ? erstesBild.decode().catch(() => {}) : null]), warte(700)]).then(lift);
-    setTimeout(() => html.classList.remove('is-kommend'), 2500);
-  }
+    const erstesBild = mitZiel ? null : $('.becher__bild.is-aktiv, .platz:has(input:checked) img');
+    Promise.race([Promise.all([mitZiel ? domSteht : null, document.fonts ? document.fonts.ready : null, erstesBild && erstesBild.decode ? erstesBild.decode().catch(() => {}) : null]), warte(mitZiel ? 1500 : 700)]).then(lift);
+    setTimeout(() => html.classList.remove('is-kommend'), 3200);
+  } else if (mitZiel) Promise.all([domSteht, document.fonts ? document.fonts.ready : null]).then(ansZiel);
   const samePage = (url) => url.origin === location.origin && url.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '');
   const ziel = (hash) => (hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null);
   // Ein Ziel in der Karte (Balken oder Zeile) ist nur zu sehen, wenn sein Balken offen ist
-  const aufklappen = (el) => { const d = el && el.closest('details'); if (d) d.open = true; return Boolean(d); };
+  const aufklappen = (el) => { const d = el && el.closest('details'); if (!d || d.open) return; d.open = true; if (window.ScrollTrigger) ScrollTrigger.refresh(); }; // die Seite ist jetzt länger
   const zeigeZeile = (el) => {
+    el.tabIndex = -1; el.focus({ preventScroll: true }); // mit der Tastatur geht es am Ziel weiter
     if (!el.matches('.posten > li')) return;
-    el.tabIndex = -1; el.focus({ preventScroll: true });
     el.classList.add('is-gemeint'); setTimeout(() => el.classList.remove('is-gemeint'), 1800);
   };
   const adresse = (url) => { try { history.replaceState(null, '', url); } catch { /* in eingebetteten Vorschauen gesperrt */ } };
+  const springe = (el) => {
+    const lenis = window.Stage && Stage.lenis;
+    if (lenis) {
+      lenis.resize(); // sonst rechnet Lenis mit der Seitenlänge von eben und bleibt zu früh stehen
+      lenis.scrollTo(el || 0, { immediate: true, force: true }); // scroll-margin-top gilt auch hier: Lenis zieht es selbst ab
+    }
+    else if (el) el.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
+  };
+  /* Zu einem Abschnitt derselben Seite (ohne el: ganz nach oben). In der Nähe rollt die Seite hin. Weit weg rollte sie in einer
+     Sekunde an allen Szenen vorbei, deshalb fällt dort kurz der Vorhang. Am Handy deckt das offene Menü den Sprung. */
+  const geheZu = (el) => {
+    const amZiel = () => { if (!el) return; if (HY.kopfWeg) HY.kopfWeg(); zeigeZeile(el); };
+    const weit = Math.abs(el ? el.getBoundingClientRect().top : scrollY) > innerHeight * 2;
+    if (menu && menu.open) { springe(el); requestAnimationFrame(() => requestAnimationFrame(() => { closeMenu(); amZiel(); })); return; }
+    if (reduce.matches || (weit && !(window.gsap && vorhang))) { springe(el); amZiel(); return; }
+    if (weit) { vorhangZu(0.6, () => { springe(el); amZiel(); vorhangAuf({ duration: 0.8, delay: 0.08 }); }); return; }
+    const lenis = window.Stage && Stage.lenis;
+    if (lenis) { lenis.scrollTo(el || 0, { duration: 1, onComplete: amZiel }); return; }
+    let da = false; const einmal = () => { if (!da) { da = true; amZiel(); } };
+    if (el) el.scrollIntoView({ behavior: 'smooth' }); else scrollTo({ top: 0, behavior: 'smooth' });
+    addEventListener('scrollend', einmal, { once: true }); setTimeout(einmal, 1300);
+  };
   const scrollToHash = (hash) => {
     const el = ziel(hash);
     if (!el) return false;
-    aufklappen(el);
-    if (window.ScrollTrigger) ScrollTrigger.refresh(); // die Seite ist durch den offenen Balken länger geworden
-    const lenis = window.Stage && Stage.lenis;
-    // scroll-margin-top gilt auch hier: Lenis zieht es selbst ab
-    if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.2 }); else el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
-    setTimeout(() => zeigeZeile(el), lenis ? 1000 : reduce.matches ? 0 : 700);
-    adresse(hash);
+    aufklappen(el); geheZu(el); adresse(hash);
     return true;
   };
-  const nachOben = () => {
-    const lenis = window.Stage && Stage.lenis;
-    if (lenis) lenis.scrollTo(0, { duration: 1.2 }); else scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
-    adresse(location.pathname + location.search);
-  };
+  const nachOben = () => { geheZu(null); adresse(location.pathname + location.search); };
   // Direkt mit Ziel aufgerufen, zum Beispiel …/index.html#feiern: Der Browser rollt schon los, bevor die Szenen ihre Höhe
   // haben, und bleibt dann irgendwo hängen. Deshalb nach dem Laden noch einmal hinspringen, außer es rollt schon jemand selbst.
   const anfang = ziel(location.hash);
+  let selbst = false;
+  const spring = () => { if (anfang && !selbst) springe(anfang); };
   if (anfang) {
     aufklappen(anfang);
-    let selbst = false;
     for (const n of ['wheel', 'touchstart', 'keydown']) addEventListener(n, () => { selbst = true; }, { once: true, passive: true });
-    const spring = () => {
-      if (selbst) return;
-      const lenis = window.Stage && Stage.lenis;
-      if (lenis) lenis.scrollTo(anfang, { immediate: true, force: true }); else anfang.scrollIntoView({ behavior: 'instant' });
-    };
     addEventListener('load', () => { spring(); setTimeout(spring, 260); setTimeout(() => { spring(); zeigeZeile(anfang); }, 900); }, { once: true });
   }
   document.addEventListener('click', (e) => {
@@ -228,23 +266,23 @@
     const roh = a.getAttribute('href'); const url = roh.startsWith('#') ? { hash: roh } : new URL(a.href, location.href);
     if (roh.startsWith('#') || samePage(url)) {
       // stopPropagation: Lenis hört am Fenster selbst auf solche Links und würde ein zweites Mal rollen
-      e.preventDefault(); e.stopPropagation(); closeMenu();
-      if (url.hash) scrollToHash(url.hash); else nachOben();
+      e.preventDefault(); e.stopPropagation();
+      if (!url.hash) nachOben(); else if (!scrollToHash(url.hash)) closeMenu();
       return;
     }
     if (reduce.matches || !window.gsap || !vorhang) return;
     e.preventDefault();
     store.set('hy-bestellung-offen', false);
-    gsap.set('.vorhang__kopf', { opacity: 0 });
-    gsap.fromTo(vorhang, { clipPath: ZU }, { clipPath: AUF, duration: 0.75, ease: 'expo.inOut',
-      onComplete: () => { try { sessionStorage.setItem('hy-vorhang', '1'); } catch { /* egal */ } location.href = url.href; } });
-    gsap.to('.vorhang__kopf', { opacity: 1, duration: 0.3, delay: 0.45 });
+    vorhangZu(0.75, () => { try { sessionStorage.setItem('hy-vorhang', '1'); } catch { /* egal */ } location.href = url.href; });
   });
   addEventListener('pageshow', (e) => { if (e.persisted && vorhang) { vorhang.style.clipPath = ''; html.classList.remove('is-kommend'); } });
 
-  /* ---------------------------------------------------------------- Kopf: fest nach dem Startbild */
+  /* ---------------------------------------------------------------- Kopf und Leiste unten
+     Computer: Der Kopf geht beim Scrollen nach unten aus dem Weg und kommt beim Hochscrollen zurück, nach dem Startbild in der
+     Farbe des Abschnitts darunter. Handy und Tablet: Er bleibt oben am Startbild, dafür kommt danach die Leiste unten. */
   const kopf = $('[data-kopf]');
   const buehne = $('[data-buehne]');
+  const dock = $('[data-dock]');
   if (kopf) {
     let last = scrollY, wende = scrollY, runter = false, wartend = false, ton = '';
     const themaMeta = $('meta[name="theme-color"]');
@@ -271,8 +309,9 @@
       kopf.classList.toggle('is-fest', fest);
       kopf.classList.toggle('is-gerollt', !fest && y > 4);
       if ((y > last) !== runter && y !== last) { runter = y > last; wende = last; }
-      if (!fest) kopf.classList.remove('is-runter');
+      if (y < 40) kopf.classList.remove('is-runter');
       else if (Math.abs(y - wende) > 28) kopf.classList.toggle('is-runter', runter);
+      if (dock) { dock.classList.toggle('is-da', y > (buehne ? buehne.offsetHeight * 0.62 : 200)); dock.classList.toggle('is-runter', kopf.classList.contains('is-runter')); }
       last = y;
       if (!fest) return;
       const t = tonUnterKopf();
@@ -282,7 +321,8 @@
       if (themaMeta) themaMeta.content = t[0];
     };
     addEventListener('scroll', () => { if (!wartend) { wartend = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    HY.kopfZeigen = () => { last = wende = scrollY; runter = false; kopf.classList.remove('is-runter'); };
+    HY.kopfWeg = () => { if (scrollY < 40) return; last = wende = scrollY; runter = true; kopf.classList.add('is-runter'); if (dock) dock.classList.add('is-runter'); };
+    HY.kopfZeigen = () => { last = wende = scrollY; runter = false; kopf.classList.remove('is-runter'); if (dock) dock.classList.remove('is-runter'); };
     onScroll();
   }
 
@@ -290,9 +330,9 @@
   const menu = $('#vollmenue');
   function closeMenu() { if (menu && menu.open) menu.close(); }
   if (menu) {
-    const opener = $('[data-menu-auf]');
-    opener && opener.addEventListener('click', () => { menu.showModal(); opener.setAttribute('aria-expanded', 'true'); });
-    menu.addEventListener('close', () => opener && opener.setAttribute('aria-expanded', 'false'));
+    const opener = $$('[data-menu-auf]');
+    for (const o of opener) o.addEventListener('click', () => { menu.showModal(); o.setAttribute('aria-expanded', 'true'); });
+    menu.addEventListener('close', () => opener.forEach((o) => o.setAttribute('aria-expanded', 'false')));
     $('[data-menu-zu]', menu).addEventListener('click', closeMenu);
     const bilder = $$('.vollmenue__bild', menu);
     for (const a of $$('[data-bild]', $('.vollmenue__nav', menu))) {
@@ -302,12 +342,63 @@
   }
 
   /* ---------------------------------------------------------------- Dialoge allgemein */
-  for (const dlg of $$('dialog.bestellung')) {
+  for (const dlg of $$('dialog.bestellung, dialog.blatt')) {
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     $$('[data-dialog-zu]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
     dlg.addEventListener('close', () => html.classList.remove('is-dialog'));
   }
   const openDialog = (dlg) => { closeMenu(); html.classList.add('is-dialog'); dlg.showModal(); const f = $('[data-fertig]', dlg); if (f) f.hidden = true; };
+
+  /* ---------------------------------------------------------------- Bilder rechts außerhalb
+     Was neben dem Bildschirm auf dem Brett steht, lädt der Browser erst, wenn man es schon sieht. Beim Wischen wäre das Brett
+     dann kurz leer. Deshalb holt ein Abschnitt alle seine Bilder, sobald er noch gut einen Bildschirm entfernt ist. */
+  if ('IntersectionObserver' in window) {
+    const nah = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { nah.unobserve(e.target); $$('img[loading="lazy"]', e.target).forEach((b) => { b.loading = 'eager'; }); } }, { rootMargin: '130% 0px' });
+    $$('.schicht, .sorten, .regal').forEach((el) => nah.observe(el));
+  }
+
+  /* ---------------------------------------------------------------- Schild zu einem Stück im Regal
+     Tippen im Regal zeigt Bild, Erklärung, Preise und Allergene, ohne dass die Seite wegspringt. Die Daten kommen aus daten.js.
+     Ohne Skript führt derselbe Link zur Zeile in der Karte. */
+  const blatt = $('#blatt');
+  if (blatt && D.blatt) {
+    const teil = (n) => $(`[data-blatt-${n}]`, blatt);
+    let stand = null; // { id, sorte, bild }
+    const fuelle = () => {
+      const b = stand && D.blatt[stand.id]; if (!b) return;
+      const t = HY.d(); const sorte = b.sorten.find((x) => x.id === stand.sorte);
+      blatt.style.setProperty('--wand', b.wand);
+      const img = teil('bild'); const src = `assets/img/${sorte ? sorte.bild.pfad : stand.bild || b.bild.pfad}`;
+      if (img.getAttribute('src') !== src) img.src = src;
+      for (const n of ['name', 'sub', 'info', 'al']) teil(n).textContent = b[n] ? HY.t(b[n]) : '';
+      teil('sorten').replaceChildren(...b.sorten.map((x) => {
+        const k = document.createElement('button'); k.type = 'button'; k.textContent = HY.t(x.name); k.dataset.sorte = x.id;
+        k.setAttribute('aria-pressed', String(x.id === stand.sorte)); return k;
+      }));
+      teil('preise').replaceChildren(...b.preise.map(([was, preis]) => {
+        const z = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd');
+        dt.textContent = HY.t(was || 'hero.preis'); dd.textContent = t.price(preis); z.append(dt, dd); return z;
+      }));
+      teil('kilo').hidden = !b.kilo;
+      teil('karte').setAttribute('href', `#k-${stand.id}`);
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-blatt]');
+      if (!a || !D.blatt[a.dataset.blatt] || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault(); e.stopPropagation();
+      stand = { id: a.dataset.blatt, sorte: a.dataset.geschmack, bild: a.dataset.bild };
+      fuelle(); openDialog(blatt);
+      $('.blatt__rolle', blatt).scrollTop = 0; teil('name').focus({ preventScroll: true });
+    }, true);
+    teil('sorten').addEventListener('click', (e) => {
+      const k = e.target.closest('[data-sorte]'); if (!k) return;
+      stand.sorte = k.dataset.sorte; fuelle();
+      const neu = $('[aria-pressed="true"]', teil('sorten')); if (neu) neu.focus();
+    });
+    teil('kilo').addEventListener('click', () => blatt.close()); // danach öffnet sich die Vorbestellung
+    teil('karte').addEventListener('click', (e) => { e.preventDefault(); const hash = teil('karte').getAttribute('href'); blatt.close(); scrollToHash(hash); });
+    HY.on(fuelle);
+  }
 
   /* ---------------------------------------------------------------- Absenden
      Alle drei Formulare öffnen eine fertige E-Mail. Geht kein E-Mail-Programm auf, liegt derselbe Text zum Kopieren bereit. */
@@ -385,10 +476,11 @@
     const k = $('[data-kopf]'); if (k) k.classList.toggle('hat-bestellung', count() > 0);
     if (!best) return;
     const list = $('[data-liste]', best);
+    const fokus = fokusMerken(list, $('[data-baklava]', best));
     list.replaceChildren(...cart.cups.map((it, i) => {
       const li = document.createElement('li'); li.className = 'best-zeile';
-      li.innerHTML = `<span class="best-zeile__farbe${it.sorte === 'mix' ? ' best-zeile__farbe--mix' : ''}" style="--c:${SORTE[it.sorte].grund}" aria-hidden="true"></span>
-        <span class="best-zeile__name">${sorteName(it.sorte)}<small>${label(it)} · ${t.price(de2(cupPrice(it)))}</small><small>${HY.t(`s.${it.sorte}.al`)}</small></span>
+      li.innerHTML = `<span class="best-zeile__farbe${it.sorte === 'mix' ? ' ist-mix' : ''}" style="--wand:${SORTE[it.sorte].grund}" aria-hidden="true"><img src="${best.dataset.bilder}sorten/${it.sorte}-${it.groesse}-560.webp" data-groesse="${it.groesse}" alt="" decoding="async"></span>
+        <span class="best-zeile__name">${sorteName(it.sorte)}<small>${label(it)} <b>${t.price(de2(cupPrice(it)))}</b></small></span><small class="best-zeile__al">${HY.t(`s.${it.sorte}.al`)}</small>
         <span class="stepper"><button type="button" data-minus aria-label="${HY.t('best.weniger')}">−</button><output>${it.n}</output><button type="button" data-plus aria-label="${HY.t('best.mehr')}">+</button></span>`;
       $('[data-minus]', li).addEventListener('click', () => { it.n -= 1; if (it.n <= 0) cart.cups.splice(i, 1); saveCart(); });
       $('[data-plus]', li).addEventListener('click', () => { it.n += 1; saveCart(); });
@@ -405,22 +497,36 @@
       $('[data-plus]', li).addEventListener('click', () => step(1));
       return li;
     }));
+    fokus();
     $('[data-summe]', best).textContent = t.price(de2(sum()));
-    const w = wahl(); beschrifte($('[data-w-al]', best), `s.${w.sorte}.al`); $('[data-w-preis]', best).textContent = t.price(SORTE[w.sorte][w.eis][w.groesse === 'klein' ? 0 : 1]);
+    const w = wahl(); const theke = $('[data-w-theke]', best);
+    theke.style.setProperty('--wand', SORTE[w.sorte].grund); theke.classList.toggle('ist-mix', w.sorte === 'mix'); theke.dataset.groesse = w.groesse;
+    beschrifte($('[data-w-al]', best), `s.${w.sorte}.al`); $('[data-w-preis]', best).textContent = t.price(SORTE[w.sorte][w.eis][w.groesse === 'klein' ? 0 : 1]);
+  };
+  // Plus und Minus bauen die Zeilen neu auf. Wer mit der Tastatur bestellt, soll dabei auf seinem Knopf stehen bleiben.
+  const fokusMerken = (...listen) => {
+    const a = document.activeElement; const liste = listen.find((l) => l.contains(a));
+    if (!liste) return () => {};
+    const nr = [...liste.children].findIndex((li) => li.contains(a)); const knopf = a.hasAttribute('data-plus') ? '[data-plus]' : '[data-minus]';
+    return () => { const li = liste.children[Math.min(nr, liste.children.length - 1)]; (li ? $(knopf, li) : $('[data-w-add]', best)).focus({ preventScroll: true }); };
   };
   const wahl = () => { const f = $('[data-bestellform]'); return { sorte: f.elements['w-sorte'].value, groesse: f.elements['w-groesse'].value, eis: f.elements['w-eis'].value }; };
 
   if (best) {
     const form = $('[data-bestellform]', best);
     const tag = $('[data-tag]', form); const zeit = $('[data-zeit]', form);
-    form.addEventListener('change', (e) => { if (e.target === tag) fillTimes(tag, zeit, 15, LEAD, LAST); renderCart(); });
+    const mitte = (weich) => { // der gewählte Becher steht in der Mitte der Reihe
+      const reihe = $('[data-w-reihe]', best); const p = $('input:checked', reihe).closest('.best-platz');
+      reihe.scrollTo({ left: p.offsetLeft - (reihe.clientWidth - p.offsetWidth) / 2, behavior: weich && !reduce.matches ? 'smooth' : 'instant' });
+    };
+    form.addEventListener('change', (e) => { if (e.target === tag) fillTimes(tag, zeit, 15, LEAD, LAST); renderCart(); if (e.target.name === 'w-sorte') mitte(true); });
     $('[data-w-add]', form).addEventListener('click', () => { const w = wahl(); addCup(w.sorte, w.groesse, w.eis); });
     const err = $('[data-fehler]', form);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const t = HY.d();
       const fail = (msg, el) => { err.textContent = msg; if (el) el.focus(); };
-      if (!count()) return fail(t.errEmpty, $('[data-w-sorte]', form));
+      if (!count()) return fail(t.errEmpty, $('[name="w-sorte"]:checked', form));
       if (!zeit.value) return fail(t.errTime, tag);
       if (form.elements.name.value.trim().length < 2) return fail(t.errName, form.elements.name);
       if (form.elements.tel.value.replace(/\D/g, '').length < 6) return fail(t.errTel, form.elements.tel);
@@ -443,7 +549,7 @@
         for (const r of form.elements['w-eis']) r.checked = r.value === preset.eis;
         if (preset.add) addCup(preset.sorte, preset.groesse, preset.eis, 1, true);
       }
-      renderCart(); openDialog(best);
+      renderCart(); openDialog(best); mitte(false);
     };
     HY.openBestellung = openBest;
     document.addEventListener('click', (e) => {
@@ -474,7 +580,9 @@
     const form = $('[data-resform]', res); const tag = $('[data-tag]', form); const zeit = $('[data-zeit]', form); const err = $('[data-fehler]', form);
     const prep = () => { fillDays(tag, 30, 30, 60); fillTimes(tag, zeit, 30, 30, 60); };
     tag.addEventListener('change', () => fillTimes(tag, zeit, 30, 30, 60));
-    document.addEventListener('click', (e) => { if (e.target.closest('[data-reservieren]')) { prep(); openDialog(res); } });
+    const glaeser = () => { const n = Number(form.elements.personen.value); $$('[data-glas]', res).forEach((g, i) => { g.hidden = i >= n; }); };
+    form.elements.personen.addEventListener('change', glaeser);
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-reservieren]')) { prep(); glaeser(); openDialog(res); } });
     HY.on(() => { if (res.open) prep(); });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -560,28 +668,26 @@
     HY.on(() => { if (!uhr) frStadt.placeholder = HY.t('fr.stadt'); });
   }
 
-  /* ---------------------------------------------------------------- Akkordeon */
-  for (const ak of $$('[data-akkordeon]')) {
-    const stufen = $$('[data-stufe]', ak);
-    const open = (s) => stufen.forEach((x) => { const on = x === s; x.classList.toggle('is-offen', on); $('.stufe__knopf', x).setAttribute('aria-expanded', String(on)); });
-    stufen.forEach((s) => $('.stufe__knopf', s).addEventListener('click', () => open(s)));
-  }
-
-  /* ---------------------------------------------------------------- Karte: Bild zur offenen Kategorie
-     Mit der Maus auf einer Zeile zeigt die Fläche daneben das Produkt groß, danach wieder die Kategorie. */
+  /* ---------------------------------------------------------------- Karte: die Wand neben der offenen Kategorie
+     Sie trägt die Farbe der Kategorie, davor steht ein Stück daraus auf dem Brett. Mit der Maus auf einer Zeile steht dort
+     das gemeinte Produkt, danach wieder das der Kategorie. */
   const kb = $('[data-kartenbilder]');
   if (kb) {
     let kategorie = $('.karte__bild.is-aktiv', kb); let zurueck = 0; const produkte = new Map();
-    const zeige = (img) => $$('.karte__bild', kb).forEach((i) => i.classList.toggle('is-aktiv', i === img));
-    for (const d of $$('.balken')) d.addEventListener('toggle', () => { const img = d.open && $(`[data-bild="${d.dataset.bild}"]`, kb); if (img) { kategorie = img; zeige(img); } });
+    let offen = $('.balken[open]');
+    const zeige = (img, balken = offen) => {
+      $$('.karte__bild', kb).forEach((i) => i.classList.toggle('is-aktiv', i === img));
+      if (balken) kb.style.setProperty('--wand', getComputedStyle(balken).getPropertyValue('--band'));
+    };
+    for (const d of $$('.balken')) d.addEventListener('toggle', () => { const img = d.open && $(`[data-bild="${d.dataset.bild}"]`, kb); if (img) { kategorie = img; offen = d; zeige(img); } });
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
       for (const li of $$('[data-produkt]')) {
         li.addEventListener('pointerenter', () => {
           clearTimeout(zurueck);
           const src = li.dataset.produkt; let img = produkte.get(src);
-          if (!img) { img = new Image(); img.alt = ''; img.decoding = 'async'; img.className = 'karte__bild karte__bild--frei'; img.src = src; kb.append(img); produkte.set(src, img); }
+          if (!img) { img = new Image(); img.alt = ''; img.decoding = 'async'; img.className = 'karte__bild'; img.src = src; kb.append(img); produkte.set(src, img); }
           img.dataset.gemeint = '1';
-          img.decode().then(() => { if (img.dataset.gemeint) zeige(img); }).catch(() => {}); // ohne Bild bleibt die Kategorie stehen
+          img.decode().then(() => { if (img.dataset.gemeint) zeige(img, li.closest('.balken')); }).catch(() => {}); // ohne Bild bleibt die Kategorie stehen
         });
         li.addEventListener('pointerleave', () => { const img = produkte.get(li.dataset.produkt); if (img) delete img.dataset.gemeint; clearTimeout(zurueck); zurueck = setTimeout(() => zeige(kategorie), 260); });
       }
@@ -608,8 +714,8 @@
     };
     split();
     HY.on(() => { split(); ScrollTrigger.refresh(); });
-    // Tropfkanten: die Tropfen laufen beim Scrollen länger
-    for (const svg of $$('.tropfen')) {
+    // Tropfkanten: die Tropfen laufen beim Scrollen länger. Wo der Browser das selbst kann, macht es das CSS.
+    if (!(window.CSS && CSS.supports('animation-timeline: view()'))) for (const svg of $$('.tropfen')) {
       gsap.fromTo($$('.tropfen__tropf', svg), { scaleY: 0.18 }, { scaleY: 1, ease: 'none', stagger: { each: 0.05, from: 'random' },
         scrollTrigger: { trigger: svg, start: 'top bottom', end: 'top 35%', scrub: 0.8 } });
     }
@@ -622,7 +728,7 @@
      Ohne Skript oder mit reduzierter Bewegung ist alles sofort sichtbar. */
   const auftritte = () => {
     if (reduce.matches || !('IntersectionObserver' in window)) return;
-    const els = $$('.kopfzeile, [data-reveal], .ablauf__satz, .fenster__satz, .karte__legende, .balken, .fakt, .drin__lead, .weitere__karte, .besuch__zeile, .geschichte__text > *, .satz__notiz')
+    const els = $$('.kopfzeile, [data-reveal], .karte__legende, .balken__bild, .fakt, .drin__lead, .weitere__karte, .besuch__zeile > *, .geschichte__text > *, .satz__notiz')
       .filter((el) => !el.closest('.scene.is-live') && !el.closest('.buehne'));
     const fertig = (el) => { vorne.unobserve(el); drin.unobserve(el); };
     const drin = new IntersectionObserver((es) => es.forEach((e) => {
