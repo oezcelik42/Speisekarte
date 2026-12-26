@@ -22,6 +22,9 @@ Pages aus `main`: https://oezcelik42.github.io/Speisekarte/. Ein Push auf `main`
     höchstens 8 Mbit/s, ohne Ton.
 - **Website-Entwurf** `entwurf/`: fertige Seiten aus dem privaten Website-Projekt, für Suchmaschinen gesperrt
   (`noindex`). Hier nichts von Hand ändern, die nächste Kopie überschreibt es.
+- **Kamera-App** `kamera/`: fertige Seite und Android-App (`helvaci-kamera.apk`) aus dem privaten Website-Projekt, für
+  Suchmaschinen gesperrt. Nichts von Hand ändern: `version.json` enthält Prüfsummen, damit holt sich die App neue
+  Fassungen. Passt eine Datei nicht dazu, bleibt sie bei der alten.
 - **Preise kommen mehrfach vor**: in der QR-Speisekarte und auf der Bildschirmkarte des Produkts, Getränke zusätzlich
   in `getraenke` und `getraenke-neu`, manche im Außen-TV, alle im Website-Entwurf. Bei einer Preisänderung alle Stellen
   prüfen und sagen, welche Karten geändert sind und welche nicht.

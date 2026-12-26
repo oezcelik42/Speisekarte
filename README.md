@@ -34,6 +34,10 @@ und den Zugangsschlüssel erst im neuen Symbol eintragen: Safari und Home-Bildsc
 - `assets/` – Produktfotos (WebP), kurze Videos (MP4 + WebM, Standbilder), Schriften, Logo.
 - `entwurf/` – Entwurf der eigentlichen Website: https://oezcelik42.github.io/Speisekarte/entwurf/. Für Suchmaschinen
   gesperrt. Er wird in einem eigenen Projekt gebaut und hier nur abgelegt, deshalb nichts von Hand ändern.
+- `kamera/` – Kamera-App für die Produktfotos: https://oezcelik42.github.io/Speisekarte/kamera/. Sie stellt Zoom,
+  Schärfe und Belichtung ein, sagt auf dem Bildschirm, wie das Handy zu halten ist, und löst aus, wenn alles passt. Die
+  Seite läuft zum Ausprobieren im Browser; gute Fotos macht die Android-App `helvaci-kamera.apk` aus demselben Ordner.
+  Gebaut wird beides in einem eigenen Projekt, deshalb auch hier nichts von Hand ändern.
 
 Allergene stehen nur dort, wo sie auch auf den Bildschirmkarten stehen (Desserts, Spezialitäten).
 
