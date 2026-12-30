@@ -7,6 +7,21 @@
     <meta name="color-scheme" content="dark" />
     <title>Helvacı Yakub Efendi – Speisekarte</title>
     <script>document.documentElement.classList.add("js");</script>
+    <script id="umzug">
+      /* Stempelkarte: Ist sie eingeschaltet, öffnet sich dieselbe Speisekarte auf ihrem Server. Antwortet der nach
+         1,2 Sekunden nicht oder ist sie aus, bleibt es bei dieser Seite. Der Server nimmt dieses Stück wieder heraus. */
+      (function () {
+        var ziel = "https://karte.helvaci-yakub.workers.dev", k = document.documentElement.classList, offen = true;
+        if (location.hostname !== "oezcelik42.github.io" || /[?&]ohne\b/.test(location.search) || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent) || !window.fetch) return;
+        function bleib() { offen = false; k.remove("warte"); }
+        k.add("warte"); setTimeout(function () { if (offen) bleib(); }, 1200);
+        fetch(ziel + "/api/da").then(function (r) { return r.json(); }).then(function (a) {
+          if (!offen) return;
+          if (!a.ok) return bleib();
+          offen = false; setTimeout(bleib, 5000); location.replace(ziel + "/" + location.search + location.hash);
+        }).catch(bleib);
+      })();
+    </script>
     <meta name="description" content="Speisekarte von Helvacı Yakub Efendi, Skyline Plaza Frankfurt: Buttergrießhelva, türkische Desserts, Spezialitäten und Getränke." />
     <link rel="icon" href="assets/brand/icon-48.png" />
     <link rel="apple-touch-icon" href="assets/brand/icon-180.png" />
@@ -74,6 +89,7 @@
         --nav-h: 58px;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
+      html.warte body { visibility: hidden; }
       html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg-deep); }
       body {
         min-height: 100vh;

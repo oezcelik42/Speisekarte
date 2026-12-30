@@ -3,6 +3,10 @@
 Website von Helvacı Yakub Efendi (türkische Desserts und Kaffee, Skyline Plaza Frankfurt), veröffentlicht mit GitHub
 Pages aus `main`: https://oezcelik42.github.io/Speisekarte/. Ein Push auf `main` ist nach etwa einer Minute live.
 
+**Die Adresse https://oezcelik42.github.io/Speisekarte/ darf sich nie ändern**: Sie steht als QR-Code auf bestellten
+Aufklebern. Also Repository, GitHub-Konto und Pages-Einstellung nicht umbenennen oder umstellen, keine eigene Domain auf
+dieses Repository legen, und `index.html` muss dort immer die Speisekarte zeigen.
+
 ## Was wo steht
 
 - **QR-Speisekarte** `index.html`: wird gebaut, nie von Hand bearbeiten. Produkte, Preise und Texte (Deutsch,
@@ -25,6 +29,11 @@ Pages aus `main`: https://oezcelik42.github.io/Speisekarte/. Ein Push auf `main`
 - **Kamera-App** `kamera/`: fertige Seite und Android-App (`helvaci-kamera.apk`) aus dem privaten Website-Projekt, für
   Suchmaschinen gesperrt. Nichts von Hand ändern: `version.json` enthält Prüfsummen, damit holt sich die App neue
   Fassungen. Passt eine Datei nicht dazu, bleibt sie bei der alten.
+- **Stempelkarte**: läuft auf einem eigenen Server (https://karte.helvaci-yakub.workers.dev, Cloudflare). Er holt sich diese
+  `index.html` und setzt die Karte dazu, Änderungen an der Speisekarte kommen dort also von selbst an. Quelle und Anleitung
+  liegen im privaten Website-Projekt (`stempelkarte/`). Hier steht nur `<script id="umzug">` in `assets-src/template.html`:
+  Ist die Karte an der Theke eingeschaltet, leitet es dorthin weiter. Antwortet der Server nicht binnen 1,2 Sekunden, bleibt
+  die Speisekarte hier. `?ohne` hinter der Adresse schaltet die Weiterleitung für einen Aufruf ab.
 - **Preise kommen mehrfach vor**: in der QR-Speisekarte und auf der Bildschirmkarte des Produkts, Getränke zusätzlich
   in `getraenke` und `getraenke-neu`, manche im Außen-TV, alle im Website-Entwurf. Bei einer Preisänderung alle Stellen
   prüfen und sagen, welche Karten geändert sind und welche nicht.
