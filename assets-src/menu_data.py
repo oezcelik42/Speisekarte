@@ -244,7 +244,10 @@ HERZHAFT = [
          media={"img": "suppe"}),
     dict(id="tomatensuppe", img="tomatensuppe", kind="single", price="6,90",
          name=L("Tomatensuppe", "Domates Çorbası", "Tomato soup"),
-         sub=L("Domates Çorbası, heiß serviert", "sıcak servis edilir", "Domates Çorbası, served hot"),
+         sub=L("Domates Çorbası, mit Brot und Zitrone", "ekmek ve limon ile", "Domates Çorbası, with bread and lemon"),
+         info=L("Mit Sahne und Butter. Brot und Zitrone sind dabei.",
+                "Krema ve tereyağı ile hazırlanır. Ekmek ve limon fiyata dahildir.",
+                "Made with cream and butter. Bread and lemon are included."),
          media={"img": "tomatensuppe"}),
 ]
 SANDWICH_HEAD = dict(name=L("Sandwiches", "Sandviçler", "Sandwiches"),
@@ -490,8 +493,8 @@ AL = {
     "helva-weisse-schokolade": "A, F, G, H", "helva-schokolade": "A, F, G", "helva-mix": "A, G, H",
     "katmer": "A, G, H", "kuenefe": "A, G, H", "havuc": "A, G, H", "baklava": "A, G, H",
     "goezleme": "A, G", "goezleme-teller": "A, G", "boerek": "A, C, G", "boerek-teller": "A, C, G",
-    "linsensuppe": None,  # Rezept noch offen; das Brot enthält sicher A
-    "tomatensuppe": None,  # Rezept noch offen (Sahne, Käse, Brot?)
+    "linsensuppe": "A, G",  # Mehl und Brot, Butter/Sahne (Auskunft vom 02.01.2027)
+    "tomatensuppe": "A, G",  # Mehl und Brot, Sahne und Butter (Auskunft vom 02.01.2027)
     "sandwich-sucuk": "A, G", "sandwich-haehnchen": "A, C, G", "sandwich-veggie": "A, G",
     "tuerkischer-mokka": "", "osmanischer-mokka": "", "dibek": "", "menengic": "G",
     "cay": "", "minztee": "", "kraeutertee": "",

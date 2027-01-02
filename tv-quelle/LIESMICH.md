@@ -5,7 +5,7 @@ gespeichert. Deshalb sind am 01.12.2026 zwei Karten als HTML-Bühne nachgebaut w
 vorher (am alten Video nachgemessen, Abweichung 1–3 Pixel):
 
 - `spezial/index.html` – Türkische Spezialitäten, 1920 × 1080, 10 s Schleife: Gözleme, Gözleme-Teller,
-  Linsensuppe (mit Brot und Zitrone) und Tomatensuppe (neu) in einem Feld, Börek, Sandwiches. Ein Lichtband wandert alle 2,5 s weiter:
+  Linsensuppe und Tomatensuppe (neu) in einem Feld, beide mit Brot und Zitrone, Börek, Sandwiches. Ein Lichtband wandert alle 2,5 s weiter:
   Gözleme, Suppen, Börek, Sandwiches.
 - `desserts/index.html` – Türkische Desserts, 1920 × 1080, 10 s Schleife: Katmer, Künefe, Baklava (vier Sorten),
   Extra Eis. Künefe und Katmer mit den Fotos des Kunden vom 01.12.2026 (`assets/img/kuenefe-foto.webp`,
@@ -78,8 +78,8 @@ python3 tv-quelle/kodieren.py getraenke-neu        # tv/media/getraenke-neu.mp4,
 
 Danach in `tv/karten.json` und in der Seite der Karte (`data-src`) die Zahl hinter `?v=` erhöhen.
 
-Das Bild der Tomatensuppe ist KI-erstellt (nach dem echten Foto der Linsensuppe, gleicher Teller) und soll durch ein
-echtes Foto ersetzt werden: `assets/img/tomatensuppe.webp` und, nur die Schale, `tomatensuppe-schale.webp`.
+Tomatensuppe: Teller, Brot, Zitrone und Schale sind das echte Foto der Linsensuppe (gespiegelt, ohne Pul-Biber-Schälchen),
+nur die Suppe selbst ist KI-erstellt. Ein echtes Foto ersetzt `assets/img/tomatensuppe.webp` und, nur die Schale,
+`tomatensuppe-schale.webp`.
 
-Die Allergene von Linsensuppe und Tomatensuppe fehlen noch. Sobald sie feststehen, in `spezial/index.html` hinter „Linsensuppe“
-ein `<sup>…</sup>` setzen wie bei den anderen Gerichten und neu bauen.
+Allergene beider Suppen: A, G (Auskunft des Kunden vom 02.01.2027). Brot und Zitrone sind bei beiden dabei.
