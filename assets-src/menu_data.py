@@ -50,6 +50,8 @@ UI = {
     "tap_flavor": L("Sorte antippen", "Çeşide dokunun", "Tap a flavour"),
     "vat": L("Alle Preise in Euro inkl. MwSt.", "Tüm fiyatlar Euro cinsinden, KDV dahildir.",
              "All prices in euros incl. VAT."),
+    "al_ask": L("Allergene: bitte an der Theke fragen", "Alerjenler için lütfen ekibimize danışın",
+                "Allergens: please ask at the counter"),
     "allergy_note": L("Fragen zu Allergenen? Wir helfen dir gern an der Theke.",
                       "Alerjenlerle ilgili sorularınız için ekibimize danışabilirsiniz.",
                       "Questions about allergens? Just ask us at the counter."),
@@ -231,6 +233,15 @@ HERZHAFT = [
          media={"img": "boerek"}),
     dict(id="boerek-teller", kind="row", price="7,90",
          name=L("Börek-Teller", "Börek Tabağı", "Börek platter")),
+    dict(id="linsensuppe", img="suppe", kind="single", price="6,90",
+         name=L("Linsensuppe", "Mercimek Çorbası", "Lentil soup"),
+         sub=L("Mercimek Çorbası, mit Brot und Zitrone", "ekmek ve limon ile", "Mercimek Çorbası, with bread and lemon"),
+         info=L("Hausgemachte türkische Linsensuppe. Brot und Zitrone sind dabei, Pul Biber (türkische Chiliflocken) "
+                "gibt es zum Nachwürzen dazu.",
+                "Ev yapımı mercimek çorbası. Ekmek ve limon fiyata dahildir, yanında pul biber ile servis edilir.",
+                "Homemade Turkish lentil soup. Bread and lemon are included, with pul biber (Turkish chilli flakes) "
+                "on the side."),
+         media={"img": "suppe"}),
 ]
 SANDWICH_HEAD = dict(name=L("Sandwiches", "Sandviçler", "Sandwiches"),
                      cols=[L("einzeln", "tek", "single"), L("im Menü", "menü", "as a set")])
@@ -468,12 +479,14 @@ CATS = [
 # Allergene je Produkt (Buchstaben wie in der Legende), Wunsch des Nutzers vom 16.10. Aus den üblichen Zutaten abgeleitet
 # (Grieß A, Butter/Milch/Käse/Eis G, Nüsse/Pistazien/Mandeln H, Lotus-Keks und Schokolade meist mit Soja F, Börek mit
 # Ei-Milch-Glasur C); Desserts wie auf der alten Karte A, G, H. Vom Nutzer gegen die echten Rezepte zu prüfen (BRIEF).
-# Leerer Text = keine der 14 Hauptallergene.
+# Leerer Text = keine der 14 Hauptallergene. None = noch nicht geklärt, dann steht beim Produkt „bitte an der Theke
+# fragen“ (UI al_ask).
 AL = {
     "helva-original": "A, G", "helva-pistazie": "A, G, H", "helva-lotus": "A, F, G",
     "helva-weisse-schokolade": "A, F, G, H", "helva-schokolade": "A, F, G", "helva-mix": "A, G, H",
     "katmer": "A, G, H", "kuenefe": "A, G, H", "havuc": "A, G, H", "baklava": "A, G, H",
     "goezleme": "A, G", "goezleme-teller": "A, G", "boerek": "A, C, G", "boerek-teller": "A, C, G",
+    "linsensuppe": None,  # Rezept noch offen; das Brot enthält sicher A
     "sandwich-sucuk": "A, G", "sandwich-haehnchen": "A, C, G", "sandwich-veggie": "A, G",
     "tuerkischer-mokka": "", "osmanischer-mokka": "", "dibek": "", "menengic": "G",
     "cay": "", "minztee": "", "kraeutertee": "",
@@ -494,6 +507,8 @@ def _apply_al(o, seen):
             assert o["id"] in AL, "Allergene fehlen für " + o["id"]
             if AL[o["id"]]:
                 o["al"] = AL[o["id"]]
+            elif AL[o["id"]] is None:
+                o["al_ask"] = True
             seen.add(o["id"])
         for v in o.values():
             _apply_al(v, seen)
@@ -505,6 +520,6 @@ def _apply_al(o, seen):
 _seen = set()
 _apply_al(CATS, _seen)
 assert _seen == set(AL), "unbekannte Produkte in AL: " + ", ".join(sorted(set(AL) - _seen))
-assert all(c in ALLERGENS for v in AL.values() for c in v.replace(" ", "").split(",") if c)
+assert all(c in ALLERGENS for v in AL.values() if v for c in v.replace(" ", "").split(",") if c)
 
 DATA = dict(ui=UI, allergens=ALLERGENS, flavors=FLAV, cats=CATS)
