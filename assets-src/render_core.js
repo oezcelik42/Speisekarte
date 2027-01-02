@@ -85,7 +85,9 @@
         ? `<ul class="vars">` + it.variants.map(([l, p]) => `<li><span>${esc(t(l))}</span><b>${eur(p)}</b></li>`).join("") + `</ul>`
         : "";
       const sub = (it.sub ? `<p class="sub">${esc(t(it.sub))}</p>` : "") + (it.al_ask ? `<p class="sub ask">${esc(U("al_ask"))}</p>` : "");
-      return `<article class="item rv${hasPic ? "" : " nopic"}" ${d} data-item="${it.id}">` +
+      // Langes Wort im Namen (Tomatensuppe): auf schmalen Handys bekommt der Name die ganze Zeile, der Preis rückt nach unten rechts
+      const lang = hasPic && it.price && t(it.name).split(/[\s-]+/).some((w) => w.length > 10);
+      return `<article class="item rv${hasPic ? "" : " nopic"}${lang ? " lang-name" : ""}" ${d} data-item="${it.id}">` +
         `<div class="item-main">${hasPic ? picHtml(it.img) : ""}` +
         `<div class="txt"><h3>${nameAl(t(it.name), it.al)}${tag}</h3>${sub}${below}${it.info ? whatBtn() : ""}</div>${price}</div>` +
         `${flavorsHtml(it)}${vars}${explainHtml(it)}</article>`;

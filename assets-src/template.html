@@ -315,6 +315,10 @@ __FONT_PRELOAD__
       .chip::after { content: ""; position: absolute; inset: -6px -2px; }
       .lang button::after { content: ""; position: absolute; inset: -6px -1px; }
       main { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
+      @media (max-width: 440px) {
+        .lang-name .txt { grid-column: 2 / -1; grid-row: 1; }
+        .lang-name .price { grid-column: 3; grid-row: 1; align-self: end; padding-bottom: 9px; }
+      }
       @media (max-width: 370px) {
         main { padding-left: 10px; padding-right: 10px; }
         .item-main { grid-template-columns: 82px 1fr auto; gap: 11px; padding: 12px 13px 12px 7px; }
