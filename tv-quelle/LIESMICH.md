@@ -5,8 +5,8 @@ gespeichert. Deshalb sind am 01.12.2026 zwei Karten als HTML-Bühne nachgebaut w
 vorher (am alten Video nachgemessen, Abweichung 1–3 Pixel):
 
 - `spezial/index.html` – Türkische Spezialitäten, 1920 × 1080, 10 s Schleife: Gözleme, Gözleme-Teller,
-  Linsensuppe (neu, Brot und Zitrone inklusive), Börek, Sandwiches. Ein Lichtband wandert alle 2,5 s weiter:
-  Gözleme, Suppe, Börek, Sandwiches.
+  Linsensuppe (mit Brot und Zitrone) und Tomatensuppe (neu) in einem Feld, Börek, Sandwiches. Ein Lichtband wandert alle 2,5 s weiter:
+  Gözleme, Suppen, Börek, Sandwiches.
 - `desserts/index.html` – Türkische Desserts, 1920 × 1080, 10 s Schleife: Katmer, Künefe, Baklava (vier Sorten),
   Extra Eis. Künefe und Katmer mit den Fotos des Kunden vom 01.12.2026 (`assets/img/kuenefe-foto.webp`,
   `katmer-foto.webp`, dieselben Freisteller wie im Außen-TV). Hervorhebung wie bisher alle 3⅓ s: Katmer, Künefe,
@@ -78,5 +78,8 @@ python3 tv-quelle/kodieren.py getraenke-neu        # tv/media/getraenke-neu.mp4,
 
 Danach in `tv/karten.json` und in der Seite der Karte (`data-src`) die Zahl hinter `?v=` erhöhen.
 
-Die Allergene der Linsensuppe fehlen noch. Sobald sie feststehen, in `spezial/index.html` hinter „Linsensuppe“
+Das Bild der Tomatensuppe ist KI-erstellt (nach dem echten Foto der Linsensuppe, gleicher Teller) und soll durch ein
+echtes Foto ersetzt werden: `assets/img/tomatensuppe.webp` und, nur die Schale, `tomatensuppe-schale.webp`.
+
+Die Allergene von Linsensuppe und Tomatensuppe fehlen noch. Sobald sie feststehen, in `spezial/index.html` hinter „Linsensuppe“
 ein `<sup>…</sup>` setzen wie bei den anderen Gerichten und neu bauen.

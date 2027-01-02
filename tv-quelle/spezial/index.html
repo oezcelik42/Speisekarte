@@ -77,18 +77,17 @@ sup { font: 600 18px/1 'Montserrat', sans-serif; letter-spacing: 0.04em; color: 
 .menue .beschr { position: absolute; left: 30px; top: 74px; font: italic 400 22px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
 .menue .pr { position: absolute; right: 30px; top: 28px; font: 800 44px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.01em; }
 
-/* Linsensuppe */
+/* Suppen */
 .suppe { position: absolute; z-index: 9; border-radius: 16px; overflow: visible;
   background: linear-gradient(100deg, rgba(240, 168, 90, 0.16) 0%, rgba(217, 180, 106, 0.07) 45%, rgba(247, 239, 223, 0.04) 100%);
   border: 2px solid rgba(240, 168, 90, 0.5); box-shadow: 0 0 36px rgba(240, 168, 90, 0.12); }
-.neu { position: absolute; z-index: 14; padding: 7px 15px 6px; border-radius: 999px; background: linear-gradient(180deg, #F6B86C, #E08E44);
-  color: #2B1608; font: 800 16px/1 'Montserrat', sans-serif; letter-spacing: 0.2em; box-shadow: 0 6px 16px rgba(224, 142, 68, 0.35); }
-.suppe-text { position: absolute; z-index: 12; }
-.suppe-text h3 { font: 900 46px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
-.suppe-text .beschr { margin-top: 12px; font: italic 400 25px/1.25 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
-.suppe-text .brot { margin-top: 14px; font: italic 400 24px/1 'Fraunces', serif; color: var(--creme-3); white-space: nowrap; }
-.suppe-text .brot b { font: 800 25px/1 'Montserrat', sans-serif; font-style: normal; color: var(--creme); margin-left: 6px; }
-.suppe-pr { position: absolute; z-index: 12; font: 800 52px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.015em;
+.neu { position: absolute; left: 196px; top: 46px; padding: 6px 12px 5px; border-radius: 999px; background: linear-gradient(180deg, #F6B86C, #E08E44);
+  color: #2B1608; font: 800 15px/1 'Montserrat', sans-serif; letter-spacing: 0.18em; box-shadow: 0 6px 16px rgba(224, 142, 68, 0.35); }
+.suppe-zeile { position: absolute; z-index: 12; left: 406px; width: 504px; height: 72px; }
+.suppe-zeile h3 { font: 900 40px/1 'Fraunces', serif; color: var(--creme); white-space: nowrap; }
+.suppe-zeile p { margin-top: 6px; font: italic 400 24px/1 'Fraunces', serif; color: var(--creme-2); white-space: nowrap; }
+.suppe-trenner { position: absolute; z-index: 12; left: 406px; top: 960px; width: 504px; height: 1px; background: rgba(240, 168, 90, 0.35); }
+.suppe-pr { position: absolute; right: 0; top: 10px; font: 800 44px/1 'Montserrat', sans-serif; color: var(--gold-hell); letter-spacing: -0.015em;
   text-shadow: 0 0 26px rgba(240, 168, 90, 0.28); }
 
 /* Sandwiches */
@@ -131,16 +130,13 @@ sup { font: 600 18px/1 'Montserrat', sans-serif; letter-spacing: 0.04em; color: 
     <span class="pr">10,90 €</span>
   </div>
 
-  <!-- Linsensuppe (neu) -->
+  <!-- Suppen: Linsensuppe (echtes Foto) und Tomatensuppe (neu, Bild mit KI nach dem Vorbild der Linsensuppe) -->
   <div class="suppe" id="f-suppe" style="left:44px; top:866px; width:896px; height:186px"><div class="glanz" style="position:absolute; inset:-2px; border-radius:16px; border:2px solid rgba(255, 200, 130, 0.9); box-shadow:0 0 40px rgba(240, 168, 90, 0.3); opacity:0"></div></div>
-  <span class="neu" id="neu" style="left:70px; top:852px">NEU</span>
-  <img class="bild" id="b-suppe" src="../../assets/img/suppe.webp" style="left:52px; top:878px; width:290px; z-index:11" data-dampf="0.33,0.24,0.36" alt="">
-  <div class="suppe-text" style="left:374px; top:898px">
-    <h3>Linsensuppe</h3>
-    <p class="beschr">Mercimek Çorbası · hausgemacht</p>
-    <p class="brot">Brot und Zitrone<b>inklusive</b></p>
-  </div>
-  <span class="suppe-pr" id="pr-suppe" style="right:1010px; top:904px">6,90 €</span>
+  <img class="bild" id="b-suppe" src="../../assets/img/suppe.webp" style="left:54px; top:874px; width:238px; z-index:11" data-dampf="0.33,0.24,0.36" alt="">
+  <img class="bild" id="b-tomate" src="../../assets/img/tomatensuppe-schale.webp" style="left:246px; top:934px; width:136px; z-index:13" data-dampf="0.5,0.3,0.7" alt="">
+  <div class="suppe-zeile" style="top:886px"><h3>Linsensuppe</h3><p>mit Brot und Zitrone</p><span class="suppe-pr">6,90 €</span></div>
+  <div class="suppe-trenner"></div>
+  <div class="suppe-zeile" style="top:970px"><h3>Tomatensuppe</h3><p>Domates Çorbası</p><span class="suppe-pr">6,90 €</span><span class="neu" id="neu">NEU</span></div>
 
   <!-- Börek -->
   <img class="bild" id="b-boerek" src="../../assets/img/boerek.webp" style="left:990px; top:196px; width:340px" data-dampf="0.42,0.2,0.5" alt="">
@@ -182,14 +178,14 @@ sup { font: 600 18px/1 'Montserrat', sans-serif; letter-spacing: 0.04em; color: 
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut', lazy: false } });
 
   // Bilder schweben ruhig (je eine ganze Zahl von Perioden in 10 s)
-  [['#b-goezleme', 0, 7], ['#b-boerek', 1.3, 6], ['#b-suppe', 2.1, 6]].forEach(([sel, ph, hub]) => {
+  [['#b-goezleme', 0, 7], ['#b-boerek', 1.3, 6], ['#b-suppe', 2.1, 6], ['#b-tomate', 3.0, 4]].forEach(([sel, ph, hub]) => {
     tl.fromTo(sel, { y: 0 }, { keyframes: [{ y: -hub, duration: 2.5 }, { y: 0, duration: 2.5 }, { y: hub * 0.6, duration: 2.5 }, { y: 0, duration: 2.5 }], ease: 'sine.inOut' }, 0);
   });
 
   // Lichtband wandert durch die vier Bereiche: Gözleme · Suppe · Börek · Sandwiches (je 2,5 s)
   const BEREICHE = [
     { feld: '#f-goezleme .glanz', kopf: '#k-goezleme h2', s: 0.0 },
-    { feld: '#f-suppe .glanz', kopf: '.suppe-text h3', s: 2.5 },
+    { feld: '#f-suppe .glanz', kopf: '.suppe-zeile h3', s: 2.5 },
     { feld: '#f-boerek .glanz', kopf: '#k-boerek h2', s: 5.0 },
     { feld: '#f-sandwiches .glanz', kopf: '#k-sandwiches h2', s: 7.5 },
   ];
@@ -201,8 +197,8 @@ sup { font: 600 18px/1 'Montserrat', sans-serif; letter-spacing: 0.04em; color: 
     tl.to(b.kopf, { color: '#F1D99C', duration: 0.45 }, b.s + 0.1);
     tl.to(b.kopf, { color: '#F7EFDF', duration: 0.45 }, b.s + 1.95);
   });
-  // Preis der Suppe pulst, wenn sie dran ist; NEU wippt kurz
-  tl.to('#pr-suppe', { scale: 1.08, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut', transformOrigin: '100% 60%' }, 3.1);
+  // Preise der Suppen pulsen nacheinander, wenn sie dran sind; NEU wippt kurz
+  tl.to('.suppe-pr', { scale: 1.08, duration: 0.35, stagger: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut', transformOrigin: '100% 60%' }, 3.1);
   tl.to('#neu', { rotation: -6, duration: 0.18, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 50%' }, 2.7);
   // Licht wandert sanft hin und zurück
   tl.fromTo('#licht', { x: 0, y: 0 }, { keyframes: [{ x: 220, y: 40, duration: 5 }, { x: 0, y: 0, duration: 5 }], ease: 'sine.inOut' }, 0);

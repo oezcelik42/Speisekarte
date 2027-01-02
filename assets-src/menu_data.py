@@ -242,6 +242,10 @@ HERZHAFT = [
                 "Homemade Turkish lentil soup. Bread and lemon are included, with pul biber (Turkish chilli flakes) "
                 "on the side."),
          media={"img": "suppe"}),
+    dict(id="tomatensuppe", img="tomatensuppe", kind="single", price="6,90",
+         name=L("Tomatensuppe", "Domates Çorbası", "Tomato soup"),
+         sub=L("Domates Çorbası, heiß serviert", "sıcak servis edilir", "Domates Çorbası, served hot"),
+         media={"img": "tomatensuppe"}),
 ]
 SANDWICH_HEAD = dict(name=L("Sandwiches", "Sandviçler", "Sandwiches"),
                      cols=[L("einzeln", "tek", "single"), L("im Menü", "menü", "as a set")])
@@ -487,6 +491,7 @@ AL = {
     "katmer": "A, G, H", "kuenefe": "A, G, H", "havuc": "A, G, H", "baklava": "A, G, H",
     "goezleme": "A, G", "goezleme-teller": "A, G", "boerek": "A, C, G", "boerek-teller": "A, C, G",
     "linsensuppe": None,  # Rezept noch offen; das Brot enthält sicher A
+    "tomatensuppe": None,  # Rezept noch offen (Sahne, Käse, Brot?)
     "sandwich-sucuk": "A, G", "sandwich-haehnchen": "A, C, G", "sandwich-veggie": "A, G",
     "tuerkischer-mokka": "", "osmanischer-mokka": "", "dibek": "", "menengic": "G",
     "cay": "", "minztee": "", "kraeutertee": "",

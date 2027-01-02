@@ -64,7 +64,7 @@ und spielt die Karte in Dauerschleife ab. OK auf der Fernbedienung schaltet auf 
   neue Videofassungen. In den Seiten steht die Videoadresse deshalb in `data-src`, nicht in `src`.
   Scheitert das Laden in den Speicher (schwaches WLAN beim Start), spielt die Seite aus dem Netz und versucht es alle
   5 Minuten erneut; vorher blieb sie dann dauerhaft beim Netz und hing bei schwachem Empfang.
-- `tv-quelle/` – Vorlagen der Bildschirmkarten (Türkische Spezialitäten mit Linsensuppe, Türkische Desserts mit den
+- `tv-quelle/` – Vorlagen der Bildschirmkarten (Türkische Spezialitäten mit Linsen- und Tomatensuppe, Türkische Desserts mit den
   neuen Künefe- und Katmer-Fotos, Warme Getränke mit der Leiste „Sirup nach Wahl“) samt Render- und Kodierskript,
   siehe `tv-quelle/LIESMICH.md`. Dort steht auch, wie die Testfassung `tv/getraenke-neu/` zu ihrem Sirup kam.
 - Fehlersuche am Fernseher: die Seite mit `?info` öffnen, z. B. `tv/desserts-spezial/?info`. Oben links steht dann,
